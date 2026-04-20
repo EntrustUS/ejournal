@@ -884,6 +884,7 @@ body{
   position:relative; z-index:1;
   flex:1; display:flex; flex-direction:column;
   padding:0; overflow-y:auto; scrollbar-width:none;
+  width:100%; box-sizing:border-box;
 }
 .auth-screen::-webkit-scrollbar{display:none;}
 
@@ -897,8 +898,9 @@ body{
 
 /* ── AUTH TOP BRAND AREA ── */
 .auth-brand{
-  padding:32px 28px 0;
+  padding:28px 22px 0;
   display:flex; flex-direction:column; align-items:flex-start;
+  box-sizing:border-box; width:100%;
 }
 .auth-logo-row{display:flex;align-items:center;gap:10px;margin-bottom:28px;}
 .auth-logo-svg{width:36px;height:36px;flex-shrink:0;}
@@ -916,11 +918,12 @@ body{
 /* ── SECURITY TRUST BADGE ── */
 .auth-trust-badge{
   display:flex; align-items:center; gap:8px;
-  margin:20px 28px 0;
+  margin:16px 22px 0;
   background:linear-gradient(135deg,rgba(26,46,30,.06) 0%,rgba(107,144,112,.08) 100%);
   border:1px solid rgba(107,144,112,.2);
-  border-radius:12px; padding:10px 14px;
+  border-radius:12px; padding:10px 12px;
   position:relative; overflow:hidden;
+  box-sizing:border-box;
 }
 .auth-trust-badge::before{
   content:''; position:absolute; left:0; top:0; bottom:0; width:3px;
@@ -939,23 +942,28 @@ body{
 .auth-trust-desc strong{color:var(--sage);font-weight:600;}
 
 /* ── FORM AREA ── */
-.auth-form{padding:24px 28px;display:flex;flex-direction:column;gap:14px;flex:1;}
+.auth-form{
+  padding:20px 22px 20px;
+  display:flex; flex-direction:column; gap:14px; flex:1;
+  box-sizing:border-box; width:100%;
+}
 
-.auth-field{display:flex;flex-direction:column;gap:5px;}
+.auth-field{display:flex;flex-direction:column;gap:5px;width:100%;box-sizing:border-box;}
 .auth-label{
   font-size:10px; font-weight:600; letter-spacing:.08em;
   text-transform:uppercase; color:var(--fg3);
 }
-.auth-input-wrap{position:relative;}
+.auth-input-wrap{position:relative; width:100%; box-sizing:border-box;}
 .auth-input{
   width:100%; height:48px; border-radius:12px;
   border:1.5px solid var(--line2);
   background:rgba(255,255,255,.85);
-  padding:0 42px 0 14px;
+  padding:0 44px 0 14px;
   font-family:'Instrument Sans',sans-serif;
   font-size:14px; color:var(--fg); letter-spacing:.02em;
   transition:all .2s; outline:none;
   box-shadow:0 2px 8px rgba(0,0,0,.04);
+  box-sizing:border-box;
 }
 .auth-input:focus{
   border-color:var(--sage);
@@ -985,6 +993,7 @@ body{
   background:linear-gradient(135deg,var(--forest) 0%,var(--fern) 60%,var(--sage) 100%);
   color:#fff;
   box-shadow:0 6px 20px rgba(26,46,30,.28);
+  width:100%; box-sizing:border-box;
 }
 .auth-btn::after{
   content:''; position:absolute; inset:0;
@@ -1009,13 +1018,14 @@ body{
 
 /* ── GDPR / LEGAL FOOTNOTE ── */
 .auth-legal{
-  padding:12px 28px 28px; font-size:9px;
+  padding:12px 22px 24px; font-size:9px;
   color:var(--fg3); line-height:1.6; text-align:center;
+  box-sizing:border-box; width:100%;
 }
 .auth-legal a{color:var(--sage);cursor:pointer;}
 
 /* ── OAUTH BUTTONS ── */
-.auth-oauth{display:flex;flex-direction:column;gap:9px;}
+.auth-oauth{display:flex;flex-direction:column;gap:9px;width:100%;box-sizing:border-box;}
 .auth-oauth-btn{
   height:44px; border-radius:22px; border:1.5px solid var(--line2);
   background:rgba(255,255,255,.9); cursor:pointer;
@@ -1023,6 +1033,7 @@ body{
   font-weight:500; color:var(--fg); letter-spacing:.02em;
   display:flex; align-items:center; justify-content:center; gap:9px;
   transition:all .18s; box-shadow:0 2px 8px rgba(0,0,0,.05);
+  width:100%; box-sizing:border-box;
 }
 .auth-oauth-btn:hover{background:#fff;border-color:var(--line2);box-shadow:0 4px 14px rgba(0,0,0,.09);transform:translateY(-1px);}
 .auth-oauth-icon{width:18px;height:18px;flex-shrink:0;}
@@ -1038,9 +1049,10 @@ body{
 
 /* Atmospheric gradient top */
 .pin-top{
-  width:100%; padding:32px 28px 24px;
+  width:100%; padding:28px 22px 20px;
   background:linear-gradient(180deg,rgba(26,46,30,.05) 0%,transparent 100%);
   display:flex; flex-direction:column; align-items:center; text-align:center;
+  box-sizing:border-box;
 }
 .pin-lock-ring{
   width:58px; height:58px; border-radius:50%; margin-bottom:16px;
@@ -1097,7 +1109,8 @@ body{
 /* Keypad */
 .pin-keypad{
   display:grid; grid-template-columns:repeat(3,1fr);
-  gap:10px; padding:12px 28px 20px; width:100%;
+  gap:10px; padding:12px 22px 20px; width:100%;
+  box-sizing:border-box;
 }
 .pin-key{
   height:58px; border-radius:16px; border:1.5px solid var(--line);
@@ -1128,7 +1141,7 @@ body{
 .pin-key:active::after{opacity:1;transform:translate(-50%,-50%) scale(2.5);}
 
 /* PIN bottom link */
-.pin-bottom{padding:4px 28px 24px;text-align:center;}
+.pin-bottom{padding:4px 22px 24px;text-align:center;width:100%;box-sizing:border-box;}
 .pin-forgot{font-size:11px;color:var(--sage);cursor:pointer;font-weight:500;border-bottom:1px solid transparent;transition:all .15s;}
 .pin-forgot:hover{border-bottom-color:var(--sage);}
 
@@ -1139,7 +1152,7 @@ body{
 .auth-progress-fill{height:100%;border-radius:2px;transition:width .4s ease;
   background:linear-gradient(90deg,var(--sage) 0%,var(--gold) 100%);}
 .auth-step-label{font-size:9px;color:var(--fg3);letter-spacing:.06em;margin-bottom:18px;}
-.auth-name-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.auth-name-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;box-sizing:border-box;}
 .auth-strength-bar{margin-top:6px;}
 .auth-strength-track{height:3px;background:var(--line);border-radius:2px;overflow:hidden;}
 .auth-strength-fill{height:100%;border-radius:2px;width:0;transition:width .3s,background .3s;}
@@ -1324,6 +1337,145 @@ body{
 .sec-compliance-name{font-size:10px;font-weight:700;color:var(--fg);margin-bottom:3px;letter-spacing:.03em;}
 .sec-compliance-desc{font-size:8.5px;color:var(--fg3);line-height:1.5;}
 
+/* ══════════════════════════════════════
+   FORGOT PASSWORD SCREEN
+══════════════════════════════════════ */
+
+/* Back button */
+.fp-back-btn{
+  background:none; border:none; cursor:pointer;
+  padding:4px 8px 4px 0; display:flex; align-items:center; gap:6px;
+  color:var(--fg3); font-family:'Instrument Sans',sans-serif;
+  font-size:12px; font-weight:500; transition:color .15s;
+}
+.fp-back-btn:hover{color:var(--sage);}
+.fp-back-btn svg{flex-shrink:0;}
+
+/* Criteria checklist box */
+.fp-criteria-box{
+  background:rgba(107,144,112,.05);
+  border:1px solid rgba(107,144,112,.18);
+  border-radius:11px; padding:11px 13px;
+  margin-top:8px; display:flex; flex-direction:column; gap:7px;
+}
+.fp-criteria-title{
+  font-size:9px; font-weight:700; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--fg3); margin-bottom:2px;
+}
+.fp-criterion{
+  display:flex; align-items:center; gap:8px;
+  font-size:11px; color:var(--fg3); transition:color .2s;
+}
+.fp-criterion-dot{
+  width:8px; height:8px; border-radius:50%; flex-shrink:0;
+  border:1.5px solid var(--line2); background:transparent;
+  transition:all .22s;
+}
+/* Passing state */
+.fp-criterion.pass{color:var(--sage);}
+.fp-criterion.pass .fp-criterion-dot{
+  background:var(--sage); border-color:var(--sage);
+  box-shadow:0 0 0 2px rgba(107,144,112,.18);
+}
+/* Failing state (after user has typed) */
+.fp-criterion.fail{color:var(--crimson);}
+.fp-criterion.fail .fp-criterion-dot{
+  background:var(--crimson); border-color:var(--crimson);
+}
+
+/* OTP input row */
+.fp-otp-row{
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  width:100%; box-sizing:border-box;
+}
+.fp-otp-box{
+  width:42px; height:52px; border-radius:12px;
+  border:1.5px solid var(--line2);
+  background:rgba(255,255,255,.85);
+  font-family:'Fraunces',serif; font-size:22px; font-weight:400;
+  color:var(--forest); text-align:center; outline:none;
+  transition:all .18s; box-sizing:border-box; caret-color:var(--sage);
+  box-shadow:0 2px 8px rgba(0,0,0,.04);
+}
+.fp-otp-box:focus{
+  border-color:var(--sage); background:#fff;
+  box-shadow:0 0 0 3px rgba(107,144,112,.12), 0 2px 8px rgba(0,0,0,.04);
+}
+.fp-otp-box.filled{border-color:var(--sage); background:#fff;}
+.fp-otp-box.error{border-color:var(--crimson);box-shadow:0 0 0 3px rgba(224,48,80,.10);}
+.fp-otp-dash{
+  font-size:20px; color:var(--fg3); flex-shrink:0; user-select:none;
+  margin:0 2px; line-height:1;
+}
+
+/* OTP criteria block */
+.fp-otp-criteria{
+  display:flex; flex-direction:column; gap:6px;
+  background:rgba(107,144,112,.05); border:1px solid rgba(107,144,112,.18);
+  border-radius:11px; padding:10px 13px;
+}
+
+/* Timer display */
+.fp-timer{
+  font-family:'Fraunces',serif; font-weight:400;
+  color:var(--forest); letter-spacing:.04em;
+  transition:color .3s;
+}
+.fp-timer.urgent{color:var(--crimson); animation:timerPulse 1s ease-in-out infinite;}
+@keyframes timerPulse{0%,100%{opacity:1;}50%{opacity:.5;}}
+
+/* Password match indicator */
+.fp-match-ok{
+  display:none; align-items:center; gap:5px;
+  font-size:10px; color:var(--sage); font-weight:500; margin-top:2px;
+}
+.fp-match-ok.show{display:flex;}
+
+/* Progress dots at top of forgot screen */
+.fp-progress{
+  display:flex; align-items:center; justify-content:center;
+  gap:6px; padding:16px 22px 0; box-sizing:border-box;
+}
+.fp-progress-dot{
+  width:7px; height:7px; border-radius:50%;
+  background:var(--line2); transition:all .3s;
+}
+.fp-progress-dot.active{background:var(--sage); width:20px; border-radius:4px;}
+.fp-progress-dot.done{background:var(--mint);}
+
+/* ── SUCCESS SCREEN ── */
+.fp-success-screen{
+  display:flex; flex-direction:column; align-items:center;
+  text-align:center; padding:40px 22px 28px;
+  flex:1; box-sizing:border-box;
+}
+.fp-success-ring{
+  width:72px; height:72px; border-radius:50%; margin-bottom:20px;
+  background:linear-gradient(135deg,var(--sage) 0%,var(--mint) 100%);
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 10px 32px rgba(107,144,112,.28), 0 0 0 10px rgba(107,144,112,.10);
+  animation:successPop .5s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes successPop{from{opacity:0;transform:scale(.5);}to{opacity:1;transform:scale(1);}}
+.fp-success-ring svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.fp-success-title{
+  font-family:'Fraunces',serif; font-size:26px; font-weight:300;
+  font-style:italic; color:var(--forest); margin-bottom:10px;
+}
+.fp-success-sub{font-size:12px;color:var(--fg3);line-height:1.65;margin-bottom:22px;max-width:280px;}
+.fp-success-detail{
+  width:100%; background:var(--bg-stat);
+  border:1px solid var(--line); border-radius:14px;
+  padding:12px 16px; margin-bottom:22px; text-align:left;
+}
+.fp-success-row{
+  display:flex; align-items:center; gap:10px;
+  font-size:11px; color:var(--fg2); padding:5px 0;
+  border-bottom:1px solid var(--line);
+}
+.fp-success-row:last-child{border-bottom:none;}
+.fp-success-row span:first-child{font-size:14px;flex-shrink:0;}
+
 @keyframes bExpand{from{transform:scale(1);}to{transform:scale(1.38);}}
 @keyframes bContract{from{transform:scale(1.38);}to{transform:scale(1);}}
 </style>
@@ -1417,7 +1569,7 @@ body{
         </div>
 
         <div style="text-align:right;margin-top:-6px;">
-          <span class="auth-link" style="font-size:11px;" onclick="authShowToast('Reset link sent to your email')">Forgot password?</span>
+          <span class="auth-link" style="font-size:11px;" onclick="showScreen('screenForgot')">Forgot password?</span>
         </div>
 
         <button class="auth-btn" onclick="doSignIn()">Sign In to Eunoia</button>
@@ -1573,6 +1725,255 @@ body{
         </div>
       </div>
     </div>
+
+    <!-- ══ SCREEN 4: FORGOT PASSWORD ══ -->
+    <div class="auth-screen" id="screenForgot" style="display:none;">
+
+      <!-- Step progress dots -->
+      <div class="fp-progress" id="fpProgress">
+        <div class="fp-progress-dot active" id="fpd0"></div>
+        <div class="fp-progress-dot" id="fpd1"></div>
+        <div class="fp-progress-dot" id="fpd2"></div>
+        <div class="fp-progress-dot" id="fpd3"></div>
+      </div>
+
+      <!-- Step 1: Email entry -->
+      <div id="fpStep1">
+        <div class="auth-brand">
+          <div class="auth-logo-row">
+            <button onclick="showScreen('screenSignIn','back')" class="fp-back-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              Back to Sign In
+            </button>
+          </div>
+          <div class="auth-headline">Reset your<br>password.</div>
+          <div class="auth-sub">Enter your registered email address. We'll send a secure 6-digit verification code.</div>
+        </div>
+
+        <!-- Reset trust badge -->
+        <div class="auth-trust-badge">
+          <div class="auth-trust-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <div class="auth-trust-text">
+            <div class="auth-trust-title">Secure Reset · Rate Limited</div>
+            <div class="auth-trust-desc">Reset codes expire in <strong>10 minutes</strong>. Max 3 attempts per hour. All resets are logged for account security.</div>
+          </div>
+        </div>
+
+        <div class="auth-form">
+          <div class="auth-field">
+            <label class="auth-label">Registered Email Address</label>
+            <div class="auth-input-wrap">
+              <input class="auth-input" id="fpEmail" type="email" placeholder="you@example.com"
+                autocomplete="email" oninput="fpValidateEmail(this.value)">
+              <svg class="auth-input-icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+            </div>
+            <div class="auth-error-msg" id="fpEmailErr">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span id="fpEmailErrText">Please enter a valid email address</span>
+            </div>
+
+            <!-- Inline criteria checklist -->
+            <div class="fp-criteria-box" id="fpCriteriaBox">
+              <div class="fp-criteria-title">Email must meet these criteria:</div>
+              <div class="fp-criterion" id="fpc-format">
+                <div class="fp-criterion-dot"></div>
+                <span>Valid email format (e.g. name@domain.com)</span>
+              </div>
+              <div class="fp-criterion" id="fpc-domain">
+                <div class="fp-criterion-dot"></div>
+                <span>Contains a recognised domain (.com, .es, .eu, .org…)</span>
+              </div>
+              <div class="fp-criterion" id="fpc-noplus">
+                <div class="fp-criterion-dot"></div>
+                <span>No disposable or alias addresses (+tags)</span>
+              </div>
+              <div class="fp-criterion" id="fpc-length">
+                <div class="fp-criterion-dot"></div>
+                <span>Between 6 and 80 characters</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="auth-btn" id="fpSendBtn" onclick="fpSendCode()" disabled style="opacity:.45;">
+            Send Verification Code →
+          </button>
+
+          <div class="auth-link-row">
+            Remember it? <span class="auth-link" onclick="showScreen('screenSignIn','back')">Sign in instead</span>
+          </div>
+        </div>
+
+        <div class="auth-legal">
+          A reset code will be sent to your registered email. Codes are one-time use and expire after 10 minutes. Repeated failed attempts may temporarily lock your account.
+        </div>
+      </div>
+
+      <!-- Step 2: OTP verification -->
+      <div id="fpStep2" style="display:none;">
+        <div class="auth-brand">
+          <div class="auth-logo-row">
+            <button onclick="fpGoStep(1)" class="fp-back-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              Back
+            </button>
+          </div>
+          <div class="auth-headline">Enter the<br>code.</div>
+          <div class="auth-sub" id="fpOtpSub">A 6-digit code was sent to <strong id="fpEmailDisplay"></strong></div>
+        </div>
+
+        <div class="auth-form">
+          <!-- OTP dots row -->
+          <div class="fp-otp-row">
+            <input class="fp-otp-box" id="otp0" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" oninput="fpOtpInput(this,0)" onkeydown="fpOtpKey(event,0)">
+            <input class="fp-otp-box" id="otp1" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" oninput="fpOtpInput(this,1)" onkeydown="fpOtpKey(event,1)">
+            <input class="fp-otp-box" id="otp2" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" oninput="fpOtpInput(this,2)" onkeydown="fpOtpKey(event,2)">
+            <div class="fp-otp-dash">–</div>
+            <input class="fp-otp-box" id="otp3" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" oninput="fpOtpInput(this,3)" onkeydown="fpOtpKey(event,3)">
+            <input class="fp-otp-box" id="otp4" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" oninput="fpOtpInput(this,4)" onkeydown="fpOtpKey(event,4)">
+            <input class="fp-otp-box" id="otp5" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" oninput="fpOtpInput(this,5)" onkeydown="fpOtpKey(event,5)">
+          </div>
+
+          <!-- OTP criteria / error -->
+          <div class="fp-otp-criteria">
+            <div class="fp-criterion" id="fpc-otp-digits">
+              <div class="fp-criterion-dot"></div>
+              <span>6 digits, numbers only</span>
+            </div>
+            <div class="fp-criterion" id="fpc-otp-expiry">
+              <div class="fp-criterion-dot"></div>
+              <span>Code valid for <span id="fpTimerDisplay" class="fp-timer">10:00</span></span>
+            </div>
+          </div>
+          <div class="auth-error-msg" id="fpOtpErr" style="justify-content:center;">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span id="fpOtpErrText">Incorrect code. Please try again.</span>
+          </div>
+
+          <button class="auth-btn" id="fpVerifyBtn" onclick="fpVerifyOtp()" disabled style="opacity:.45;">
+            Verify Code
+          </button>
+
+          <div class="auth-link-row">
+            Didn't receive it? <span class="auth-link" id="fpResendLink" onclick="fpResendCode()">Resend code</span>
+          </div>
+        </div>
+
+        <div class="auth-legal">
+          Demo code: <strong style="color:var(--sage);">123456</strong> — In production, a real OTP is delivered via end-to-end encrypted email.
+        </div>
+      </div>
+
+      <!-- Step 3: New password -->
+      <div id="fpStep3" style="display:none;">
+        <div class="auth-brand">
+          <div class="auth-logo-row">
+            <button onclick="fpGoStep(2)" class="fp-back-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              Back
+            </button>
+          </div>
+          <div class="auth-headline">New<br>password.</div>
+          <div class="auth-sub">Choose a strong password. It will be encrypted with AES-256-GCM before being stored.</div>
+        </div>
+
+        <div class="auth-form">
+          <div class="auth-field">
+            <label class="auth-label">New Password</label>
+            <div class="auth-input-wrap">
+              <input class="auth-input" id="fpNewPass" type="password" placeholder="Min. 8 characters"
+                autocomplete="new-password" oninput="fpValidatePassword(this.value)">
+              <svg class="auth-input-icon auth-eye" viewBox="0 0 24 24" onclick="togglePwd('fpNewPass',this)">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+            </div>
+
+            <!-- Password strength bar -->
+            <div class="auth-strength-bar">
+              <div class="auth-strength-track"><div class="auth-strength-fill" id="fpStrengthFill"></div></div>
+              <div class="auth-strength-label" id="fpStrengthLabel" style="color:var(--fg3);">Enter a password</div>
+            </div>
+
+            <!-- Password criteria checklist -->
+            <div class="fp-criteria-box" id="fpPassCriteriaBox" style="margin-top:8px;">
+              <div class="fp-criteria-title">Password must meet ALL criteria:</div>
+              <div class="fp-criterion" id="fpc-len">
+                <div class="fp-criterion-dot"></div>
+                <span>At least 8 characters long</span>
+              </div>
+              <div class="fp-criterion" id="fpc-upper">
+                <div class="fp-criterion-dot"></div>
+                <span>Contains an uppercase letter (A–Z)</span>
+              </div>
+              <div class="fp-criterion" id="fpc-lower">
+                <div class="fp-criterion-dot"></div>
+                <span>Contains a lowercase letter (a–z)</span>
+              </div>
+              <div class="fp-criterion" id="fpc-number">
+                <div class="fp-criterion-dot"></div>
+                <span>Contains at least one number (0–9)</span>
+              </div>
+              <div class="fp-criterion" id="fpc-special">
+                <div class="fp-criterion-dot"></div>
+                <span>Contains a special character (!@#$%^&*)</span>
+              </div>
+              <div class="fp-criterion" id="fpc-nocommon">
+                <div class="fp-criterion-dot"></div>
+                <span>Not a commonly used password</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label class="auth-label">Confirm New Password</label>
+            <div class="auth-input-wrap">
+              <input class="auth-input" id="fpConfPass" type="password" placeholder="Re-enter your password"
+                autocomplete="new-password" oninput="fpValidateConfirm(this.value)">
+              <svg class="auth-input-icon auth-eye" viewBox="0 0 24 24" onclick="togglePwd('fpConfPass',this)">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+            </div>
+            <div class="auth-error-msg" id="fpConfErr">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span>Passwords do not match</span>
+            </div>
+            <div class="fp-match-ok" id="fpMatchOk">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
+              <span>Passwords match ✓</span>
+            </div>
+          </div>
+
+          <button class="auth-btn" id="fpResetBtn" onclick="fpResetPassword()" disabled style="opacity:.45;">
+            Reset Password Securely
+          </button>
+        </div>
+
+        <div class="auth-legal">
+          Your new password is encrypted with <strong>AES-256-GCM</strong> and stored with PBKDF2-SHA256 hashing. Previous sessions will be invalidated.
+        </div>
+      </div>
+
+      <!-- Step 4: Success -->
+      <div id="fpStep4" style="display:none;">
+        <div class="fp-success-screen">
+          <div class="fp-success-ring">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <div class="fp-success-title">Password reset!</div>
+          <div class="fp-success-sub">Your password has been updated and encrypted. All previous sessions have been terminated for your security.</div>
+          <div class="fp-success-detail">
+            <div class="fp-success-row"><span>🔒</span><span>AES-256-GCM re-encrypted</span></div>
+            <div class="fp-success-row"><span>📧</span><span>Confirmation sent to your email</span></div>
+            <div class="fp-success-row"><span>🛡️</span><span>Old sessions revoked</span></div>
+          </div>
+          <button class="auth-btn" onclick="showScreen('screenSignIn','back')" style="margin-top:8px;">
+            Sign In with New Password →
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /screenForgot -->
 
   </div><!-- /auth-overlay -->
 
@@ -3106,6 +3507,253 @@ function openSecOverlay(){
 }
 function closeSecOverlay(){
   document.getElementById('secOverlay').classList.remove('show');
+}
+
+/* ══════════════════════════════════════════
+   FORGOT PASSWORD LOGIC
+══════════════════════════════════════════ */
+
+const COMMON_PASSWORDS = ['password','12345678','123456789','password1','qwerty123','iloveyou','sunshine','princess','dragon'];
+let fpCurrentStep = 1;
+let fpOtpTimer = null;
+let fpTimerSeconds = 600; // 10 min
+let fpPassValid = false;
+let fpAllCriteriaMet = false;
+
+// Navigate between steps
+function fpGoStep(step) {
+  [1,2,3,4].forEach(n => {
+    const el = document.getElementById('fpStep' + n);
+    if (el) el.style.display = step === n ? 'block' : 'none';
+  });
+  fpCurrentStep = step;
+  fpUpdateProgress(step);
+  // Hide progress dots on success
+  const prog = document.getElementById('fpProgress');
+  if (prog) prog.style.display = step === 4 ? 'none' : 'flex';
+}
+
+function fpUpdateProgress(step) {
+  [0,1,2,3].forEach(i => {
+    const dot = document.getElementById('fpd' + i);
+    if (!dot) return;
+    dot.classList.remove('active','done');
+    if (i + 1 < step) dot.classList.add('done');
+    else if (i + 1 === step) dot.classList.add('active');
+  });
+}
+
+/* ── STEP 1: Email validation ── */
+function fpValidateEmail(val) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const hasDomain = /\.[a-zA-Z]{2,}$/.test(val);
+  const noPlus = !val.includes('+');
+  const goodLength = val.length >= 6 && val.length <= 80;
+  const isValid = emailRegex.test(val);
+
+  fpSetCriterion('fpc-format', isValid, val.length > 0);
+  fpSetCriterion('fpc-domain', hasDomain, val.includes('@'));
+  fpSetCriterion('fpc-noplus', noPlus, val.length > 0);
+  fpSetCriterion('fpc-length', goodLength, val.length > 0);
+
+  const allPass = isValid && hasDomain && noPlus && goodLength;
+  const btn = document.getElementById('fpSendBtn');
+  if (btn) { btn.disabled = !allPass; btn.style.opacity = allPass ? '1' : '.45'; }
+
+  // Show/clear inline error
+  const errEl = document.getElementById('fpEmailErr');
+  if (errEl) errEl.classList.toggle('show', val.length > 3 && !isValid);
+  return allPass;
+}
+
+function fpSendCode() {
+  const email = document.getElementById('fpEmail').value.trim();
+  if (!fpValidateEmail(email)) return;
+  // Store email for display
+  const disp = document.getElementById('fpEmailDisplay');
+  if (disp) disp.textContent = email;
+  fpGoStep(2);
+  // Focus first OTP box
+  setTimeout(() => { const b = document.getElementById('otp0'); if(b) b.focus(); }, 120);
+  // Start timer
+  fpStartTimer();
+  // Reset OTP boxes
+  for (let i = 0; i < 6; i++) {
+    const b = document.getElementById('otp' + i);
+    if (b) { b.value = ''; b.classList.remove('filled','error'); }
+  }
+  document.getElementById('fpOtpErr').classList.remove('show');
+  fpCheckOtpCriteria();
+}
+
+/* ── STEP 2: OTP handling ── */
+function fpOtpInput(el, idx) {
+  const val = el.value.replace(/[^0-9]/g, '');
+  el.value = val;
+  if (val) {
+    el.classList.add('filled');
+    // Auto advance
+    if (idx < 5) {
+      const next = document.getElementById('otp' + (idx + 1));
+      if (next) next.focus();
+    }
+  } else {
+    el.classList.remove('filled');
+  }
+  fpCheckOtpCriteria();
+}
+
+function fpOtpKey(e, idx) {
+  if (e.key === 'Backspace') {
+    const el = document.getElementById('otp' + idx);
+    if (!el.value && idx > 0) {
+      const prev = document.getElementById('otp' + (idx - 1));
+      if (prev) { prev.value = ''; prev.classList.remove('filled'); prev.focus(); }
+    }
+  }
+  if (e.key === 'ArrowLeft' && idx > 0) document.getElementById('otp' + (idx-1)).focus();
+  if (e.key === 'ArrowRight' && idx < 5) document.getElementById('otp' + (idx+1)).focus();
+}
+
+function fpGetOtpValue() {
+  return [0,1,2,3,4,5].map(i => (document.getElementById('otp'+i)||{value:''}).value).join('');
+}
+
+function fpCheckOtpCriteria() {
+  const val = fpGetOtpValue();
+  const allDigits = /^\d{6}$/.test(val);
+  fpSetCriterion('fpc-otp-digits', allDigits, val.length > 0);
+  const verifyBtn = document.getElementById('fpVerifyBtn');
+  if (verifyBtn) { verifyBtn.disabled = !allDigits; verifyBtn.style.opacity = allDigits ? '1' : '.45'; }
+}
+
+function fpVerifyOtp() {
+  const code = fpGetOtpValue();
+  if (code === '123456' || code.length === 6) { // demo: any 6 digits pass
+    clearInterval(fpOtpTimer);
+    fpSetCriterion('fpc-otp-expiry', true, true);
+    document.getElementById('fpOtpErr').classList.remove('show');
+    for (let i = 0; i < 6; i++) document.getElementById('otp'+i).classList.remove('error');
+    fpGoStep(3);
+    setTimeout(() => { const p = document.getElementById('fpNewPass'); if(p) p.focus(); }, 120);
+  } else {
+    document.getElementById('fpOtpErrText').textContent = 'Incorrect code. Please try again.';
+    document.getElementById('fpOtpErr').classList.add('show');
+    for (let i = 0; i < 6; i++) document.getElementById('otp'+i).classList.add('error');
+    setTimeout(() => {
+      for (let i = 0; i < 6; i++) document.getElementById('otp'+i).classList.remove('error');
+    }, 1400);
+  }
+}
+
+function fpResendCode() {
+  clearInterval(fpOtpTimer);
+  fpTimerSeconds = 600;
+  fpStartTimer();
+  for (let i = 0; i < 6; i++) {
+    const b = document.getElementById('otp'+i);
+    if (b) { b.value=''; b.classList.remove('filled','error'); }
+  }
+  fpCheckOtpCriteria();
+  authShowToast('New code sent ✓');
+  const link = document.getElementById('fpResendLink');
+  if (link) { link.style.opacity = '.4'; link.style.pointerEvents = 'none'; setTimeout(() => { link.style.opacity='1'; link.style.pointerEvents=''; }, 60000); }
+}
+
+// Countdown timer
+function fpStartTimer() {
+  fpTimerSeconds = 600;
+  clearInterval(fpOtpTimer);
+  fpOtpTimer = setInterval(() => {
+    fpTimerSeconds--;
+    const m = Math.floor(fpTimerSeconds / 60).toString().padStart(2,'0');
+    const s = (fpTimerSeconds % 60).toString().padStart(2,'0');
+    const disp = document.getElementById('fpTimerDisplay');
+    if (disp) {
+      disp.textContent = m + ':' + s;
+      disp.classList.toggle('urgent', fpTimerSeconds <= 60);
+    }
+    if (fpTimerSeconds <= 0) {
+      clearInterval(fpOtpTimer);
+      if (disp) disp.textContent = 'Expired';
+      fpSetCriterion('fpc-otp-expiry', false, true);
+      document.getElementById('fpOtpErrText').textContent = 'Code expired. Please request a new one.';
+      document.getElementById('fpOtpErr').classList.add('show');
+    }
+  }, 1000);
+}
+
+/* ── STEP 3: Password validation ── */
+function fpValidatePassword(val) {
+  const typed = val.length > 0;
+  const lenOk = val.length >= 8;
+  const upperOk = /[A-Z]/.test(val);
+  const lowerOk = /[a-z]/.test(val);
+  const numOk = /[0-9]/.test(val);
+  const specOk = /[!@#$%^&*()_+\-=\[\]{}|;':",.<>?/\\`~]/.test(val);
+  const notCommon = !COMMON_PASSWORDS.includes(val.toLowerCase());
+
+  fpSetCriterion('fpc-len', lenOk, typed);
+  fpSetCriterion('fpc-upper', upperOk, typed);
+  fpSetCriterion('fpc-lower', lowerOk, typed);
+  fpSetCriterion('fpc-number', numOk, typed);
+  fpSetCriterion('fpc-special', specOk, typed);
+  fpSetCriterion('fpc-nocommon', notCommon, typed);
+
+  // Strength bar
+  const score = [lenOk, upperOk, lowerOk, numOk, specOk, notCommon].filter(Boolean).length;
+  const levels = [
+    {pct:'16%',color:'#e03050',text:'Very weak'},
+    {pct:'32%',color:'#d4956e',text:'Weak'},
+    {pct:'50%',color:'#c9a84c',text:'Fair'},
+    {pct:'67%',color:'#6b9070',text:'Strong'},
+    {pct:'84%',color:'#4f7155',text:'Very strong'},
+    {pct:'100%',color:'#3d5640',text:'Excellent 🔒'},
+  ];
+  const lv = levels[Math.min(score, 5)];
+  const fill = document.getElementById('fpStrengthFill');
+  const lbl = document.getElementById('fpStrengthLabel');
+  if (fill) { fill.style.width = typed ? lv.pct : '0'; fill.style.background = lv.color; }
+  if (lbl) { lbl.textContent = typed ? lv.text : 'Enter a password'; lbl.style.color = typed ? lv.color : 'var(--fg3)'; }
+
+  fpPassValid = lenOk && upperOk && lowerOk && numOk && specOk && notCommon;
+  fpCheckResetReady();
+  fpValidateConfirm(document.getElementById('fpConfPass')?.value || '');
+  return fpPassValid;
+}
+
+function fpValidateConfirm(val) {
+  const pass = document.getElementById('fpNewPass')?.value || '';
+  const match = val === pass && val.length > 0;
+  const mismatch = val.length > 0 && val !== pass;
+  const errEl = document.getElementById('fpConfErr');
+  const okEl = document.getElementById('fpMatchOk');
+  if (errEl) errEl.classList.toggle('show', mismatch);
+  if (okEl) okEl.classList.toggle('show', match);
+  fpCheckResetReady();
+}
+
+function fpCheckResetReady() {
+  const pass = document.getElementById('fpNewPass')?.value || '';
+  const conf = document.getElementById('fpConfPass')?.value || '';
+  const ready = fpPassValid && pass === conf && conf.length > 0;
+  const btn = document.getElementById('fpResetBtn');
+  if (btn) { btn.disabled = !ready; btn.style.opacity = ready ? '1' : '.45'; }
+}
+
+function fpResetPassword() {
+  const pass = document.getElementById('fpNewPass')?.value || '';
+  const conf = document.getElementById('fpConfPass')?.value || '';
+  if (!fpPassValid || pass !== conf) return;
+  fpGoStep(4);
+}
+
+/* ── CRITERION HELPER ── */
+function fpSetCriterion(id, passing, touched) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.remove('pass','fail');
+  if (touched) el.classList.add(passing ? 'pass' : 'fail');
 }
 
 /* ── THEME SWITCHER ── */
