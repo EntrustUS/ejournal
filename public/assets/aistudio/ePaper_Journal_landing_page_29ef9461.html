@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ePaper Journal: Private Planner, Mood Journal & Life Organiser</title>
+<meta name="claude:search" content="Light mint-green landing page for ePaper Journal, an Android planner, mood journal and notes app with encrypted on-device storage. Shows a tilted phone dashboard, module tiles, Premium modules, privacy and how it works.">
+<meta name="description" content="Plan your day, log your mood, keep notes and never miss a reminder. Encrypted on your phone. No cloud. No ads. No tracking.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#fbfdfb;--h1:#d3eddc;--h2:#eaf6ee;--card:#fff;--tx:#1d3b33;--mu:#516e65;--gr:#0f5a4a;--g2:#1f8a6b;--hd:#0e4a3d;--pill:#bfecd0;--line:#1d3b331f;--sh:0 8px 22px #0f5a4a1c;--t:#eef7f1}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b2420;--h1:#0f3a33;--h2:#0b2420;--card:#123a34;--tx:#eaf6ef;--mu:#a9c8bc;--gr:#2f9d7f;--g2:#4fc29f;--hd:#d9f6e8;--pill:#1c5247;--line:#fff2;--sh:0 8px 22px #0006;--t:#123a34}}
+:root[data-theme=dark]{--bg:#0b2420;--h1:#0f3a33;--h2:#0b2420;--card:#123a34;--tx:#eaf6ef;--mu:#a9c8bc;--gr:#2f9d7f;--g2:#4fc29f;--hd:#d9f6e8;--pill:#1c5247;--line:#fff2;--sh:0 8px 22px #0006;--t:#123a34}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:400 17px/1.5 Nunito,system-ui,sans-serif;background:var(--bg);color:var(--tx);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;color:var(--hd);margin:0;letter-spacing:-.01em}
+p{margin:0}a{color:inherit}:focus-visible{outline:3px solid var(--g2);outline-offset:3px}
+.w{max-width:1360px;margin:0 auto;padding:0 40px}
+header{position:sticky;top:0;z-index:30;background:var(--card);padding-top:env(safe-area-inset-top,0px);box-shadow:0 1px 0 var(--line)}
+header .in{max-width:1440px;margin:0 auto;height:76px;padding:0 62px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 22px/.98 Fraunces,serif;color:var(--hd)}.logo svg{width:58px;height:54px}
+nav{display:flex;gap:42px;font-size:16px;font-weight:600}nav a{text-decoration:none}
+.rt{display:flex;justify-content:flex-end;align-items:center;gap:14px}
+.lang{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:15px;font-weight:700;background:var(--card);box-shadow:var(--sh)}
+.play{display:inline-flex;align-items:center;gap:12px;background:#000;color:#fff;border:1px solid #8a8f8d;border-radius:11px;padding:8px 22px 8px 14px;text-decoration:none;line-height:1}
+.play svg{width:34px;height:36px}.play small{display:block;font:600 11px Nunito;letter-spacing:.06em;margin-bottom:2px}.play b{font:600 27px/1 Nunito,sans-serif;letter-spacing:-.01em}
+header .play{padding:6px 14px 6px 10px;border-radius:9px}header .play svg{width:24px;height:26px}header .play b{font-size:19px}header .play small{font-size:9px}
+.hero{background:linear-gradient(180deg,var(--h1),var(--h2));height:578px;position:relative;overflow:hidden}
+.hero .in{max-width:1440px;margin:0 auto;padding:0 77px;display:grid;grid-template-columns:700px 1fr;height:100%;position:relative}
+.hl{padding-top:51px}
+.pill{display:inline-block;background:var(--pill);color:var(--gr);font-weight:600;font-size:16px;padding:6px 20px;border-radius:99px}
+h1{font-size:62px;line-height:69px;margin:18px 0 20px}h1 span{background:linear-gradient(90deg,#f08f33,#f6b45a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hl p.l{font-size:19px;line-height:31px;color:var(--tx);max-width:700px}
+.row{display:flex;gap:22px;align-items:center;margin:22px 0 26px}
+.btn2{border:1.5px solid var(--gr);color:var(--hd);border-radius:99px;padding:16px 30px;font-weight:600;font-size:17px;text-decoration:none;background:#ffffff40}
+.mi{display:flex;align-items:center;gap:10px;font-size:15px}.mi svg{width:26px;height:30px}
+.art{position:absolute;left:759px;top:0;width:650px;height:578px}
+.art>*{position:absolute}
+.circ{left:141px;top:36px;width:422px;height:422px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#c4ecd6,#a9e0c3);opacity:.75}
+.pp{background:#fbfaf5;border-radius:8px;box-shadow:0 10px 24px #0f5a4a30;background-image:repeating-linear-gradient(transparent 0 25px,#c9d0c8 25px 26px);background-position:0 12px}
+.phone{left:172px;top:20px;width:282px;height:560px;border-radius:44px;background:#fff;border:9px solid #1b2120;box-shadow:0 0 0 2px #b9c2c0,0 0 0 4px #5b6664,0 34px 50px #0f5a4a55;transform:rotate(8deg);transform-origin:50% 50%;overflow:hidden;color:#16332b}
+.phone:before{content:"";position:absolute;top:8px;left:50%;width:78px;height:20px;margin-left:-39px;border-radius:12px;background:#0b0e0d;z-index:3}
+.sbar{display:flex;justify-content:space-between;padding:9px 20px 0;font:700 11px Nunito}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 10px;font:800 17px Nunito}
+.gm{margin:0 14px 12px;background:linear-gradient(100deg,#fdeedd,#fbe3ce);border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font:800 16px/1.2 Nunito}.gm small{display:block;font-weight:600;font-size:12.5px;margin-top:4px}
+.g4{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px}.g4 div{background:#fff;border-radius:16px;box-shadow:0 6px 16px #0f5a4a26;text-align:center;padding:14px 4px 12px;font:800 14px/1.25 Nunito}.g4 em{display:block;font-style:normal;font-size:34px;line-height:1.1;margin-bottom:4px}.g4 small{display:block;font-weight:600;font-size:12px;color:#66807a}
+.nv{position:absolute;inset:auto 0 0;display:flex;justify-content:space-around;padding:10px 0 14px;font:700 11px Nunito;color:#8a9b96;background:#fff;box-shadow:0 -4px 14px #0001}.nv span:first-child{color:var(--gr)}
+.nv svg{display:block;margin:0 auto 2px;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.sp{left:518px;top:52px;width:60px;height:50px}
+.strip{max-width:1357px;margin:21px auto 0;background:var(--card);border-radius:22px;box-shadow:var(--sh);height:84px;display:grid;grid-template-columns:1.05fr 1.2fr 1fr 1.25fr 1fr;align-items:center;position:relative}
+.strip div{display:flex;gap:14px;align-items:center;justify-content:center;font-size:15px;line-height:1.25;height:44px}.strip div+div{border-left:1px solid var(--line)}.strip svg{width:36px;height:36px;flex:none}
+.c2{text-align:center}.c2 h2{font-size:38px;line-height:1.1}.c2 p.s{color:var(--mu);font-size:19px;margin-top:8px}
+.tl{padding:36px 0 46px}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:17px 21px;max-width:1240px;margin:14px auto 0}
+.t{background:var(--c,var(--t));border-radius:20px;height:106px;box-shadow:var(--sh);font-weight:600;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#1d3b33}.t i{font-style:normal;font-size:44px;line-height:1.15}
+.tip{grid-column:span 2;display:flex;align-items:center;gap:18px;justify-self:center;font-size:15.5px;line-height:1.35;text-align:left;color:var(--mu);position:relative;padding-left:40px}.tip svg:last-child{position:absolute;right:-110px;top:30px;width:56px;height:46px}
+.pm{background:linear-gradient(110deg,var(--h1),var(--h2) 70%);border-radius:30px;box-shadow:var(--sh);height:257px;max-width:1370px;margin:0 auto;display:grid;grid-template-columns:434px 1fr;align-items:center;padding:0 0 0 62px;position:relative;overflow:hidden}
+.pm h2{font-size:36px;line-height:1.08;margin:16px 0 12px}.pm p{color:var(--mu);font-size:17px;line-height:1.35;max-width:310px}
+.go{display:inline-flex;gap:8px;background:var(--gr);color:#fff;border-radius:99px;padding:10px 24px;font-weight:700;text-decoration:none;font-size:16px;margin-top:18px}
+.pm .pill{font-size:15px;padding:3px 16px}.pm .tiles{grid-template-columns:repeat(5,136px);gap:10px;margin:0;max-width:none}.pm .t{background:var(--card);height:152px;font-size:15.5px;font-weight:600;line-height:1.2;border-radius:22px;text-align:center;justify-content:flex-start;padding-top:28px;gap:10px}
+.pv{max-width:1370px;margin:24px auto 0;height:197px;display:grid;grid-template-columns:170px 620px 1fr;align-items:center;position:relative;padding-left:54px}
+.pv:before{content:"";position:absolute;right:0;top:-14px;width:58%;height:calc(100% + 28px);background:radial-gradient(closest-side at 74% 55%,#d4efe0 0,#e4f5ec 55%,transparent 100%);pointer-events:none}
+.pv h2{font-size:30px}.pv h3{font:700 21px Nunito,sans-serif;margin:4px 0 10px;color:var(--hd)}.pv p{color:var(--mu);font-size:17px;line-height:1.5;max-width:340px}
+.dv{border-left:1px solid var(--line);height:140px;position:absolute;left:619px;top:28px}
+.ck{list-style:none;padding:0;margin:0 0 0 0;font-weight:600;font-size:19px;line-height:38px;position:absolute;left:662px;top:48px}.ck li:before{content:"";display:inline-block;width:18px;height:10px;border-left:4px solid var(--g2);border-bottom:4px solid var(--g2);transform:rotate(-45deg);margin:0 24px 4px 4px}
+.lock{position:absolute;right:30px;top:6px;width:340px;height:196px}
+.how{padding:14px 0 40px}.stp{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:16px}
+.st{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:99px;height:77px;width:322px;padding:0 20px 0 14px;box-shadow:var(--sh);font-size:17px;line-height:1.3}
+.st b.n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--g2);color:#fff;flex:none;font-size:16px}.st .ic{font-size:30px;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:var(--bg);flex:none;box-shadow:inset 0 0 0 1px var(--line)}
+.st strong{display:block;font-weight:700}.ar{width:44px;height:2px;background:var(--line);position:relative}.ar:after{content:"";position:absolute;right:0;top:-4px;width:9px;height:9px;border-top:2px solid var(--line);border-right:2px solid var(--line);transform:rotate(45deg)}
+.cta{background:linear-gradient(105deg,#0a4538,#13705a 70%,#0f6350);border-radius:32px;max-width:1357px;margin:0 auto;height:127px;display:flex;justify-content:space-between;align-items:center;padding:0 192px 0 62px;position:relative;overflow:hidden;color:#fff}
+.cta h2{color:#fff;font-size:35px;margin-bottom:6px}.cta p{font-size:20px}.cta .play{position:relative;z-index:2;padding:9px 26px 9px 16px}
+footer{background:var(--card);margin-top:68px;box-shadow:0 -1px 0 var(--line)}
+footer .in{max-width:1440px;margin:0 auto;height:112px;padding:0 62px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}footer nav{gap:44px;font-size:15.5px}
+.ct{display:flex;align-items:center;gap:12px;font-size:15.5px;font-weight:600;border-left:1px solid var(--line);padding-left:30px;margin-left:30px;text-decoration:none}
+@media(max-width:1180px){.hero{height:auto;padding-bottom:40px}.hero .in{grid-template-columns:1fr;padding:0 32px}.art{position:relative;left:auto;margin:20px auto 0;transform:scale(.9);transform-origin:top center}.pm{grid-template-columns:1fr;height:auto;padding:30px 30px}.pm .tiles{grid-template-columns:repeat(5,1fr);margin-top:24px}.pv{height:auto;grid-template-columns:1fr;gap:20px;padding:20px 32px}.dv{display:none}.ck{position:static;margin:0}.lock{position:static;overflow:hidden}.cta{padding:0 40px;margin:0 20px}}
+@media(max-width:900px){nav{display:none}header .in,footer .in{grid-template-columns:auto 1fr}header .in{padding:0 20px}.lang{display:none}.strip{grid-template-columns:1fr 1fr;height:auto;padding:14px 0;margin:21px 16px 0}.strip div+div{border:0}.tiles{grid-template-columns:repeat(3,1fr);padding:0 16px;gap:12px}.tip{grid-column:1/-1;justify-self:start}.tip svg:last-child{display:none}.pm .tiles{grid-template-columns:repeat(3,1fr);padding:0}.pm{margin:0 16px}.stp{flex-direction:column}.ar{display:none}.cta{flex-direction:column;height:auto;padding:30px 24px;gap:18px;align-items:flex-start}footer .in{height:auto;padding:24px 20px;gap:16px;display:flex;flex-wrap:wrap}footer .ct{border:0;margin:0;padding:0}.art{transform:scale(.72);margin-bottom:-150px}h1{font-size:44px;line-height:1.1}.hl{padding-top:36px}.hl p.l{font-size:18px}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="lf" viewBox="0 0 40 70"><path d="M20 1C41 14 40 50 19 69 4 52 2 20 20 1z" fill="currentColor"/><path d="M20 1C2 20 4 52 19 69z" fill="#00000024"/><path d="M20 8Q19 40 19 66" stroke="#ffffff70" stroke-width="1.3" fill="none"/><path d="M19.5 26l9-7M19.3 38l10-8M19.2 50l8-7M19.5 26l-8-6M19.3 38l-9-7" stroke="#ffffff40" stroke-width="1" fill="none"/></symbol>
+<symbol id="gp" viewBox="0 0 28 30"><path d="M2 1.5l14 13.5L2 28.5z" fill="#00c3ff"/><path d="M2 1.5l19 10.5-5 3z" fill="#32e07a"/><path d="M2 28.5l19-10.5-5-3z" fill="#ff3d57"/><path d="M21 12l5.5 3-5.5 3-5-3z" fill="#ffd400"/></symbol>
+<symbol id="lg" viewBox="0 0 58 54"><use href="#lf" x="6" y="12" width="22" height="38" style="color:#2b9a6a" transform="rotate(-18 17 31)"/><use href="#lf" x="22" y="0" width="28" height="48" style="color:#0f6b4f" transform="rotate(24 36 24)"/></symbol></defs></svg>
+<header id="top"><div class="in"><a class="logo" href="#top"><svg><use href="#lg"/></svg><span>ePaper<br>Journal</span></a>
+<nav><a href="#overview">Features</a><a href="#premium">Premium</a><a href="#privacy">Privacy</a><a href="#get">Pricing</a><a href="#foot">FAQ</a></nav>
+<div class="rt"><span class="lang"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20"/></svg>EN ⌄</span><a class="play" href="#" data-m="header"><svg><use href="#gp"/></svg><span><small>Get it on</small><b>Google Play</b></span></a></div></div></header>
+<main>
+<div class="hero"><div class="in"><div class="hl">
+<span class="pill">Planner · Journal · Life organiser</span>
+<h1>Your whole life,<br>on paper —<br><span>private by design.</span></h1>
+<p class="l">Plan your day, log your mood, keep notes and never miss a reminder. Everything stays encrypted on your phone. No cloud. No ads. No tracking.</p>
+<div class="row"><a class="play" href="#" data-m="hero"><svg><use href="#gp"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></a><a class="btn2" href="#overview">See all features ↓</a></div>
+<p class="mi"><svg viewBox="0 0 40 70"><use href="#lf" style="color:#2f9d6f"/></svg>Free forever core · Premium free for 7 days, no card needed</p></div>
+<div class="art" role="img" aria-label="Tilted phone showing the ePaper Journal dashboard with Planner, Mood, Notes and Goals cards, among leaves and paper notes">
+<div class="circ"></div><div class="pp" style="left:20px;top:300px;width:134px;height:192px;transform:rotate(-9deg)"></div><div class="pp" style="left:462px;top:200px;width:100px;height:150px;transform:rotate(7deg)"></div>
+<svg style="left:0;top:100px" width="170" height="210" viewBox="0 0 170 210"><use href="#lf" x="52" y="0" width="64" height="112" style="color:#2f8a55" transform="rotate(-12 84 56)"/><use href="#lf" x="8" y="48" width="58" height="104" style="color:#1d6b43" transform="rotate(-38 37 100)"/><use href="#lf" x="78" y="80" width="54" height="96" style="color:#46a56a" transform="rotate(14 105 128)"/></svg>
+<div class="phone"><div class="sbar"><span>9:41</span><span>▂▄▆ ▮</span></div><div class="bar"><span>☰</span><span>Dashboard</span><span style="color:#0f5a4a">⚙</span></div>
+<div class="gm"><span>Good Morning!<small>Keep going!</small></span><svg width="66" height="62" viewBox="0 0 66 62"><rect x="30" y="34" width="7" height="24" rx="3" fill="#8a5a36"/><circle cx="33" cy="22" r="19" fill="#3e9a55"/><circle cx="20" cy="30" r="12" fill="#2f8a47"/><circle cx="47" cy="30" r="12" fill="#52ad62"/><circle cx="33" cy="14" r="10" fill="#5fba6e"/></svg></div>
+<div class="g4"><div><em>🗓️</em>Planner<small>12 Tasks</small></div><div><em>😊</em>Mood<small>Happy</small></div><div><em>📝</em>Notes<small>8 Notes</small></div><div><em>🏆</em>Goals<small>On Track</small></div></div>
+<div class="nv"><span><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z" fill="currentColor"/></svg>Home</span><span><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Insights</span><span><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>More</span></div></div>
+<svg style="left:410px;top:250px" width="240" height="280" viewBox="0 0 240 280"><use href="#lf" x="120" y="0" width="70" height="124" style="color:#1d6b43" transform="rotate(32 155 62)"/><use href="#lf" x="150" y="100" width="70" height="124" style="color:#2f8a55" transform="rotate(52 185 162)"/><use href="#lf" x="100" y="150" width="56" height="100" style="color:#46a56a" transform="rotate(8 128 200)"/><use href="#lf" x="60" y="190" width="46" height="80" style="color:#3a9a60" transform="rotate(-24 83 230)"/></svg>
+<svg class="sp" viewBox="0 0 60 50" stroke="#2fb58a" stroke-width="3" stroke-linecap="round"><path d="M4 8l7 8M22 3l5 12M40 20l14-6"/></svg></div></div></div>
+<div class="w" style="max-width:1400px;padding:0 21px"><div class="strip">
+<div><svg viewBox="0 0 36 36"><rect x="7" y="16" width="22" height="16" rx="4" fill="#1f8a6b"/><path d="M12 16v-4a6 6 0 0112 0v4" stroke="#1f8a6b" stroke-width="3" fill="none"/><circle cx="18" cy="24" r="2.5" fill="#fff"/></svg><span>Encrypted<br>on your phone</span></div>
+<div><svg viewBox="0 0 36 36" fill="none" stroke="#1f8a6b" stroke-width="3" stroke-linecap="round"><path d="M10 27a7 7 0 01-1-14 9 9 0 0117 2 6 6 0 01-1 12z"/><path d="M6 30L30 6" stroke="#e8553d"/></svg><span>No cloud,<br>no account server</span></div>
+<div><svg viewBox="0 0 36 36" fill="none" stroke="#e8553d" stroke-width="3.2"><circle cx="18" cy="18" r="13"/><path d="M9 27L27 9"/></svg><span>No ads,<br>no trackers</span></div>
+<div><svg viewBox="0 0 36 36" fill="none" stroke="#1f8a6b" stroke-width="2.4"><circle cx="18" cy="18" r="14"/><path d="M4 18h28M18 4c6 5 6 23 0 28M18 4c-6 5-6 23 0 28"/></svg><span>English · Español · 日本語</span></div>
+<div><svg viewBox="0 0 36 36"><path d="M18 31C5 22 4 12 10 8c4-2 7 0 8 3 1-3 4-5 8-3 6 4 5 14-8 23z" fill="#1f9d78"/></svg><span>Free core, forever</span></div></div></div>
+
+<section id="overview" class="tl c2"><div class="w"><h2>Eleven calm tools, one tap apart.</h2><p class="s">Your Dashboard shows every module at a glance.</p>
+<div class="tiles">
+<div class="t" style="--c:#e8f5ee"><i>🗓️</i>Planner</div><div class="t" style="--c:#fdf3df"><i>😊</i>Pixel</div><div class="t" style="--c:#fdeeea"><i>🔔</i>Reminders</div><div class="t" style="--c:#e5f4f3"><i>📄</i>Paper Notes</div><div class="t" style="--c:#eceef9"><i>📊</i>Dashboard</div><div class="t" style="--c:#fdf0de"><i>📦</i>Inventory</div>
+<div class="t" style="--c:#e7f2f7"><i>✈️</i>Trip</div><div class="t" style="--c:#fdefe2"><i>💌</i>Envelopes</div><div class="t" style="--c:#fdeee8"><i>❤️</i>Wellness</div><div class="t" style="--c:#fdf2df"><i>🎁</i>Greetings</div>
+<div class="tip"><svg width="64" height="30" viewBox="0 0 64 30" fill="none" stroke="#7d948b" stroke-width="1.5"><path d="M62 22C40 2 14 4 3 20M3 20l8-1M3 20l3-8"/></svg><span>Tap any card<br>to jump straight in.</span><svg viewBox="0 0 40 70"><use href="#lf" style="color:#4b9d63" transform="rotate(50 20 35)"/></svg></div></div></div></section>
+
+<section id="premium" style="padding:0 20px"><div class="pm"><div><span class="pill">Premium Modules</span><h2>More tools for a<br>more organised life.</h2><p>Unlock powerful features to manage more with ease and style.</p><a class="go" href="#get">Go Premium →</a></div>
+<div class="tiles"><div class="t"><i>🏠</i>Home<br>Inventory</div><div class="t"><i>👥</i>Meetings</div><div class="t"><i>✈️</i>Trip</div><div class="t"><i>💼</i>Envelopes</div><div class="t"><i>❤️</i>Wellness</div></div></div></section>
+
+<section id="privacy"><div class="pv">
+<svg width="104" height="120" viewBox="0 0 104 120" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fa77f"/><stop offset="1" stop-color="#0f6b52"/></linearGradient></defs><path d="M52 3l46 16v36c0 28-19 48-46 60C25 103 6 83 6 55V19z" fill="url(#sg)"/><rect x="34" y="52" width="36" height="30" rx="6" fill="#fff"/><path d="M41 52v-8a11 11 0 0122 0v8" stroke="#fff" stroke-width="6" fill="none"/><circle cx="52" cy="66" r="4" fill="#1f8a6b"/></svg>
+<div style="grid-column:2"><h2>Privacy &amp; Security</h2><h3>Your Data. Your Control.</h3><p>ePaper Journal keeps your information safe with local-only, encrypted storage (SQLCipher) and Android Keystore.</p></div><div class="dv"></div>
+<ul class="ck"><li>No cloud</li><li>No ads</li><li>No tracking</li></ul>
+<svg class="lock" width="400" height="230" viewBox="0 0 400 230" aria-hidden="true"><defs><linearGradient id="lk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fa882"/><stop offset="1" stop-color="#0d6a52"/></linearGradient></defs>
+<use href="#lf" x="40" y="110" width="46" height="84" style="color:#3a9a60" transform="rotate(-30 63 152)"/><use href="#lf" x="68" y="90" width="42" height="76" style="color:#2f8a55" transform="rotate(-8 89 128)"/><use href="#lf" x="290" y="96" width="46" height="84" style="color:#2f8a55" transform="rotate(32 313 138)"/><use href="#lf" x="320" y="118" width="40" height="72" style="color:#46a56a" transform="rotate(60 340 154)"/>
+<path d="M148 100V70a52 52 0 01104 0v30" stroke="#0e6c54" stroke-width="22" fill="none"/><rect x="124" y="92" width="152" height="124" rx="24" fill="url(#lk)"/><circle cx="200" cy="140" r="15" fill="#e8f7ef"/><path d="M193 148h14l3 38h-20z" fill="#e8f7ef"/></svg></div></section>
+
+<section class="how c2"><div class="w"><h2 style="font-size:35px">How it works</h2><p class="s">Get started in 3 simple steps.</p>
+<div class="stp"><div class="st"><b class="n">1</b><span class="ic"><svg width="32" height="34"><use href="#gp"/></svg></span><span><strong>Install</strong>from Google Play</span></div><span class="ar"></span>
+<div class="st"><b class="n">2</b><span class="ic">📱</span><span><strong>Open &amp; Explore</strong>your Dashboard</span></div><span class="ar"></span>
+<div class="st"><b class="n">3</b><span class="ic">⭐</span><span><strong>Start your</strong>journey</span></div></div></div></section>
+
+<section id="get" style="padding:0 20px"><div class="cta"><div><h2>Ready to organise your life?</h2><p>Download ePaper Journal now and start your journey today.</p></div>
+<a class="play" href="#" data-m="footer"><svg><use href="#gp"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></a>
+<svg style="position:absolute;right:0;bottom:-6px" width="190" height="130" viewBox="0 0 190 130" aria-hidden="true"><use href="#lf" x="90" y="0" width="52" height="92" style="color:#4b9d63" transform="rotate(28 116 46)"/><use href="#lf" x="125" y="30" width="48" height="86" style="color:#2f8a55" transform="rotate(56 149 73)"/><use href="#lf" x="60" y="40" width="40" height="72" style="color:#69b57d" transform="rotate(8 80 76)"/></svg></div></section>
+</main>
+<footer id="foot"><div class="in"><a class="logo" href="#top"><svg><use href="#lg"/></svg><span>ePaper<br>Journal</span></a>
+<nav><a href="#overview">Features</a><a href="#premium">Premium</a><a href="#privacy">Privacy</a><a href="#get">Pricing</a><a href="#foot">FAQ</a></nav>
+<div class="rt"><span class="lang" style="border:0;box-shadow:none;background:none">EN ⌄</span><a class="ct" href="mailto:support@epaperjournal.com">✉ Need help? Contact us</a></div></div></footer>
+<script>
+// Play links with UTM: replace REPLACE_ME with the real listing id
+document.querySelectorAll('[data-m]').forEach(a=>a.href='https://play.google.com/store/apps/details?id=REPLACE_ME&utm_source=landing&utm_medium='+a.dataset.m);
+</script></body></html>

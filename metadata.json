@@ -1,0 +1,6 @@
+{
+  "name": "ePaper Journal",
+  "description": "Plan your day, track 53 moods, and keep paper-style notes & reminders. Encrypted locally on your device—no cloud, no ads. 7-day free trial.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

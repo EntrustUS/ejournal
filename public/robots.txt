@@ -1,0 +1,57 @@
+# ePaper Journal — Robots & Crawler Policy
+User-agent: *
+Allow: /
+Allow: /assets/aistudio/image_12752e80.png
+Allow: /assets/aistudio/image_12752e80.webp
+Allow: /assets/aistudio/mobile-app-dashboard-screen_fd704365.jpg
+Allow: /assets/aistudio/mobile-app-dashboard-screen_fd704365.webp
+Allow: /assets/aistudio/mobile-app-dashboard-screen_fd704365-540w.webp
+Allow: /og-image.jpg
+Disallow: /assets/aistudio/
+
+# Search & AI Answer Engines
+User-agent: Googlebot
+Allow: /
+Allow: /assets/aistudio/image_12752e80.png
+Allow: /assets/aistudio/image_12752e80.webp
+Allow: /assets/aistudio/mobile-app-dashboard-screen_fd704365.jpg
+Allow: /assets/aistudio/mobile-app-dashboard-screen_fd704365.webp
+Allow: /assets/aistudio/mobile-app-dashboard-screen_fd704365-540w.webp
+Allow: /og-image.jpg
+Disallow: /assets/aistudio/
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+Allow: /assets/aistudio/image_12752e80.png
+Allow: /assets/aistudio/image_12752e80.webp
+Allow: /assets/aistudio/mobile-app-dashboard-screen_fd704365.jpg
+Allow: /assets/aistudio/mobile-app-dashboard-screen_fd704365.webp
+Allow: /assets/aistudio/mobile-app-dashboard-screen_fd704365-540w.webp
+Allow: /og-image.jpg
+Disallow: /assets/aistudio/
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+Sitemap: https://epaperjournal.com/sitemap.xml

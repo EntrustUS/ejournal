@@ -1,0 +1,328 @@
+/* ePaper Journal — Feedback Form Styling */
+
+.feedback-section {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(14, 107, 94, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(242, 132, 92, 0.09) 0%, transparent 42%),
+    linear-gradient(180deg, #EDF8F3 0%, #E7F7F0 55%, #F2FBF7 100%);
+}
+
+.dark .feedback-section {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(143, 224, 192, 0.1) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(14, 107, 94, 0.18) 0%, transparent 42%),
+    linear-gradient(180deg, #0B2520 0%, #0D2B25 55%, #091F1B 100%);
+}
+
+/* Subtle architectural dot-grid background pattern */
+.feedback-bg-pattern {
+  background-image: radial-gradient(rgba(14, 107, 94, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 45%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 45%, transparent 100%);
+}
+
+.dark .feedback-bg-pattern {
+  background-image: radial-gradient(rgba(143, 224, 192, 0.12) 1px, transparent 1px);
+}
+
+/* Soft ambient botanical glow orbs */
+.feedback-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(64px);
+  opacity: 0.45;
+  z-index: 0;
+}
+
+.feedback-orb-1 {
+  width: 320px;
+  height: 320px;
+  top: -60px;
+  left: -80px;
+  background: rgba(143, 224, 192, 0.35);
+}
+
+.feedback-orb-2 {
+  width: 280px;
+  height: 280px;
+  bottom: -60px;
+  right: -60px;
+  background: rgba(242, 132, 92, 0.18);
+}
+
+.dark .feedback-orb-1 {
+  background: rgba(14, 107, 94, 0.32);
+}
+
+.dark .feedback-orb-2 {
+  background: rgba(143, 224, 192, 0.12);
+}
+
+.feedback-highlight-card {
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.feedback-highlight-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -10px rgba(14, 107, 94, 0.16);
+}
+
+.dark .feedback-highlight-card:hover {
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.45);
+}
+
+.feedback-card {
+  box-shadow:
+    0 1px 2px rgba(18, 51, 46, 0.04),
+    0 12px 32px -12px rgba(14, 107, 94, 0.14),
+    0 24px 56px -20px rgba(18, 51, 46, 0.1);
+}
+
+.dark .feedback-card {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.24),
+    0 16px 40px -12px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(143, 224, 192, 0.06);
+}
+
+.feedback-input {
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.feedback-input:focus {
+  outline: none;
+  border-color: #0E6B5E;
+  box-shadow: 0 0 0 3px rgba(14, 107, 94, 0.14);
+}
+
+.dark .feedback-input:focus {
+  border-color: #8FE0C0;
+  box-shadow: 0 0 0 3px rgba(143, 224, 192, 0.16);
+}
+
+.feedback-star-btn {
+  transition:
+    transform 0.15s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.15s ease;
+}
+
+.feedback-star-btn:hover {
+  transform: scale(1.14);
+}
+
+.feedback-star-btn:active {
+  transform: scale(0.95);
+}
+
+.feedback-submit-btn {
+  transition:
+    background-color 0.18s ease,
+    transform 0.15s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.18s ease;
+}
+
+.feedback-submit-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -6px rgba(14, 107, 94, 0.35);
+}
+
+.feedback-submit-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+@keyframes feedback-banner-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.feedback-banner {
+  animation: feedback-banner-in 0.24s ease-out forwards;
+}
+
+@keyframes feedback-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.feedback-modal-panel {
+  animation: feedback-modal-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+
+/* Celebration / Success Screen Animations */
+.feedback-success-view {
+  animation: feedbackSuccessEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes feedbackSuccessEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.feedback-success-badge {
+  animation: feedbackBadgePop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.08s both;
+}
+
+@keyframes feedbackBadgePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-14deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.08) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.feedback-success-ring {
+  position: absolute;
+  inset: 6px;
+  border-radius: 9999px;
+  border: 2px solid rgba(14, 107, 94, 0.28);
+  animation: feedbackRingPulse 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.dark .feedback-success-ring {
+  border-color: rgba(143, 224, 192, 0.32);
+}
+
+.feedback-success-ring-2 {
+  animation-delay: 0.6s;
+}
+
+@keyframes feedbackRingPulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.feedback-sparkle {
+  position: absolute;
+  z-index: 12;
+  animation: feedbackSparkleFloat 2.4s ease-in-out infinite;
+}
+
+.feedback-sparkle-1 {
+  top: 2px;
+  right: 2px;
+  animation-delay: 0.15s;
+}
+
+.feedback-sparkle-2 {
+  bottom: 6px;
+  left: 2px;
+  animation-delay: 0.9s;
+}
+
+@keyframes feedbackSparkleFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(-5px) scale(1.18);
+    opacity: 1;
+  }
+}
+
+/* Confetti Burst */
+.feedback-confetti-piece {
+  position: absolute;
+  top: -12px;
+  left: calc(4% + (var(--confetti-index) * 3.8%));
+  width: 9px;
+  height: 14px;
+  border-radius: 3px;
+  opacity: 0;
+  animation: feedbackConfettiFall 2.6s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+  animation-delay: calc((var(--confetti-index) % 6) * 0.08s);
+}
+
+.feedback-confetti-0 {
+  background-color: #0E6B5E;
+}
+.feedback-confetti-1 {
+  background-color: #8FE0C0;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+}
+.feedback-confetti-2 {
+  background-color: #F2845C;
+}
+.feedback-confetti-3 {
+  background-color: #F59E0B;
+  width: 7px;
+  height: 12px;
+}
+.feedback-confetti-4 {
+  background-color: #10B981;
+}
+.feedback-confetti-5 {
+  background-color: #38BDF8;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+}
+
+@keyframes feedbackConfettiFall {
+  0% {
+    opacity: 0;
+    transform: translateY(0) translateX(0) rotate(0deg) scale(0.7);
+  }
+  12% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(340px) translateX(calc((var(--confetti-index) - 12) * 4px)) rotate(540deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feedback-success-view,
+  .feedback-success-badge,
+  .feedback-success-ring,
+  .feedback-sparkle,
+  .feedback-confetti-piece {
+    animation: none !important;
+  }
+
+  .feedback-confetti-piece {
+    display: none;
+  }
+}

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- SEO:START -->
+  <title>ePaper Journal — Private Planner, Mood Journal &amp; Notes</title>
+  <meta name="description"
+    content="Plan your day, track 53 moods, and keep paper-style notes &amp; reminders. Encrypted locally on your device—no cloud, no ads. 7-day free trial." />
+  <meta name="keywords"
+    content="private journal app, encrypted diary, offline planner, mood tracker, bullet journal app, paper notes app, home inventory app, kakeibo budget app, local encrypted journal" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://epaperjournal.com/" />
+  <link rel="alternate" hreflang="en" href="https://epaperjournal.com/" />
+  <link rel="alternate" hreflang="es" href="https://epaperjournal.com/es/" />
+  <link rel="alternate" hreflang="ja" href="https://epaperjournal.com/ja/" />
+  <link rel="alternate" hreflang="x-default" href="https://epaperjournal.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ePaper Journal" />
+  <meta property="og:title" content="ePaper Journal — Private Planner, Mood Journal &amp; Notes" />
+  <meta property="og:description"
+    content="Plan your day, track 53 moods, and keep paper-style notes &amp; reminders. Encrypted locally on your device—no cloud, no ads. 7-day free trial." />
+  <meta property="og:url" content="https://epaperjournal.com/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:image" content="https://epaperjournal.com/og-image.jpg" />
+  <meta property="og:image:secure_url" content="https://epaperjournal.com/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1376" />
+  <meta property="og:image:height" content="768" />
+  <meta property="og:image:alt"
+    content="ePaper Journal — Botanical paper notebook and pen representing private offline planning and mood journaling" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ePaper Journal — Private Planner, Mood Journal &amp; Notes" />
+  <meta name="twitter:description"
+    content="Plan your day, track 53 moods, and keep paper-style notes &amp; reminders. Encrypted locally on your device—no cloud, no ads. 7-day free trial." />
+  <meta name="twitter:image" content="https://epaperjournal.com/og-image.jpg" />
+  <meta name="twitter:image:alt"
+    content="ePaper Journal — Botanical paper notebook and pen representing private offline planning and mood journaling" />
+  <script type="application/ld+json" data-seo-managed="true">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://epaperjournal.com/#organization",
+            "name": "ePaper Journal",
+            "url": "https://epaperjournal.com",
+            "email": "support@epaperjournal.com",
+            "logo": {
+              "@type": "ImageObject",
+              "@id": "https://epaperjournal.com/#logo",
+              "url": "https://epaperjournal.com/assets/aistudio/image_12752e80.png",
+              "contentUrl": "https://epaperjournal.com/assets/aistudio/image_12752e80.png",
+              "width": 347,
+              "height": 132,
+              "caption": "ePaper Journal official logo"
+            },
+            "sameAs": [
+              "https://play.google.com/store/apps/details?id=app.epaperjournal.mobile"
+            ],
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "contactType": "customer support",
+                "email": "support@epaperjournal.com",
+                "availableLanguage": ["English", "Spanish", "Japanese"]
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://epaperjournal.com/#website",
+            "url": "https://epaperjournal.com/",
+            "name": "ePaper Journal",
+            "description": "Plan your day, track 53 moods, and keep paper-style notes & reminders. Encrypted locally on your device—no cloud, no ads. 7-day free trial.",
+            "inLanguage": ["en", "es", "ja"],
+            "publisher": { "@id": "https://epaperjournal.com/#organization" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://epaperjournal.com/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://epaperjournal.com/"
+              }
+            ]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://epaperjournal.com/#app",
+            "name": "ePaper Journal",
+            "applicationCategory": "LifestyleApplication",
+            "applicationSubCategory": "Personal Planner, Mood Journal & Life Organiser",
+            "operatingSystem": "Android",
+            "inLanguage": ["en", "es", "ja"],
+            "url": "https://epaperjournal.com/",
+            "downloadUrl": "https://play.google.com/store/apps/details?id=app.epaperjournal.mobile",
+            "installUrl": "https://play.google.com/store/apps/details?id=app.epaperjournal.mobile",
+            "image": "https://epaperjournal.com/og-image.jpg",
+            "screenshot": "https://epaperjournal.com/assets/aistudio/mobile-app-dashboard-screen_fd704365.jpg",
+            "description": "Plan your day, log your mood, keep notes and never miss a reminder. Everything stays encrypted on your phone. No cloud. No ads. No tracking.",
+            "publisher": { "@id": "https://epaperjournal.com/#organization" },
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "Monthly Access",
+                "price": "4.99",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": "https://play.google.com/store/apps/details?id=app.epaperjournal.mobile",
+                "description": "$4.99 / month · on Google Play. Includes a 7-day free trial with no card required."
+              },
+              {
+                "@type": "Offer",
+                "name": "Yearly Access",
+                "price": "29.99",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": "https://play.google.com/store/apps/details?id=app.epaperjournal.mobile",
+                "description": "$29.99 / year · save 50%. Includes a 7-day free trial with no card required."
+              },
+              {
+                "@type": "Offer",
+                "name": "Lifetime Access",
+                "price": "59.99",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": "https://play.google.com/store/apps/details?id=app.epaperjournal.mobile",
+                "description": "$59.99 one-time · paid once forever. Includes a 7-day free trial with no card required."
+              }
+            ]
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://epaperjournal.com/#webpage",
+            "url": "https://epaperjournal.com/",
+            "name": "ePaper Journal — Private Planner, Mood Journal & Notes",
+            "description": "Plan your day, track 53 moods, and keep paper-style notes & reminders. Encrypted locally on your device—no cloud, no ads. 7-day free trial.",
+            "inLanguage": "en",
+            "isPartOf": { "@id": "https://epaperjournal.com/#website" },
+            "about": { "@id": "https://epaperjournal.com/#app" },
+            "breadcrumb": { "@id": "https://epaperjournal.com/#breadcrumb" },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://epaperjournal.com/og-image.jpg",
+              "width": 1376,
+              "height": 768
+            },
+            "speakable": {
+              "@type": "SpeakableSpecification",
+              "cssSelector": ["h1", "main h2", "main p"]
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://epaperjournal.com/#faq",
+            "isPartOf": { "@id": "https://epaperjournal.com/#webpage" },
+            "inLanguage": "en",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is my data stored in the cloud?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Everything is in an encrypted database on your phone. You can export a copy or use your phone's built-in backup."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens if I lose my phone?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Restore on your new phone with your recovery key and a backup. Without the recovery key, nobody can open it, including us."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is there a free plan or only a free trial?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "All tools and modules in ePaper Journal are paid features. New users get a full 7-day free trial with no card required and no auto-renewal to explore the whole app before choosing Monthly, Yearly, or Lifetime."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the 7-day free trial need a card?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Every tool and module unlocks for 7 days with nothing charged and nothing renewing. The trial can be used once per Google account."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What's the difference between Monthly, Yearly, and Lifetime?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Monthly and Yearly unlock the full app and renew per month or year (cancel in Google Play any time). Lifetime is paid once and unlocks everything on your Google account for good."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can more than one person use it on the same phone?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Each account is separate and protected, and one purchase covers every local account on the phone."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which languages are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "English, Spanish and Japanese."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is it on iPhone?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "ePaper Journal is currently available via Google Play."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I export my data?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, at any time, as a JSON file. Exports are unencrypted, so store them carefully."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you show ads or track me?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No ads, no analytics, no trackers."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "HowTo",
+            "@id": "https://epaperjournal.com/#howto",
+            "name": "From install to your first page.",
+            "description": "Get started with ePaper Journal in 3 simple steps with local encryption and your personal recovery key.",
+            "inLanguage": "en",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "position": 1,
+                "name": "Install & create your account",
+                "text": "Set your password and PIN. It takes a minute."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 2,
+                "name": "Save your recovery key",
+                "text": "It's the only way to open your journal on a new phone."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 3,
+                "name": "Start your first page",
+                "text": "Sample data shows how each module works, and you can clear it any time."
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  <!-- SEO:END -->
+  <meta name="theme-color" content="#0E6B5E" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="application-name" content="ePaper Journal" />
+  <meta name="google-play-app" content="app-id=app.epaperjournal.mobile" />
+  <link rel="alternate" href="android-app://app.epaperjournal.mobile/https/epaperjournal.com/" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+  <link rel="alternate" type="text/plain" title="LLMs Context" href="/llms.txt" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" as="image" href="/assets/aistudio/mobile-app-dashboard-screen_fd704365.webp" type="image/webp"
+    fetchpriority="high" />
+</head>
+
+<body class="antialiased">
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>

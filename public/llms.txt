@@ -1,0 +1,60 @@
+# ePaper Journal
+
+> Your Life, Beautifully Organized. Plan your day, log your mood, keep notes and never miss a reminder. Everything stays encrypted on your phone. No cloud. No ads. No tracking.
+
+ePaper Journal is a local-first, encrypted personal planner, mood journal, and life organiser for Android available on Google Play (`app.epaperjournal.mobile`) in English, Spanish, and Japanese.
+
+## Key Facts & Brand Entity
+
+- **Official Website:** https://epaperjournal.com/
+- **Spanish Edition (Español):** https://epaperjournal.com/es/
+- **Japanese Edition (日本語):** https://epaperjournal.com/ja/
+- **Google Play Store:** https://play.google.com/store/apps/details?id=app.epaperjournal.mobile
+- **Platform:** Android (via Google Play)
+- **Languages Supported:** English (`/`), Español (`/es/`), 日本語 (`/ja/`)
+- **Support Contact:** support@epaperjournal.com
+- **Storage & Encryption:** Local-only encrypted database with encryption key stored in device secure hardware keystore. No cloud vault or central account server.
+- **Privacy Stance:** No ads, no cookies, no analytics, no advertising trackers. Minimal crash reports go to Sentry without journal content, email, or IP address. A non-personal trial eligibility marker is stored locally.
+
+## All Included Modules (7-Day Free Trial, Paid Plans)
+
+- **Dashboard** (https://epaperjournal.com/modules/dashboard/): Every module at a glance, with search and a growing streak tree
+- **Planner** (https://epaperjournal.com/modules/planner/): Day, week, month and year on one page: tasks, goals, meals, water, reflection
+- **Mood** (https://epaperjournal.com/modules/mood/): Your inner weather: 53 moods, morning & evening pages, even haiku
+- **Reminder** (https://epaperjournal.com/modules/reminder/): By time or by place, with snooze, priorities and a 30-day bin
+- **Paper Notes** (https://epaperjournal.com/modules/paper-notes/): 22 paper styles, inks, fonts and sticker packs
+- **Inventory** (https://epaperjournal.com/modules/inventory/): Everything you own, where it is and when it expires
+- **Meetings** (https://epaperjournal.com/modules/meetings/): Agendas, notes, decisions and action items
+- **Conferences** (https://epaperjournal.com/modules/meetings/): Sessions, your plan, people met and follow-ups
+- **Trip** (https://epaperjournal.com/modules/trip/): Day plans, packing lists, budgets and bookings
+- **Envelopes** (https://epaperjournal.com/modules/envelopes/): Budget envelopes for every part of the month
+- **Wellness** (https://epaperjournal.com/modules/wellness/): Breathing, sleep, movement and calm sounds
+- **Greetings** (https://epaperjournal.com/modules/greetings/): Birthdays, cards and gift ideas, never forgotten
+
+## Pricing
+
+- **7-Day Free Trial (Full Access):** All tools and modules in ePaper Journal are paid features. Every new user gets a full 7-day free trial with no credit card required and no auto-renewal to explore the entire app.
+- **Monthly / Yearly / Lifetime Access:** Paid access via Google Play ($4.99/mo, $29.99/yr, $59.99 one-time; ¥680/月, ¥3,800/年, ¥7,800買い切り) unlocks all 11 modules, 22 paper styles, 10 built-in themes + Custom theme creator, local encrypted backups, and JSON export across every local account on the device.
+
+## Key Pages (English · Español · 日本語)
+
+- **Home:** [English](https://epaperjournal.com/) · [Español](https://epaperjournal.com/es/) · [日本語](https://epaperjournal.com/ja/)
+- **Pricing:** [English](https://epaperjournal.com/pricing/) · [Español](https://epaperjournal.com/es/pricing/) · [日本語](https://epaperjournal.com/ja/pricing/)
+- **FAQ:** [English](https://epaperjournal.com/faq/) · [Español](https://epaperjournal.com/es/faq/) · [日本語](https://epaperjournal.com/ja/faq/)
+- **Privacy Policy:** [English](https://epaperjournal.com/privacy/) · [Español](https://epaperjournal.com/es/privacy/) · [日本語](https://epaperjournal.com/ja/privacy/)
+- **Account Deletion:** [English](https://epaperjournal.com/account-deletion/) · [Español](https://epaperjournal.com/es/account-deletion/) · [日本語](https://epaperjournal.com/ja/account-deletion/)
+- **Full Machine-Readable Documentation:** https://epaperjournal.com/llms-full.txt
+
+## Resumen en Español
+
+> Toda tu vida, en papel — privada por diseño. Planifica tu día, registra tu ánimo, escribe notas y no olvides ningún recordatorio. Todo permanece cifrado en tu teléfono. Sin nube. Sin anuncios. Sin rastreo.
+
+- **Sitio oficial en español:** https://epaperjournal.com/es/
+- **Precios:** Plan Mensual ($4.99), Plan Anual ($29.99), Acceso de por vida ($59.99). Prueba gratis de 7 días sin tarjeta.
+
+## 日本語概要
+
+> 暮らしのすべてを紙のように、設計からプライベートに。 予定、気分、ノート、リマインダーをひとつに。すべてのデータは端末内で暗号化されて保存されます。クラウドなし、広告なし、追跡なし。
+
+- **日本語公式サイト:** https://epaperjournal.com/ja/
+- **料金プラン:** 月額プラン（¥680）、年額プラン（¥3,800）、買い切りプラン（¥7,800）。カード不要で7日間無料お試し可能。
