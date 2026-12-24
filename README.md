@@ -67,3 +67,56 @@ Official marketing, product showcase, and legal documentation website for **ePap
 ├── package.json          # Dependencies and scripts
 └── vite.config.ts        # Vite and build configuration
 ```
+
+## Deploying with Nginx
+
+1. **Build the production bundle:**
+
+   ```bash
+   npm install
+   npm run build
+   ```
+
+   This generates the static site and prerendered routes in `dist/`.
+
+2. **Copy `dist/` to your server:**
+
+   ```bash
+   sudo mkdir -p /var/www/epaperjournal
+   sudo cp -r dist/* /var/www/epaperjournal/
+   ```
+
+3. **Create an Nginx server block** (e.g., `/etc/nginx/sites-available/epaperjournal`):
+
+   ```nginx
+   server {
+       listen 80;
+       server_name epaperjournal.com www.epaperjournal.com;
+
+       root /var/www/epaperjournal;
+       index index.html;
+
+       # Serve prerendered static routes, falling back to index.html for SPA routes
+       location / {
+           try_files $uri $uri/ /index.html;
+       }
+
+       # Cache hashed assets and optimized images
+       location ~* ^/(assets|optimized|fonts)/ {
+           expires 1y;
+           add_header Cache-Control "public, immutable";
+       }
+
+       gzip on;
+       gzip_types text/plain text/css application/javascript application/json image/svg+xml;
+   }
+   ```
+
+4. **Enable the site, test, and reload Nginx:**
+
+   ```bash
+   sudo ln -s /etc/nginx/sites-available/epaperjournal /etc/nginx/sites-enabled/
+   sudo nginx -t
+   sudo systemctl reload nginx
+   ```
+
