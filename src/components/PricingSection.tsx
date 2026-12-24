@@ -191,6 +191,7 @@ export function PricingSection({ t, lang }: PricingSectionProps) {
                       <Calendar className="h-4 w-4" />
                     </span>
                   </div>
+                  {/* Hidden price & period per request
                   <div className="mt-3 flex flex-col">
                     <span className="font-editorial text-[34px] sm:text-[38px] leading-none font-extrabold tracking-[-0.025em] tabular-nums text-forest dark:text-mint">
                       {t.pricing.monthly.price}
@@ -199,6 +200,7 @@ export function PricingSection({ t, lang }: PricingSectionProps) {
                       {t.pricing.monthly.period}
                     </span>
                   </div>
+                  */}
 
                   <div className="my-6 h-px bg-gradient-to-r from-deep/10 via-deep/[0.06] to-transparent dark:from-mint/20 dark:via-mint/10 dark:to-transparent" aria-hidden="true" />
 
@@ -282,6 +284,7 @@ export function PricingSection({ t, lang }: PricingSectionProps) {
                       </span>
                     )}
                   </div>
+                  {/* Hidden price & period per request
                   <div className="mt-3 flex flex-col">
                     <span className="font-editorial text-[34px] sm:text-[38px] leading-none font-extrabold tracking-[-0.025em] tabular-nums text-forest dark:text-mint">
                       {t.pricing.yearly.price}
@@ -290,6 +293,7 @@ export function PricingSection({ t, lang }: PricingSectionProps) {
                       {t.pricing.yearly.period}
                     </span>
                   </div>
+                  */}
 
                   <div className="my-6 h-px bg-gradient-to-r from-forest/20 via-forest/10 to-transparent dark:from-mint/25 dark:via-mint/12 dark:to-transparent" aria-hidden="true" />
 
@@ -376,6 +380,7 @@ export function PricingSection({ t, lang }: PricingSectionProps) {
                     </span>
                   </div>
 
+                  {/* Hidden price & period per request
                   <div className="mt-3 flex flex-col">
                     <span className="font-editorial text-[34px] sm:text-[38px] leading-none font-extrabold tracking-[-0.025em] tabular-nums text-mint">
                       {t.pricing.lifetime.price}
@@ -385,6 +390,7 @@ export function PricingSection({ t, lang }: PricingSectionProps) {
                       {t.pricing.lifetime.period}
                     </span>
                   </div>
+                  */}
 
                   <div className="my-6 h-px bg-gradient-to-r from-white/25 via-white/12 to-transparent" aria-hidden="true" />
 
