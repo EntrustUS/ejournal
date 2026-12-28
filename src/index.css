@@ -1,0 +1,765 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "Nunito";
+  src: url("/fonts/nunito-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+}
+
+@theme {
+  /* ePaper Journal — Brand Kit v1.0 Design System */
+  --color-forest: #0E6B5E;         /* Primary Forest */
+  --color-deep: #12332E;           /* Ink / Deep Botanical */
+  --color-night: #0B221E;          /* Darkest Ink shadow tone */
+  --color-night-elevated: #12332E; /* Elevated dark ink surface */
+  --color-mint: #8FE0C0;           /* Mint — fold & highlights */
+  --color-mint-wash: #E7F7F0;      /* Soft mint section wash */
+  --color-coral: #F2845C;          /* Coral — accent, the "e" */
+  --color-coral-soft: #F7A384;     /* Soft coral highlight */
+  --color-coral-ink: #C2532B;      /* Accessible high-contrast coral text */
+  --color-paper: #FFFFFF;          /* Paper — primary crisp background */
+  --color-paper-soft: #FAF4EC;     /* Warm Leaf Page cream accent canvas */
+  --color-paper-card: #FFFFFF;     /* Pure white elevated card */
+  --color-ink: #12332E;            /* Ink — primary text */
+  --color-ink-muted: #45615B;      /* Calm ink-sage secondary text */
+
+  --font-sans: "Nunito", "Noto Sans JP", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-editorial: "Nunito", "Noto Sans JP", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-accessible: "Nunito", "Noto Sans JP", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FFFFFF;
+    color: #12332E;
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  html.dark {
+    background-color: #081A17;
+    color: #EDF7F3;
+    color-scheme: dark;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FFFFFF;
+    color: #12332E;
+    font-weight: 600;
+  }
+
+  .dark body {
+    background-color: #081A17;
+    color: #EDF7F3;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0E6B5E;
+    outline-offset: 2px;
+  }
+
+  .dark :focus-visible {
+    outline-color: #8FE0C0;
+  }
+}
+
+/* Light & Dark editorial section surfaces */
+.hero-surface {
+  background: linear-gradient(125deg, #DFF5EB 0%, #F2FBF7 48%, #D4F1E3 100%);
+}
+
+.dark .hero-surface {
+  background: linear-gradient(125deg, #071A17 0%, #0B2621 50%, #09201C 100%);
+}
+
+.mint-banner-surface {
+  background: linear-gradient(128deg, #E3F7EE 0%, #F3FCF8 54%, #D2F1E3 100%);
+}
+
+.dark .mint-banner-surface {
+  background: linear-gradient(128deg, #0C2A24 0%, #10362E 54%, #0A241E 100%);
+}
+
+.overview-tile {
+  background-color: var(--tile-bg, #E8F5EE);
+}
+
+.dark .overview-tile {
+  background-color: var(--tile-bg-dark, #112B25);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+/* Soft botanical elevation shadows matching Brand Kit v1.0 */
+@utility tile-shadow {
+  box-shadow:
+    0 2px 5px rgba(18, 51, 46, 0.04),
+    0 10px 24px -10px rgba(14, 107, 94, 0.14);
+}
+
+@utility tile-shadow-hover {
+  box-shadow:
+    0 6px 14px rgba(18, 51, 46, 0.06),
+    0 18px 34px -12px rgba(14, 107, 94, 0.2);
+}
+
+@utility trust-shadow {
+  box-shadow:
+    0 2px 8px rgba(18, 51, 46, 0.04),
+    0 14px 30px -14px rgba(14, 107, 94, 0.14);
+}
+
+/* Tactile fine-grain paper texture */
+.paper-grain {
+  position: relative;
+}
+
+.paper-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.042;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  z-index: 1;
+}
+
+/* Delicate Forest-tinted dot journal grid */
+.dot-paper-bg {
+  background-image: radial-gradient(rgba(14, 107, 94, 0.14) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.dark .dot-paper-bg {
+  background-image: radial-gradient(rgba(143, 224, 192, 0.13) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* Crisp drafting line grid */
+.grid-paper-bg {
+  background-image:
+    linear-gradient(to right, rgba(14, 107, 94, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 107, 94, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.dark .grid-paper-bg {
+  background-image:
+    linear-gradient(to right, rgba(143, 224, 192, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(143, 224, 192, 0.065) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Fresh Mint + soft Coral + Paper warmth mesh gradient */
+.warm-mesh {
+  background-image:
+    radial-gradient(at 12% 16%, rgba(143, 224, 192, 0.34) 0px, transparent 50%),
+    radial-gradient(at 88% 12%, rgba(242, 132, 92, 0.18) 0px, transparent 48%),
+    radial-gradient(at 72% 88%, rgba(14, 107, 94, 0.12) 0px, transparent 52%);
+}
+
+.dark .warm-mesh {
+  background-image:
+    radial-gradient(at 12% 16%, rgba(14, 107, 94, 0.28) 0px, transparent 52%),
+    radial-gradient(at 88% 12%, rgba(242, 132, 92, 0.14) 0px, transparent 48%),
+    radial-gradient(at 72% 88%, rgba(143, 224, 192, 0.12) 0px, transparent 52%);
+}
+
+/* Folded corner detail — matches the Mint page fold in Leaf Page logo */
+.folded-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.folded-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(225deg, transparent 50%, rgba(143, 224, 192, 0.85) 50%);
+  border-bottom-left-radius: 6px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.dark .folded-card::after {
+  background: linear-gradient(225deg, transparent 50%, rgba(143, 224, 192, 0.42) 50%);
+}
+
+/* Deep Forest/Ink frosted glass surface */
+.glass-dark {
+  background: linear-gradient(150deg, rgba(18, 51, 46, 0.78), rgba(10, 34, 30, 0.9));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(143, 224, 192, 0.24);
+  box-shadow: 0 28px 68px -26px rgba(4, 18, 15, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Frosted clean Paper glass surface */
+.glass-paper {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(18, 51, 46, 0.09);
+  box-shadow:
+    0 2px 6px rgba(18, 51, 46, 0.05),
+    0 24px 56px -22px rgba(14, 107, 94, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+}
+
+.dark .glass-paper {
+  background: rgba(18, 51, 46, 0.86);
+  border: 1px solid rgba(143, 224, 192, 0.2);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.42),
+    0 24px 56px -22px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Clean Forest-tinted soft shadows */
+.paper-shadow {
+  box-shadow:
+    0 1px 2px rgba(18, 51, 46, 0.05),
+    0 18px 42px -18px rgba(14, 107, 94, 0.14);
+}
+
+.dark .paper-shadow {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.42),
+    0 20px 44px -18px rgba(0, 0, 0, 0.62);
+}
+
+/* Realistic hardware bezel shadow */
+.phone-shadow {
+  box-shadow:
+    0 38px 86px -22px rgba(6, 28, 24, 0.62),
+    0 14px 32px -10px rgba(6, 28, 24, 0.34),
+    0 0 0 1px rgba(255, 255, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* Smooth modern scroll-triggered reveals */
+.scroll-reveal {
+  opacity: 0;
+  transition-property: opacity, transform, filter;
+  transition-duration: 780ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-fade-up {
+  transform: translate3d(0, 34px, 0);
+}
+
+.reveal-slide-left {
+  transform: translate3d(-38px, 0, 0);
+}
+
+.reveal-slide-right {
+  transform: translate3d(38px, 0, 0);
+}
+
+.reveal-scale-in {
+  transform: scale(0.93) translate3d(0, 18px, 0);
+}
+
+.reveal-blur-up {
+  transform: translate3d(0, 26px, 0);
+  filter: blur(8px);
+}
+
+.reveal-tilt-up {
+  transform: perspective(1200px) rotateX(18deg) translate3d(0, 48px, -36px);
+  transform-origin: center bottom;
+}
+
+.reveal-flip-left {
+  transform: perspective(1300px) rotateY(15deg) translate3d(-42px, 0, -28px);
+  transform-origin: right center;
+}
+
+.reveal-flip-right {
+  transform: perspective(1300px) rotateY(-15deg) translate3d(42px, 0, -28px);
+  transform-origin: left center;
+}
+
+.reveal-depth-pop {
+  transform: perspective(1200px) translate3d(0, 22px, -96px) scale(0.9);
+  transform-origin: center center;
+}
+
+.reveal-fade-in {
+  transform: none;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: perspective(1300px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+/* Tactile 3D spatial utilities */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.perspective-scene {
+  perspective: 1400px;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.tilt-sheen {
+  position: relative;
+}
+
+.tilt-sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--sheen-opacity, 0);
+  transition: opacity 280ms ease;
+  background: radial-gradient(
+    420px circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+    rgba(255, 255, 255, 0.26),
+    rgba(143, 224, 192, 0.12) 32%,
+    transparent 66%
+  );
+  z-index: 30;
+}
+
+.dark .tilt-sheen::before {
+  background: radial-gradient(
+    420px circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+    rgba(143, 224, 192, 0.22),
+    rgba(242, 132, 92, 0.08) 34%,
+    transparent 68%
+  );
+}
+
+/* Scroll-linked moving specular reflection across 3D stages & glass surfaces */
+.scroll-glass-sweep {
+  position: relative;
+}
+
+.scroll-glass-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 25;
+  opacity: var(--scroll-sheen-opacity, 0.55);
+  background: linear-gradient(
+    118deg,
+    transparent calc(var(--scroll-sheen-pos, 40%) - 18%),
+    rgba(255, 255, 255, 0.24) var(--scroll-sheen-pos, 40%),
+    rgba(143, 224, 192, 0.16) calc(var(--scroll-sheen-pos, 40%) + 6%),
+    transparent calc(var(--scroll-sheen-pos, 40%) + 20%)
+  );
+  mix-blend-mode: soft-light;
+}
+
+.dark .scroll-glass-sweep::after {
+  background: linear-gradient(
+    118deg,
+    transparent calc(var(--scroll-sheen-pos, 40%) - 18%),
+    rgba(143, 224, 192, 0.24) var(--scroll-sheen-pos, 40%),
+    rgba(242, 132, 92, 0.1) calc(var(--scroll-sheen-pos, 40%) + 6%),
+    transparent calc(var(--scroll-sheen-pos, 40%) + 20%)
+  );
+  mix-blend-mode: screen;
+}
+
+/* Floating 3D glass prism layer styling */
+.glass-prism {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.32),
+    rgba(143, 224, 192, 0.16) 48%,
+    rgba(242, 132, 92, 0.08)
+  );
+  border: 1px solid rgba(14, 107, 94, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 20px 50px -20px rgba(14, 107, 94, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.dark .glass-prism {
+  background: linear-gradient(
+    145deg,
+    rgba(143, 224, 192, 0.18),
+    rgba(14, 107, 94, 0.12) 52%,
+    rgba(242, 132, 92, 0.08)
+  );
+  border: 1px solid rgba(143, 224, 192, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 24px 60px -22px rgba(0, 0, 0, 0.6);
+}
+
+/* Scroll snap helper */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle custom scrollbar inside modals */
+.modal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(14, 107, 94, 0.28) transparent;
+}
+
+.modal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 6px;
+}
+
+.modal-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(14, 107, 94, 0.24);
+  border-radius: 9999px;
+}
+
+.modal-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(14, 107, 94, 0.42);
+}
+
+.dark .modal-scroll {
+  scrollbar-color: rgba(143, 224, 192, 0.3) transparent;
+}
+
+.dark .modal-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(143, 224, 192, 0.26);
+}
+
+.dark .modal-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(143, 224, 192, 0.45);
+}
+
+/* Organic subtle ambient motion */
+@keyframes float-card {
+  0%, 100% {
+    transform: translate3d(0, 0, var(--float-z, 0px)) rotate(var(--float-rot, 0deg));
+  }
+  50% {
+    transform: translate3d(0, -11px, calc(var(--float-z, 0px) + 12px)) rotate(var(--float-rot, 0deg));
+  }
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -18px, 0) rotate(0deg) scale(0.88);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.96;
+  }
+  85% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(var(--petal-dx, 28px), 260px, 0) rotate(var(--petal-rot, 240deg)) scale(1.06);
+    opacity: 0;
+  }
+}
+
+@keyframes breathe-pulse {
+  0%, 100% {
+    transform: scale(0.82);
+    opacity: 0.65;
+  }
+  45% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fade-up-soft {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-float-card {
+  animation: float-card 6.8s ease-in-out infinite;
+}
+
+.animate-petal {
+  animation: petal-fall var(--petal-dur, 2.8s) cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  animation-delay: var(--petal-delay, 0s);
+}
+
+.animate-breathe {
+  animation: breathe-pulse var(--breathe-dur, 10s) ease-in-out infinite;
+}
+
+.animate-orbit-slow {
+  animation: orbit-spin 36s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbit-spin 48s linear infinite reverse;
+}
+
+@keyframes flip-tab-3d {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(-12deg) translate3d(0, 14px, -24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0deg) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up-soft 360ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-flip-tab {
+  animation: flip-tab-3d 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle animated paper & gradient atmosphere (GPU-composited only) */
+@keyframes ambient-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.06);
+  }
+}
+
+@keyframes ambient-float-alt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-26px, 20px, 0) scale(0.98);
+  }
+}
+
+@keyframes pattern-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-16px, -12px, 0);
+  }
+}
+
+@keyframes vault-ring-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hero-wave-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes hero-wave-scroll-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-wave-1 {
+  animation: hero-wave-scroll 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-hero-wave-2 {
+  animation: hero-wave-scroll-reverse 20s linear infinite;
+  will-change: transform;
+}
+
+.animate-hero-wave-3 {
+  animation: hero-wave-scroll 15s linear infinite;
+  will-change: transform;
+}
+
+.animate-ambient-float {
+  animation: ambient-float 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-ambient-float-alt {
+  animation: ambient-float-alt 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-pattern-drift {
+  animation: pattern-drift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-vault-ring {
+  animation: vault-ring-slow 54s linear infinite;
+  will-change: transform;
+}
+
+/* Editorial soft top-light glow for open canvases */
+.editorial-mesh-light {
+  background-image:
+    radial-gradient(60% 50% at 15% 10%, rgba(143, 224, 192, 0.22) 0%, transparent 70%),
+    radial-gradient(50% 45% at 88% 18%, rgba(242, 132, 92, 0.12) 0%, transparent 68%),
+    radial-gradient(55% 45% at 50% 92%, rgba(14, 107, 94, 0.08) 0%, transparent 72%);
+}
+
+.dark .editorial-mesh-light {
+  background-image:
+    radial-gradient(60% 50% at 15% 10%, rgba(14, 107, 94, 0.26) 0%, transparent 70%),
+    radial-gradient(50% 45% at 88% 18%, rgba(242, 132, 92, 0.1) 0%, transparent 68%),
+    radial-gradient(55% 45% at 50% 92%, rgba(143, 224, 192, 0.08) 0%, transparent 72%);
+}
+
+.editorial-mesh-dark {
+  background-image:
+    radial-gradient(55% 50% at 18% 15%, rgba(14, 107, 94, 0.42) 0%, transparent 72%),
+    radial-gradient(45% 40% at 85% 24%, rgba(143, 224, 192, 0.14) 0%, transparent 70%),
+    radial-gradient(50% 45% at 72% 88%, rgba(242, 132, 92, 0.12) 0%, transparent 72%);
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .animate-float-card,
+  .animate-petal,
+  .animate-breathe,
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-fade-up,
+  .animate-flip-tab,
+  .animate-ambient-float,
+  .animate-ambient-float-alt,
+  .animate-pattern-drift,
+  .animate-vault-ring,
+  .animate-hero-wave-1,
+  .animate-hero-wave-2,
+  .animate-hero-wave-3 {
+    animation: none !important;
+  }
+  .tilt-sheen::before,
+  .scroll-glass-sweep::after {
+    opacity: 0 !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Modern diagonal sheen + soft ambient glow for Feedback FAB */
+@keyframes feedback-fab-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  38%, 100% {
+    transform: translateX(240%) skewX(-22deg);
+  }
+}
+
+@keyframes feedback-fab-glow {
+  0%, 100% {
+    box-shadow:
+      0 8px 20px -6px rgba(14, 107, 94, 0.38),
+      0 0 0 1px rgba(143, 224, 192, 0.28);
+  }
+  50% {
+    box-shadow:
+      0 12px 26px -6px rgba(14, 107, 94, 0.5),
+      0 0 0 3px rgba(143, 224, 192, 0.35);
+  }
+}
+
+.feedback-fab {
+  animation: feedback-fab-glow 4s ease-in-out infinite;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+}
+
+.feedback-fab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  animation: feedback-fab-sheen 4.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+.feedback-fab:hover {
+  transform: translateY(-2px);
+}
+
+.feedback-fab:active {
+  transform: translateY(0) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feedback-fab,
+  .feedback-fab::before {
+    animation: none;
+  }
+}

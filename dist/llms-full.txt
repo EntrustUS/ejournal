@@ -1,0 +1,898 @@
+# ePaper Journal
+
+> Your Life, Beautifully Organized. Plan your day, log your mood, keep notes and never miss a reminder. Everything stays encrypted on your phone. No cloud. No ads. No tracking.
+
+ePaper Journal is a local-first, encrypted personal planner, mood journal, and life organiser for Android available on Google Play (`app.epaperjournal.mobile`) in English, Spanish, and Japanese.
+
+## Key Facts & Brand Entity
+
+- **Official Website:** https://epaperjournal.com/
+- **Spanish Edition (Español):** https://epaperjournal.com/es/
+- **Japanese Edition (日本語):** https://epaperjournal.com/ja/
+- **Google Play Store:** https://play.google.com/store/apps/details?id=app.epaperjournal.mobile
+- **Platform:** Android (via Google Play)
+- **Languages Supported:** English (`/`), Español (`/es/`), 日本語 (`/ja/`)
+- **Support Contact:** support@epaperjournal.com
+- **Storage & Encryption:** Local-only encrypted database with encryption key stored in device secure hardware keystore. No cloud vault or central account server.
+- **Privacy Stance:** No ads, no cookies, no analytics, no advertising trackers. Minimal crash reports go to Sentry without journal content, email, or IP address. A non-personal trial eligibility marker is stored locally.
+
+## All Included Modules (7-Day Free Trial, Paid Plans)
+
+- **Dashboard** (https://epaperjournal.com/modules/dashboard/): Every module at a glance, with search and a growing streak tree
+- **Planner** (https://epaperjournal.com/modules/planner/): Day, week, month and year on one page: tasks, goals, meals, water, reflection
+- **Mood** (https://epaperjournal.com/modules/mood/): Your inner weather: 53 moods, morning & evening pages, even haiku
+- **Reminder** (https://epaperjournal.com/modules/reminder/): By time or by place, with snooze, priorities and a 30-day bin
+- **Paper Notes** (https://epaperjournal.com/modules/paper-notes/): 22 paper styles, inks, fonts and sticker packs
+- **Inventory** (https://epaperjournal.com/modules/inventory/): Everything you own, where it is and when it expires
+- **Meetings** (https://epaperjournal.com/modules/meetings/): Agendas, notes, decisions and action items
+- **Conferences** (https://epaperjournal.com/modules/meetings/): Sessions, your plan, people met and follow-ups
+- **Trip** (https://epaperjournal.com/modules/trip/): Day plans, packing lists, budgets and bookings
+- **Envelopes** (https://epaperjournal.com/modules/envelopes/): Budget envelopes for every part of the month
+- **Wellness** (https://epaperjournal.com/modules/wellness/): Breathing, sleep, movement and calm sounds
+- **Greetings** (https://epaperjournal.com/modules/greetings/): Birthdays, cards and gift ideas, never forgotten
+
+## Pricing
+
+- **7-Day Free Trial (Full Access):** All tools and modules in ePaper Journal are paid features. Every new user gets a full 7-day free trial with no credit card required and no auto-renewal to explore the entire app.
+- **Monthly / Yearly / Lifetime Access:** Paid access via Google Play ($4.99/mo, $29.99/yr, $59.99 one-time; ¥680/月, ¥3,800/年, ¥7,800買い切り) unlocks all 11 modules, 22 paper styles, 10 built-in themes + Custom theme creator, local encrypted backups, and JSON export across every local account on the device.
+
+## Key Pages (English · Español · 日本語)
+
+- **Home:** [English](https://epaperjournal.com/) · [Español](https://epaperjournal.com/es/) · [日本語](https://epaperjournal.com/ja/)
+- **Pricing:** [English](https://epaperjournal.com/pricing/) · [Español](https://epaperjournal.com/es/pricing/) · [日本語](https://epaperjournal.com/ja/pricing/)
+- **FAQ:** [English](https://epaperjournal.com/faq/) · [Español](https://epaperjournal.com/es/faq/) · [日本語](https://epaperjournal.com/ja/faq/)
+- **Privacy Policy:** [English](https://epaperjournal.com/privacy/) · [Español](https://epaperjournal.com/es/privacy/) · [日本語](https://epaperjournal.com/ja/privacy/)
+- **Account Deletion:** [English](https://epaperjournal.com/account-deletion/) · [Español](https://epaperjournal.com/es/account-deletion/) · [日本語](https://epaperjournal.com/ja/account-deletion/)
+- **Full Machine-Readable Documentation:** https://epaperjournal.com/llms-full.txt
+
+## Resumen en Español
+
+> Toda tu vida, en papel — privada por diseño. Planifica tu día, registra tu ánimo, escribe notas y no olvides ningún recordatorio. Todo permanece cifrado en tu teléfono. Sin nube. Sin anuncios. Sin rastreo.
+
+- **Sitio oficial en español:** https://epaperjournal.com/es/
+- **Precios:** Plan Mensual ($4.99), Plan Anual ($29.99), Acceso de por vida ($59.99). Prueba gratis de 7 días sin tarjeta.
+
+## 日本語概要
+
+> 暮らしのすべてを紙のように、設計からプライベートに。 予定、気分、ノート、リマインダーをひとつに。すべてのデータは端末内で暗号化されて保存されます。クラウドなし、広告なし、追跡なし。
+
+- **日本語公式サイト:** https://epaperjournal.com/ja/
+- **料金プラン:** 月額プラン（¥680）、年額プラン（¥3,800）、買い切りプラン（¥7,800）。カード不要で7日間無料お試し可能。
+
+
+## Detailed Module Capabilities
+
+### Planner
+- Tasks, goals, meals with calories and a water tracker (8 glasses)
+- Notes, a daily reflection and Highlights
+- Rate your day from Rough to Great. Good days get a flower shower, and rough ones get "Tomorrow is a fresh page."
+- Categories, priorities and tags
+- One floating + button to add anything
+
+### Mood (Mood & Journal)
+- Choose from 53 moods and set the strength on an ensō ring
+- Morning and evening pages, in prose or as a haiku
+- Calendar, Reflection wave chart, Tree and World views
+- Optional weather soundscape
+- Log a mood straight from a reminder or the home-screen widget
+
+### Reminders
+- Time-based, place-based (Home, Work, Gym, Supermarket) or no alert
+- Alert strength from a quiet banner to full screen until you act
+- Snooze for 5, 10, 15 or 30 minutes, and mark items as important
+- Deleted reminders wait 30 days in the bin
+
+### Paper Notes
+- 22 paper styles: College Ruled, Cornell, Dot Journal, Grid, Legal Pad, Blueprint, Chalkboard, Kraft, Parchment and more
+- Fonts, 21 sizes, ink colours and rich formatting with undo/redo
+- Sticker and emoji packs (Cute, Flowers, Animals, Food, Aesthetic and more)
+- Autosave. Share text from any app straight into a new note.
+
+### Dashboard
+- A live status line and attention count on every card
+- Search across every module and section
+- Today’s checklist finishes with "All tasks done today"
+
+### Inventory
+Know what you own, and where.
+- 12 sections including warranty & documents, maintenance, borrowed & lent, and valuables
+- Expiry and warranty alerts before anything lapses
+- Stock counts that refill your shopping list automatically
+- Place-by-place home map so nothing gets misplaced
+
+### Meetings & Conferences
+Run meetings that end in action.
+- Agenda, notes, decisions, action items and people in one workspace
+- Full-screen meeting mode and reusable templates
+- Conferences: sessions, your personal plan, people met and takeaways
+
+### Trip
+Pack light. Plan right.
+- Day-by-day itinerary keeping times and addresses together
+- Packwise packing list grouped by bag and weather
+- Trip budget, bookings and memories photos offline on your phone
+
+### Envelopes
+Mindful money, the Japanese way.
+- Split income into 8 envelopes (4 spend, 4 save & grow)
+- Guided by Kakeibo, Arigato, Kaizen, Mottainai and Dan-sha-ri pillars
+- Allocation bloom charts for calm visual clarity
+- Freedom calculator built on the 4% rule
+
+### Wellness
+A calmer day, one breath at a time.
+- Seven pillars, including ADHD-friendly yoga and sleep & recovery
+- Breathing patterns: Calm 4·6, Box, and 4·7·8
+- Birdsong, river and night sound blends
+- Gentle weekly report reflecting your rest and rhythm
+
+### Greetings
+Never miss a birthday again.
+- Designed cards: Confetti, Bloom, Starry, Lights, Ribbon and more
+- Message ideas in warm, funny, short or formal tone
+- Share via WhatsApp, email, SMS or Telegram, or schedule with time zones
+
+## Security & Architecture Details
+
+- **Encrypted database:** Your entries live in an encrypted database. The key stays in your phone's secure hardware storage.
+- **App lock:** 4-digit PIN, fingerprint, face or phone lock, with auto-lock from immediately up to 15 minutes.
+- **Recovery key:** A personal recovery key opens your journal on a new phone. Nobody else has it, including us.
+- **Daily encrypted backups:** Seven days of automatic encrypted backups on your phone, plus export and restore whenever you want.
+- **Hidden in app switcher:** Your journal is blurred when you switch apps. With a PIN, the widget shows only counts.
+- **No tracking:** No cookies, no analytics, no ad trackers. Crash reports never include your content, email or IP.
+
+## Frequently Asked Questions (English)
+
+### What is ePaper Journal?
+
+A daily journaling app that keeps your whole day in one private place: Planner, Meeting and Conference notes, Trip plans, Mood tracking, an Expense Tracker with Japanese-style 5-pillar envelopes, 7 Wellness Pillars, and Paper Notes decorated with stickers, emoji and themes.
+
+### Which devices are supported?
+
+Android [8.0] and above on phones and tablets. Check the Google Play listing for compatibility.
+
+### Does it work offline?
+
+Yes. Your journal is stored on your device, so you can write, plan and log without internet. You need a connection only for sign-in, purchase checks and optional backup.
+
+### Which languages are supported?
+
+English –EN, Spanish-ES, Japan -JP
+
+### What can I do in Planner, Meeting, Conference and Trip?
+
+Plan your day and tasks, capture agendas, notes and action items for meetings and conferences, and organise trips with itineraries, packing lists and travel notes.
+
+### How does Mood tracking work?
+
+Log how you feel with a quick mood, optional tags and a short note, then review patterns over days, weeks and months. It is for self-reflection, not diagnosis.
+
+### What are the 5-pillar envelopes in the Expense Tracker?
+
+A Japanese-inspired budgeting style where your money is divided into five envelopes, or pillars, and each expense is recorded against one of them so you can see what is left. The five pillars are Kakeibo, Arigato, Kaizen, Mottainai, and Dan-sha-ri. You enter expenses yourself; the app never connects to your bank.
+
+### What are the 7 Wellness Pillars?
+
+Seven areas of everyday well-being that you check in on daily or weekly. The seven pillars are Mindful Breathing, Mindful Walking, Physical Exercise, ADHD-Friendly Yoga, Mindfulness & Journaling, Sleep & Recovery, and Meditation.
+
+### What can I do with Paper Notes?
+
+Write free-form notes and decorate them with stickers, emoji and themes to make your journal feel like real paper.
+
+### How does the 7-day free trial work?
+
+You get full Premium access for 7 days at no charge. Cancel at least 24 hours before it ends to avoid being billed. If you do nothing, the Yearly plan starts automatically.
+
+### Will I be charged during the trial?
+
+No. Your first charge happens only when the trial ends, and Google Play sends you a receipt.
+
+### How do I cancel the trial or subscription?
+
+Google Play Store > Payments & subscriptions > Subscriptions > ePaper Journal > Cancel. Uninstalling the app does not cancel it.
+
+### What is the difference between Yearly and Lifetime?
+
+Yearly renews every 12 months until you cancel. Lifetime is a single payment with no renewals and includes all Premium features and future Premium updates.
+
+### What happens to my journal if my subscription ends?
+
+Nothing is deleted. You keep access to your entries and can export everything at any time. [Confirm which Premium modules become view-only.]
+
+### Can I get a refund?
+
+Refunds are handled by Google Play under its policy. If you were charged by mistake, contact us promptly at support@[yourdomain].com and we will help.
+
+### I paid but Premium is not unlocked. What do I do?
+
+Open Settings > Restore Purchases while signed in with the Google account that paid. If it persists, email support with your Google order ID.
+
+### How do I export my journal?
+
+Settings > Export. Choose a Summary (an overview of a period, such as a week or month, with highlights, mood trends and expense totals) or History (your full entries with dates), select the modules and date range, then pick a format [PDF, CSV, TXT]. Save the file or send it with the Android share sheet.
+
+### Can I protect my exported file?
+
+Yes, you can add a password. Exports are created on your device and we never receive a copy.
+
+### How do I back up and restore my journal?
+
+Turn on Backup in Settings > Backup. To restore, sign in on your new device and tap Restore. [Adjust to your real backup method.]
+
+### Do you sell my data?
+
+Never.
+
+### Can you read my journal?
+
+Your entries are stored on your device and we do not read them. [Keep only if true.]
+
+### Is my mood, wellness and expense data private?
+
+Yes. It is never sold, never used for advertising and never included in analytics. See Part 1.
+
+### Do you store my card details?
+
+No. Google Play handles all payments.
+
+### Can I lock the app?
+
+Yes. Use a PIN or your fingerprint or face unlock in Settings > Security.
+
+### Do you show ads or track me across other apps?
+
+No third-party ads and no cross-app tracking.
+
+### How do I delete my account and data?
+
+Settings > Account > Delete Account, or use our web form at [https://epaperjournal.com/delete-account]. Details in Part 5.
+
+### Is the app safe for kids?
+
+The app is intended for people aged 13 and over.
+
+### Is ePaper Journal medical or financial advice?
+
+No. It is a personal journaling tool. It does not diagnose, treat or replace professional care, and it does not give financial advice. See Part 8.
+
+### What if I am struggling?
+
+If you feel unsafe or in crisis, contact your local emergency number or a crisis line right away. The app shows [country-specific helplines] in Settings > Help.
+
+### My entries are missing after changing phones.
+
+Restore from your backup, or import an export file. If you had no backup, local data cannot be recovered after uninstalling.
+
+### The app crashed.
+
+Update to the latest version. You can send a crash report from Settings > Help. Reports contain no journal content.
+
+### How do I contact support?
+
+admin@entrust-us.com, typically answered within [24–48 hours].
+
+## Preguntas Frecuentes (Español)
+
+### What is ePaper Journal?
+
+A daily journaling app that keeps your whole day in one private place: Planner, Meeting and Conference notes, Trip plans, Mood tracking, an Expense Tracker with Japanese-style 5-pillar envelopes, 7 Wellness Pillars, and Paper Notes decorated with stickers, emoji and themes.
+
+### Which devices are supported?
+
+Android [8.0] and above on phones and tablets. Check the Google Play listing for compatibility.
+
+### Does it work offline?
+
+Yes. Your journal is stored on your device, so you can write, plan and log without internet. You need a connection only for sign-in, purchase checks and optional backup.
+
+### Which languages are supported?
+
+English –EN, Spanish-ES, Japan -JP
+
+### What can I do in Planner, Meeting, Conference and Trip?
+
+Plan your day and tasks, capture agendas, notes and action items for meetings and conferences, and organise trips with itineraries, packing lists and travel notes.
+
+### How does Mood tracking work?
+
+Log how you feel with a quick mood, optional tags and a short note, then review patterns over days, weeks and months. It is for self-reflection, not diagnosis.
+
+### What are the 5-pillar envelopes in the Expense Tracker?
+
+A Japanese-inspired budgeting style where your money is divided into five envelopes, or pillars, and each expense is recorded against one of them so you can see what is left. The five pillars are Kakeibo, Arigato, Kaizen, Mottainai, and Dan-sha-ri. You enter expenses yourself; the app never connects to your bank.
+
+### What are the 7 Wellness Pillars?
+
+Seven areas of everyday well-being that you check in on daily or weekly. The seven pillars are Mindful Breathing, Mindful Walking, Physical Exercise, ADHD-Friendly Yoga, Mindfulness & Journaling, Sleep & Recovery, and Meditation.
+
+### What can I do with Paper Notes?
+
+Write free-form notes and decorate them with stickers, emoji and themes to make your journal feel like real paper.
+
+### How does the 7-day free trial work?
+
+You get full Premium access for 7 days at no charge. Cancel at least 24 hours before it ends to avoid being billed. If you do nothing, the Yearly plan starts automatically.
+
+### Will I be charged during the trial?
+
+No. Your first charge happens only when the trial ends, and Google Play sends you a receipt.
+
+### How do I cancel the trial or subscription?
+
+Google Play Store > Payments & subscriptions > Subscriptions > ePaper Journal > Cancel. Uninstalling the app does not cancel it.
+
+### What is the difference between Yearly and Lifetime?
+
+Yearly renews every 12 months until you cancel. Lifetime is a single payment with no renewals and includes all Premium features and future Premium updates.
+
+### What happens to my journal if my subscription ends?
+
+Nothing is deleted. You keep access to your entries and can export everything at any time. [Confirm which Premium modules become view-only.]
+
+### Can I get a refund?
+
+Refunds are handled by Google Play under its policy. If you were charged by mistake, contact us promptly at support@[yourdomain].com and we will help.
+
+### I paid but Premium is not unlocked. What do I do?
+
+Open Settings > Restore Purchases while signed in with the Google account that paid. If it persists, email support with your Google order ID.
+
+### How do I export my journal?
+
+Settings > Export. Choose a Summary (an overview of a period, such as a week or month, with highlights, mood trends and expense totals) or History (your full entries with dates), select the modules and date range, then pick a format [PDF, CSV, TXT]. Save the file or send it with the Android share sheet.
+
+### Can I protect my exported file?
+
+Yes, you can add a password. Exports are created on your device and we never receive a copy.
+
+### How do I back up and restore my journal?
+
+Turn on Backup in Settings > Backup. To restore, sign in on your new device and tap Restore. [Adjust to your real backup method.]
+
+### Do you sell my data?
+
+Never.
+
+### Can you read my journal?
+
+Your entries are stored on your device and we do not read them. [Keep only if true.]
+
+### Is my mood, wellness and expense data private?
+
+Yes. It is never sold, never used for advertising and never included in analytics. See Part 1.
+
+### Do you store my card details?
+
+No. Google Play handles all payments.
+
+### Can I lock the app?
+
+Yes. Use a PIN or your fingerprint or face unlock in Settings > Security.
+
+### Do you show ads or track me across other apps?
+
+No third-party ads and no cross-app tracking.
+
+### How do I delete my account and data?
+
+Settings > Account > Delete Account, or use our web form at [https://epaperjournal.com/delete-account]. Details in Part 5.
+
+### Is the app safe for kids?
+
+The app is intended for people aged 13 and over.
+
+### Is ePaper Journal medical or financial advice?
+
+No. It is a personal journaling tool. It does not diagnose, treat or replace professional care, and it does not give financial advice. See Part 8.
+
+### What if I am struggling?
+
+If you feel unsafe or in crisis, contact your local emergency number or a crisis line right away. The app shows [country-specific helplines] in Settings > Help.
+
+### My entries are missing after changing phones.
+
+Restore from your backup, or import an export file. If you had no backup, local data cannot be recovered after uninstalling.
+
+### The app crashed.
+
+Update to the latest version. You can send a crash report from Settings > Help. Reports contain no journal content.
+
+### How do I contact support?
+
+admin@entrust-us.com, typically answered within [24–48 hours].
+
+## よくある質問（日本語）
+
+### What is ePaper Journal?
+
+A daily journaling app that keeps your whole day in one private place: Planner, Meeting and Conference notes, Trip plans, Mood tracking, an Expense Tracker with Japanese-style 5-pillar envelopes, 7 Wellness Pillars, and Paper Notes decorated with stickers, emoji and themes.
+
+### Which devices are supported?
+
+Android [8.0] and above on phones and tablets. Check the Google Play listing for compatibility.
+
+### Does it work offline?
+
+Yes. Your journal is stored on your device, so you can write, plan and log without internet. You need a connection only for sign-in, purchase checks and optional backup.
+
+### Which languages are supported?
+
+English –EN, Spanish-ES, Japan -JP
+
+### What can I do in Planner, Meeting, Conference and Trip?
+
+Plan your day and tasks, capture agendas, notes and action items for meetings and conferences, and organise trips with itineraries, packing lists and travel notes.
+
+### How does Mood tracking work?
+
+Log how you feel with a quick mood, optional tags and a short note, then review patterns over days, weeks and months. It is for self-reflection, not diagnosis.
+
+### What are the 5-pillar envelopes in the Expense Tracker?
+
+A Japanese-inspired budgeting style where your money is divided into five envelopes, or pillars, and each expense is recorded against one of them so you can see what is left. The five pillars are Kakeibo, Arigato, Kaizen, Mottainai, and Dan-sha-ri. You enter expenses yourself; the app never connects to your bank.
+
+### What are the 7 Wellness Pillars?
+
+Seven areas of everyday well-being that you check in on daily or weekly. The seven pillars are Mindful Breathing, Mindful Walking, Physical Exercise, ADHD-Friendly Yoga, Mindfulness & Journaling, Sleep & Recovery, and Meditation.
+
+### What can I do with Paper Notes?
+
+Write free-form notes and decorate them with stickers, emoji and themes to make your journal feel like real paper.
+
+### How does the 7-day free trial work?
+
+You get full Premium access for 7 days at no charge. Cancel at least 24 hours before it ends to avoid being billed. If you do nothing, the Yearly plan starts automatically.
+
+### Will I be charged during the trial?
+
+No. Your first charge happens only when the trial ends, and Google Play sends you a receipt.
+
+### How do I cancel the trial or subscription?
+
+Google Play Store > Payments & subscriptions > Subscriptions > ePaper Journal > Cancel. Uninstalling the app does not cancel it.
+
+### What is the difference between Yearly and Lifetime?
+
+Yearly renews every 12 months until you cancel. Lifetime is a single payment with no renewals and includes all Premium features and future Premium updates.
+
+### What happens to my journal if my subscription ends?
+
+Nothing is deleted. You keep access to your entries and can export everything at any time. [Confirm which Premium modules become view-only.]
+
+### Can I get a refund?
+
+Refunds are handled by Google Play under its policy. If you were charged by mistake, contact us promptly at support@[yourdomain].com and we will help.
+
+### I paid but Premium is not unlocked. What do I do?
+
+Open Settings > Restore Purchases while signed in with the Google account that paid. If it persists, email support with your Google order ID.
+
+### How do I export my journal?
+
+Settings > Export. Choose a Summary (an overview of a period, such as a week or month, with highlights, mood trends and expense totals) or History (your full entries with dates), select the modules and date range, then pick a format [PDF, CSV, TXT]. Save the file or send it with the Android share sheet.
+
+### Can I protect my exported file?
+
+Yes, you can add a password. Exports are created on your device and we never receive a copy.
+
+### How do I back up and restore my journal?
+
+Turn on Backup in Settings > Backup. To restore, sign in on your new device and tap Restore. [Adjust to your real backup method.]
+
+### Do you sell my data?
+
+Never.
+
+### Can you read my journal?
+
+Your entries are stored on your device and we do not read them. [Keep only if true.]
+
+### Is my mood, wellness and expense data private?
+
+Yes. It is never sold, never used for advertising and never included in analytics. See Part 1.
+
+### Do you store my card details?
+
+No. Google Play handles all payments.
+
+### Can I lock the app?
+
+Yes. Use a PIN or your fingerprint or face unlock in Settings > Security.
+
+### Do you show ads or track me across other apps?
+
+No third-party ads and no cross-app tracking.
+
+### How do I delete my account and data?
+
+Settings > Account > Delete Account, or use our web form at [https://epaperjournal.com/delete-account]. Details in Part 5.
+
+### Is the app safe for kids?
+
+The app is intended for people aged 13 and over.
+
+### Is ePaper Journal medical or financial advice?
+
+No. It is a personal journaling tool. It does not diagnose, treat or replace professional care, and it does not give financial advice. See Part 8.
+
+### What if I am struggling?
+
+If you feel unsafe or in crisis, contact your local emergency number or a crisis line right away. The app shows [country-specific helplines] in Settings > Help.
+
+### My entries are missing after changing phones.
+
+Restore from your backup, or import an export file. If you had no backup, local data cannot be recovered after uninstalling.
+
+### The app crashed.
+
+Update to the latest version. You can send a crash report from Settings > Help. Reports contain no journal content.
+
+### How do I contact support?
+
+admin@entrust-us.com, typically answered within [24–48 hours].
+
+## Policies & Support
+
+### Privacy Policy (https://epaperjournal.com/privacy/)
+
+**Effective date:** 24 December 2026 | **Version:** 1.0
+
+**Who we are.** ePaper Journal (“we”, “us”, “our”) is operated by Entrust Software Development India (A division of ESDI Software Development LLP), A506, One World Capital, Rajpath Rangoli Road, Ahmedabad, India, 380054. For privacy questions contact our Privacy Contact: admin@entrust-us.com. Data Protection Officer: dpo@entrust-us.com
+
+**Our privacy promise.** Your journal belongs to you and always. Every entry you write stays on your device. We don't read it, we don't access it, and we never will. We will never sell your personal data. Period. We collect only the minimum information needed to keep the daily journaling app running — nothing more, nothing less.
+
+### 1. Information we collect
+
+**a) Information you give us**
+
+• Account details: email address, display name and sign-in method (email or Google Sign-In). We never see your Google password.
+
+• Journal content you create: Planner tasks, Meeting and Conference notes, Trip plans, Mood logs, Expense Tracker and envelope entries, 7 Wellness Pillars check-ins, Paper Notes, and your choice of stickers, emoji and themes.
+
+• Attachments you add, such as photos or files.
+
+• Support messages and feedback you send us.
+
+**Your journal content stays on your device — unless you choose to turn on backup or sync.**
+
+• If you do enable backup or sync, your entries are uploaded in encrypted form. They are encrypted with a key that only you hold, so even we cannot read them. And on our servers, your data remains encrypted at rest — protected whether it's stored, transferred, or waiting to sync back to your device.
+
+• You stay in control: backup and sync are off by default, and you can turn them off at any time.
+
+**b) Information collected automatically**
+
+• Device and app information: device model, Android version, app version, language, and a random app-instance identifier used for crash reports and fraud prevention.
+
+• Usage information at feature level, for example “opened Mood” or “created an export”. We never collect the text of your entries for analytics.
+
+• Approximate location (country level) from your network address, used for regional pricing, tax and compliance. We do not track your movements.
+
+• Crash and performance logs.
+
+**c) Information from optional permissions you grant**
+
+• Calendar: only if you choose to import meetings and conferences into the Planner.
+
+• Photos and camera: only for the attachments you select (we use the Android photo picker where possible).
+
+• Location: only if you choose to tag a place on a Trip entry. [Remove if not offered.]
+
+• Notifications: only for reminders you set.
+
+**d) Purchase information**
+
+• Payments are processed entirely by Google Play. We do not receive or store your card number, bank details or Google payment credentials. We receive a purchase token, product ID (Yearly, Lifetime), trial status, purchase and expiry dates and renewal state, so we can unlock premium features.
+
+**e) Exports**
+
+• When you export your journal by summary or history, the file is created on your device and goes only where you send it. We do not receive a copy.
+
+**Sensitive information. **
+
+• Mood logs, wellness check-ins and expense entries can be sensitive. We use them only to provide the features to you. We do not use them for advertising, do not sell or share them, and do not use them to make decisions about you, such as for credit, insurance or employment. Where the law requires explicit consent for health-related data, we ask for it before you first use Mood or the 7 Wellness Pillars, and you can withdraw it at any time by turning the feature off and deleting the data.
+
+**What we do not collect: **
+
+Bank logins or card numbers (the app does not connect to bank accounts), contacts, SMS, call logs, microphone recordings, precise GPS tracking, or advertising ID.
+
+### 2. How we use your information
+
+• To provide the app and its modules, and to store and display your journal.
+
+• To manage your free trial, subscription or lifetime access and restore purchases on new devices.
+
+• To back up and restore your journal, if you turn backup on.
+
+• To keep the app secure, detect fraud and abuse, and fix bugs.
+
+• To improve features and performance using aggregated usage data.
+
+• To respond to support requests.
+
+• To send service messages (receipts, security notices, policy changes). Marketing messages are sent only if you opt in, and you can opt out at any time.
+
+• To comply with legal obligations.
+
+### 3. Legal bases (GDPR / UK GDPR)
+
+**Legal bases for processing (GDPR / UK GDPR)**
+
+We only process your data when we have a valid legal reason to do so. Here's what those reasons are, and when we rely on each:
+
+• **Contract** : when we need to process data to provide the service you've asked for, such as running your journal and syncing your entries if you've enabled it.
+
+• **Legitimate interests** : when we have a genuine reason that doesn't override your rights, such as keeping the app secure, reviewing aggregated analytics, and improving how it works. We've balanced these interests against your privacy, and you can object at any time.
+
+• **Consent** : when you've given us clear permission, such as for health-related data like mood and wellness, optional permissions, notifications, and marketing. You can withdraw consent at any time, and it's as easy to say no as yes.
+
+• **Legal obligation** : when the law requires us to process data, such as for tax and accounting records.
+
+### 4. Sharing of information
+
+We do not sell your personal data and do not share it for advertising. We share data only with:
+
+• **Google Play / Google services**: billing, sign-in, app distribution and, if you choose, authorized Google Drive backup.
+
+• **Service providers** acting on our instructions: cloud hosting ([provider]), analytics ([e.g., Firebase Analytics]), crash reporting ([e.g., Firebase Crashlytics]) and customer-support tools ([provider]). They are bound by data-processing agreements and never receive your journal text.
+
+• **Legal and safety: **authorities when legally required, or to protect rights, safety and security.
+
+• **Business transfers:** in a merger or acquisition, with notice to you and the same privacy protections.
+
+We never share your data with advertisers, data brokers, employers or insurers. Anything you export or share through the Android share PDF/Image is your choice and goes to the app or person you select.
+
+### 5. Data retention
+
+• Journal content on your device: until you delete it or uninstall the app.
+
+• Account data and encrypted backups: kept while your account is active, then deleted within 30 days of your deletion request (see Part 5).
+
+• Purchase and tax records: kept as long as the law requires (commonly up to [7] years).
+
+• Analytics data: [14–26] months, then deleted or anonymised.
+
+• Crash logs: up to [90] days.
+
+• Support emails: up to [24] months after resolution.
+
+• Encrypted backup copies: overwritten within [45] days.
+
+### 6. International transfers
+
+• Your data may be processed in countries other than your own, including [India, United States, EU]. Where required, we use safeguards such as Standard Contractual Clauses and equivalent mechanisms.
+
+### 7. Your rights
+
+• Depending on where you live you may have the right to access, correct, delete, restrict or object to processing, port your data, withdraw consent, and complain to your regulator. Use the in-app tools (Settings > Privacy, including Export and Erase) or email admin@entrust-us.com. We respond within 30 days (or sooner where law requires). We never discriminate against you for exercising your rights.
+
+**Your rights by region**
+
+• Wherever you live, you have meaningful control over your data. Here's how your rights work in each region, and how to exercise them.
+
+• **EU / UK / EEA (GDPR / UK GDPR):** You have the right to access, correct, delete, and port your data, and to object to or restrict certain processing. If you believe we've handled your data improperly, you may complain to your local data protection authority and to us first, if you'd prefer.
+
+• **California (CCPA / CPRA):** We do not sell or share your personal information as defined by California law. You can request to know what we hold, ask us to delete it, or ask us to correct it.
+
+• **Washington and other US states with consumer health data laws**: We collect mood and wellness data only with your consent, we never sell it, and you can access or delete it at any time.
+
+• **India (DPDP Act, 2023):** You may access, correct, and erase your data, nominate a representative to act on your behalf, and raise a grievance with our Grievance Officer at dpo@entrust-us.com. We process your data on the basis of your consent and the legitimate uses permitted by the Act.
+
+• **Brazil (LGPD), Canada (PIPEDA), Australia (Privacy Act), Singapore (PDPA), South Africa (POPIA):** Equivalent rights are honoured through the same channels, the same requests, the same process, the same commitments.
+
+### 8. Children’s privacy
+
+• ePaper Journal is not directed at children under 13 (or under 16 where local law requires). We do not knowingly collect their data. If you believe a child has given us data, contact us and we will delete it promptly.
+
+### 9. Permissions the app requests
+
+• **Internet / network state**: for sign-in, purchase checks and optional backup.
+
+• Notifications (Android 13+): optional, for the reminders you set.
+
+• **Calendar, photos or camera, location**: optional and requested only when you use the matching feature. The app works without them.
+
+• **Biometrics**: optional app lock using your device fingerprint or face unlock. We never receive your biometric data; the Android system handles it. [Adjust to your real permissions list.]
+
+### 10. Cookies and similar technologies
+
+The app uses local storage and device identifiers needed for sign-in, settings and security. Our website uses [essential cookies and, with consent, analytics cookies].
+
+### 11. Security
+
+We use the safeguards described in Part 3. No system is perfectly secure, but we work continuously to protect your data and will notify you and regulators of a breach as the law requires.
+
+### 12. Changes to this policy
+
+We will post updates here and notify you in-app or by email for material changes, at least [14] days before they take effect.
+
+### 13. Contact us
+
+ePaper Journal, Entrust Software Development India, A506,One World Capital, Rajpath Rangoli Road,Ahmedabad-380054,India. Email: admin@entrust-us.com. Support: support@entrust-us.com.
+
+### Account and Data Deletion (https://epaperjournal.com/account-deletion/)
+
+Google Play requires an in-app deletion path and a public web link. Provide both.
+
+**In the app:** Settings > Account > Delete Account > confirm.
+
+**On the web:** [https://epaperjournal.com/delete-account] or email dpo@entrust-us.com from your registered address.
+
+### What happens
+
+• Your profile, email, preferences and any encrypted cloud backup are permanently deleted within 30 days. Journal data stored only on your device is removed when you tap Settings > Privacy > Erase all journal data, or when you uninstall the app. Export first if you want to keep a copy.
+
+• Data we must keep by law (purchase and tax records) is retained for the required period and then deleted.
+
+• **Deleting your account does not cancel your Google Play subscription.** Cancel it separately in Google Play. A Lifetime purchase is tied to your Google account and can be restored if you return, unless you ask us to remove its record.
+
+• Entries and attachments stored on your device are removed when you uninstall the app. Files you already exported or shared stay where you saved them, so delete those yourself if you no longer want them.
+
+You may also request deletion of **specific data** without closing your account (for example, mood logs, expense entries or wellness check-ins) via Settings > Privacy.
+
+### Subscription and Purchase Terms (https://epaperjournal.com/subscription-terms/)
+
+### Plans
+
+• **7-Day Free Trial** – full premium access for 7 days, available to new users on eligible plans.
+
+• **Yearly Plan** – auto-renewing subscription billed once every 12 months at [price/year, local currency shown in Google Play].
+
+• **Lifetime Plan** – a one-time purchase giving premium access to the current ePaper Journal app for the lifetime of the app (see below). No renewals.
+
+Prices are shown in your local currency at checkout and include applicable taxes where required.
+
+**Free and Premium.** [Free version includes basic Planner and Mood; Premium unlocks every module (Meeting, Conference, Trip, Paper Notes, Expense Tracker with 5-pillar envelopes, 7 Wellness Pillars), all themes, stickers and emoji packs, backup and full export.] The free trial, Yearly plan and Lifetime plan unlock the same Premium features.
+
+### How the free trial works
+
+• Choose a plan and start your 7-day free trial in Google Play. Google may ask for a payment method; you are **not charged during the trial**.
+
+• If you do not cancel **at least 24 hours before the trial ends**, the Yearly subscription starts automatically and your Google Play payment method is charged [price].
+
+• Cancel any time during the trial in Google Play and you will not be charged. You keep premium access until the trial ends.
+
+• The free trial is available once per Google account (or as Google Play allows). Unused trial time is forfeited when you purchase a plan.
+
+### Yearly renewal and cancellation
+
+• Renews automatically each year at the then-current price unless cancelled at least 24 hours before the renewal date.
+
+• We will notify you of any price change in advance; Google Play will ask you to approve increases where required.
+
+• **To cancel:** Google Play Store > profile icon > Payments & subscriptions > Subscriptions > ePaper Journal > Cancel subscription. Uninstalling the app does **not** cancel your subscription.
+
+• After cancelling you keep premium access until the end of the paid period.
+
+**Your journal stays yours.** If your trial or subscription ends, your entries are not deleted. You keep read access and can export your complete journal at any time. [Confirm: Premium modules become view-only until you renew.]
+
+### Lifetime plan
+
+Lifetime means for as long as ePaper Journal is offered and supported on Google Play for your account, not the lifetime of the purchaser. It includes all Premium features available at purchase and future Premium updates, including new themes, sticker packs and modules [confirm, or list exceptions such as optional paid sticker packs]. Cloud backup, if offered, is included within [fair-use storage of X GB]. If we ever discontinue the app, we will give at least [90] days’ notice, keep Export available throughout that period so you can save your entire journal.
+
+### Switching plans
+
+You can upgrade from a trial or Yearly plan to Lifetime at any time. Google Play handles proration of any remaining subscription time where available. Lifetime purchases do not require cancellation of Yearly separately; please cancel the Yearly plan in Google Play to avoid a future renewal charge.
+
+### Refunds
+
+All payments are handled by Google Play. Refund requests are subject to Google Play’s refund policy; generally you can request a refund through Google Play within the period Google allows. If you contact us within [48 hours] of a charge you did not intend (for example a forgotten trial), email admin@entrust-us.com with your order ID (starts with GPA.) and we will help you request a refund. Statutory consumer rights in your country are never limited by these terms.
+
+### Restore purchases
+
+Sign in with the same Google account and tap Settings > Restore Purchases. Premium access is verified securely with Google Play.
+
+### Acceptable use
+
+Premium access is for personal, non-commercial use. You may not copy, redistribute or resell our themes, sticker packs or templates, or circumvent the app’s protections. We may suspend accounts for fraud, chargeback abuse or violations.
+
+### Your content and our content
+
+You own everything you write and attach in your journal. We claim no rights to it and do not use it for advertising or to train AI models. You give us only the limited permission needed to store, back up and display it to you. The app, its design, themes, sticker packs and templates belong to Entrust Software Development India or its licensors and are licensed to you for personal use.
+
+### Governing law
+
+These terms are governed by the laws of [country/state], without affecting mandatory consumer protections where you live. Disputes: [courts/arbitration]. [Have counsel finalise.]
+
+### Data Security Statement (https://epaperjournal.com/data-security/)
+
+We treat your journal as private. Here is how we protect it. Published safeguards that actually implemented.
+
+**Encryption.** All data moves over TLS 1.2+ (HTTPS only; cleartext traffic is disabled in the app). Data stored on our servers, such as account records and encrypted backups, is encrypted at rest with AES-256. Encryption keys and sensitive tokens on your device are kept in the Android Keystore.
+
+**Local-first journal.** Your entries, expenses, moods and notes are stored on your device in an encrypted database. Backup and sync are optional and off by default. [Confirm both statements. If backups are end-to-end encrypted with a key only the user holds, say so and warn that a lost key cannot be recovered.]
+
+**App lock.** Protect your journal with a PIN or your device’s fingerprint or face unlock. The app can hide its preview in the Android recent-apps screen and block screenshots in sensitive modules such as Mood and Wellness.
+
+**Safe exports.** Exports are created only when you ask. You can password-protect summary and history exports. Once a file leaves the app, its safety depends on where you save or send it, so we recommend private storage and deleting exports you no longer need.
+
+**Sensitive data care.** Mood, wellness and expense data is never used for advertising, never sold, and never included in analytics events.
+
+**Secure payments.** We never see or store your card details. All billing goes through Google Play Billing, and every purchase is verified server-side with the Google Play Developer API before premium is unlocked.
+
+**Access control.** Production data is accessible only to authorised staff on a least-privilege basis, with multi-factor authentication and audit logging.
+
+**Minimal data.** We collect only what is necessary, avoid precise location and advertising IDs, and delete data when it is no longer needed.
+
+**App and infrastructure security.** Code is signed with Play App Signing, dependencies are monitored for vulnerabilities, APIs are rate-limited and protected against abuse, and we run regular security reviews and penetration tests [annually, by an independent firm].
+
+**Incident response.** We maintain a documented breach-response plan. If a breach affects your personal data, we will notify affected users and regulators without undue delay and within legal deadlines (for example 72 hours under GDPR).
+
+**Responsible disclosure.** Found a vulnerability? Email security@entrust-us.com with details. We acknowledge reports within 72 hours, will not take legal action against good-faith researchers, and credit contributors who wish it.
+
+### Our commitments to you
+
+• We never sell your personal data.
+
+• No third-party advertising or ad tracking in the app.
+
+• We do not read your journal and do not use it to train AI models.
+
+• You can export everything and delete your account and data at any time.
+
+• We publish clear notice of any policy change.
+
+### Google Play Data Safety (https://epaperjournal.com/google-play-data-safety/)
+
+Answer according to what your app and SDKs truly do, and review each SDK’s own data disclosure. Under Google’s definitions, data that stays only on the device is not “collected”, data sent to a service provider processing it on your behalf is not “shared”, and data uploaded in end-to-end encrypted form that you cannot read is not “collected”. Confirm these rules in the current Play Console help before submitting.
+
+### Data collection and security
+
+• Does your app collect or share required user data types? Yes.
+
+• Is all data encrypted in transit? Yes.
+
+• Do you provide a way for users to request data deletion? Yes (in-app and web link).
+
+• Committed to the Google Play Families Policy? Not applicable (not a children’s app).
+
+### Data types (starting point for the assumptions in this pack)
+
+**Data type** | **What it covers** | **Collected?** | **Shared?** | **Purpose**
+
+Email address | Account sign-in | Yes, required | No | Account management, app functionality
+
+Name | Optional display name | Yes, optional | No | Personalisation
+
+Purchase history | Trial, Yearly, Lifetime status | Yes | No | App functionality
+
+Health info | Mood logs, 7 Wellness Pillars check-ins | Only if backup or sync sends them to your servers | No | App functionality
+
+Other financial info | Expense and 5-pillar envelope entries | Only if backup or sync sends them to your servers | No | App functionality
+
+Photos and videos | Attachments on notes and trips | Only if backed up to your servers | No | App functionality
+
+Calendar events | Meetings imported into Planner | No, if processed on device only | No | App functionality
+
+Approximate location | Country-level, from network address | Yes | No | Analytics, compliance
+
+App interactions | Feature-level usage events | Yes | No | Analytics
+
+Crash logs and diagnostics | Performance data | Yes | No | App functionality, analytics
+
+Device or other IDs | App-instance ID | Yes | No | Analytics, fraud prevention
+
+Not collected: precise location, contacts, messages, audio, bank or card data. If you add place tags to Trips with precise location, add Precise location here.
+
+### Other Play Console items to complete
+
+• Privacy policy URL: [https://epaperjournal.com/privacy]
+
+• Health apps declaration (App content): complete it because the app has Mood and Wellness features, and state clearly that it is not a medical device or diagnostic tool
+
+• Financial features declaration: review the form; an app that only records expenses typed in by the user and moves no money usually has no regulated financial features, but confirm
+
+• Account deletion: add the in-app path and the web link from Part 5
+
+• App access instructions with test login (for reviewers)
+
+• Permissions: use the Android photo picker instead of broad media permissions; request calendar and location only when a feature needs them, and explain why in the app
+
+• Content rating questionnaire, answered honestly
+
+• Target audience: 13+ / 18+, not children
+
+• Ads declaration: “No ads” if true
+
+• Subscription listing: declare the free trial and base plan clearly, use Google Play Billing, and show the trial and renewal terms in the description and on the paywall
+
+• In-app products: create Yearly (subscription with a 7-day free-trial offer) and Lifetime (one-time, non-consumable managed product)
