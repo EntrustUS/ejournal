@@ -3,12 +3,14 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {seoStaticPrerenderPlugin} from './src/seo/viteSeoPlugin.ts';
 
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
       tailwindcss(),
+      seoStaticPrerenderPlugin(import.meta.dirname),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
@@ -70,5 +72,15 @@ export default defineConfig(() => {
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
+	server: {
+    host: '127.0.0.1',
+    port: 3039,
+    strictPort: true,
+
+    allowedHosts: [
+      'epaperjournal.com',
+      'www.epaperjournal.com'
+    ]
+   },
   };
 });
