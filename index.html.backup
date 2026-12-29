@@ -48,7 +48,7 @@
             "@id": "https://epaperjournal.com/#organization",
             "name": "ePaper Journal",
             "url": "https://epaperjournal.com",
-            "email": "support@epaperjournal.com",
+            "email": "admin@epaperjournal.com",
             "logo": {
               "@type": "ImageObject",
               "@id": "https://epaperjournal.com/#logo",
@@ -65,7 +65,7 @@
               {
                 "@type": "ContactPoint",
                 "contactType": "customer support",
-                "email": "support@epaperjournal.com",
+                "email": "admin@epaperjournal.com",
                 "availableLanguage": ["English", "Spanish", "Japanese"]
               }
             ]

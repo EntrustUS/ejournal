@@ -1,14 +1,16 @@
-import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import { defineConfig } from 'vite';
+import { feedbackExcelPlugin } from './vite-plugins/feedbackExcel.ts';
+import { seoPrerenderPlugin } from './vite-plugins/seoPrerender.ts';
 
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
-      tailwindcss(),
+      feedbackExcelPlugin(import.meta.dirname),
+      seoPrerenderPlugin(),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
@@ -45,9 +47,6 @@ export default defineConfig(() => {
             ) {
               return 'react-vendor';
             }
-            if (id.includes('node_modules/lucide-react/')) {
-              return 'icons-vendor';
-            }
           },
         },
       },
@@ -55,7 +54,7 @@ export default defineConfig(() => {
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
     optimizeDeps: {
-      include: ['react', 'react-dom', 'react-dom/client', 'lucide-react'],
+      include: ['react', 'react-dom', 'react-dom/client'],
     },
     resolve: {
       dedupe: ['react', 'react-dom'],
@@ -69,8 +68,6 @@ export default defineConfig(() => {
       hmr: process.env.DISABLE_HMR !== 'true',
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
-    },
-    server: {
       host: '127.0.0.1',
       port: 3039,
       strictPort: true,

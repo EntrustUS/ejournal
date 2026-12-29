@@ -1,66 +1,147 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { HomePage } from './pages/HomePage';
-import { FeaturesPage } from './pages/FeaturesPage';
-import { HighlightsPage } from './pages/HighlightsPage';
-import { PricingPage } from './pages/PricingPage';
-import { SecurityPage } from './pages/SecurityPage';
-import { FaqPage } from './pages/FaqPage';
-import { FeedbackPage } from './pages/FeedbackPage';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { LanguageContext } from './i18n/LanguageContext';
+import { isLanguage, isLocale, loadDictionary, type Dictionary, type Language } from './i18n/languages';
+import type { Locale } from './i18n/locales';
+import { loadPage, type PageComponent } from './pages/registry';
+import { applyHead } from './seo/applyHead';
+import { matchUrl, urlFor, type RouteId } from './seo/routes';
 
-function normalizePath(pathname: string): string {
-  const clean = pathname.replace(/\.html$/i, '').replace(/\/+$/, '') || '/';
-  if (clean === '/index') return '/';
-  return clean;
+export interface View {
+  route: RouteId;
+  locale: Locale;
+  language: Language;
+  Page: PageComponent;
+  dictionary: Dictionary | null;
 }
 
-export default function App() {
-  const [route, setRoute] = useState<string>(() =>
-    typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/'
+/** The language a visitor asked for, by link, earlier choice or browser setting. */
+function preferredLanguage(): Language {
+  let saved: string | null = null;
+  try {
+    saved = localStorage.getItem('lang');
+  } catch {
+    // Storage can be blocked.
+  }
+  const requested = new URLSearchParams(window.location.search).get('lang');
+  const candidates = [requested, saved, navigator.language.slice(0, 2)];
+  return candidates.find((l): l is Language => !!l && isLanguage(l)) ?? 'en';
+}
+
+const newEntry = () => ({ entry: `${Date.now()}-${Math.random()}` });
+
+export default function App({ initialView }: { initialView: View }) {
+  const [view, setView] = useState(initialView);
+  const latest = useRef(0);
+  // Languages without their own URLs are applied on top of the English pages.
+  const overlay = useRef<Language>('en');
+  // Scroll positions by history entry. The browser restores too early, before the page has loaded.
+  const positions = useRef(new Map<string, number>());
+  const currentEntry = useRef('');
+  const pendingScroll = useRef<(() => void) | null>(null);
+
+  // The old page stays visible until the next one has loaded.
+  const show = useCallback(async (scroll?: () => void) => {
+    const request = ++latest.current;
+    const { locale, route } = matchUrl(window.location.pathname);
+    const language = locale === 'en' ? overlay.current : locale;
+    try {
+      const [Page, dictionary] = await Promise.all([loadPage(route), loadDictionary(language)]);
+      if (request !== latest.current) return;
+      pendingScroll.current = scroll ?? null;
+      setView({ route, locale, language, Page, dictionary });
+      applyHead(route, locale, language, dictionary);
+    } catch {
+      // Page files change on each deploy; a full load fetches the current ones.
+      window.location.reload();
+    }
+  }, []);
+
+  useLayoutEffect(() => {
+    currentEntry.current = window.history.state?.entry ?? '';
+    pendingScroll.current?.();
+    pendingScroll.current = null;
+  }, [view]);
+
+  useEffect(() => {
+    const onScroll = () => positions.current.set(currentEntry.current, window.scrollY);
+    // Reloads and visits from other sites still use the browser's own restoration.
+    const onPageHide = () => (window.history.scrollRestoration = 'auto');
+    const onPageShow = () => (window.history.scrollRestoration = 'manual');
+    onPageShow();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('pagehide', onPageHide);
+    window.addEventListener('pageshow', onPageShow);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('pagehide', onPageHide);
+      window.removeEventListener('pageshow', onPageShow);
+    };
+  }, []);
+
+  const applyLanguage = useCallback(
+    (language: Language, replace: boolean) => {
+      const { route } = matchUrl(window.location.pathname);
+      const locale: Locale = isLocale(language) ? language : 'en';
+      // The 404 page has no language URLs, so every language is an overlay there.
+      overlay.current = isLocale(language) && route !== '404' ? 'en' : language;
+      if (route !== '404') {
+        const url = urlFor(locale, route) + window.location.hash;
+        if (url !== window.location.pathname + window.location.hash || window.location.search) {
+          window.history[replace ? 'replaceState' : 'pushState'](newEntry(), '', url);
+        }
+      }
+      void show();
+    },
+    [show]
   );
 
   useEffect(() => {
     const onPopState = () => {
-      setRoute(normalizePath(window.location.pathname));
+      const y = positions.current.get(window.history.state?.entry ?? '') ?? 0;
+      void show(() => window.scrollTo({ top: y, behavior: 'instant' }));
     };
     window.addEventListener('popstate', onPopState);
+    // A language URL always wins; only English URLs follow the visitor's preference.
+    if (initialView.locale === 'en') {
+      const prefix = window.location.pathname.split('/')[1];
+      const language = initialView.route === '404' && isLocale(prefix) ? prefix : preferredLanguage();
+      if (language !== 'en') applyLanguage(language, true);
+    }
     return () => window.removeEventListener('popstate', onPopState);
-  }, []);
+  }, [show, applyLanguage, initialView]);
 
-  const handleNavigate = useCallback((target: string) => {
-    const [rawPath, hash] = target.split('#');
-    const nextRoute = normalizePath(rawPath || '/');
-    const nextUrl = hash ? `${nextRoute}#${hash}` : nextRoute;
-
-    if (window.location.pathname + window.location.hash !== nextUrl) {
-      window.history.pushState({}, '', nextUrl);
-    }
-    setRoute(nextRoute);
-
-    if (hash) {
-      window.setTimeout(() => {
-        const el = document.getElementById(hash);
+  const handleNavigate = useCallback(
+    (url: string) => {
+      const target = new URL(url, window.location.origin);
+      if (target.href !== window.location.href) window.history.pushState(newEntry(), '', target);
+      void show(() => {
+        const el = target.hash && document.getElementById(target.hash.slice(1));
         if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 50);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'auto' });
-    }
-  }, []);
+        else window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+    },
+    [show]
+  );
 
-  switch (route) {
-    case '/features':
-      return <FeaturesPage onNavigate={handleNavigate} />;
-    case '/highlights':
-      return <HighlightsPage onNavigate={handleNavigate} />;
-    case '/pricing':
-      return <PricingPage onNavigate={handleNavigate} />;
-    case '/security':
-      return <SecurityPage onNavigate={handleNavigate} />;
-    case '/faq':
-      return <FaqPage onNavigate={handleNavigate} />;
-    case '/feedback':
-      return <FeedbackPage onNavigate={handleNavigate} />;
-    case '/':
-    default:
-      return <HomePage onNavigate={handleNavigate} />;
-  }
+  const languageState = useMemo(
+    () => ({
+      language: view.language,
+      dictionary: view.dictionary,
+      onLanguageChange: (language: Language) => {
+        try {
+          localStorage.setItem('lang', language);
+        } catch {
+          // The choice still applies to this visit.
+        }
+        applyLanguage(language, false);
+      },
+    }),
+    [view.language, view.dictionary, applyLanguage]
+  );
+
+  return (
+    <LanguageContext.Provider value={languageState}>
+      <view.Page key={view.route} onNavigate={handleNavigate} route={view.route} locale={view.locale} />
+    </LanguageContext.Provider>
+  );
 }

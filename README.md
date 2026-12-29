@@ -6,20 +6,20 @@ Official marketing, product showcase, and legal documentation website for **ePap
 
 - **Framework:** React 19 + TypeScript
 - **Build Tool:** Vite 8
-- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`)
-- **Icons:** Lucide React
-- **SEO & Static Prerendering:** Custom Vite plugin (`src/seo/viteSeoPlugin.ts`) generating localized static HTML routes, `sitemap.xml`, `robots.txt`, and `llms.txt` / `llms-full.txt`
+- **Styling:** CSS and HTML stored in each page component
+- **Spreadsheet:** `exceljs`, used by the feedback form
+- **SEO & Static Prerendering:** Custom Vite plugin (`vite-plugins/seoPrerender.ts`) that writes complete HTML for every page. Titles and descriptions live in `src/seo/routes.ts`, translations in `src/i18n/*.json` (keyed by the English text) and feature-page text in `src/modules/content.ts`. `sitemap.xml` is generated automatically
 
 ## Features
 
 - **Multi-language Support:** Localized routes for English (`/`), Spanish (`/es/`), and Japanese (`/ja/`)
-- **Interactive Product Showcase:** Module overview modals (Dashboard, Planner, Paper Notes, Mood, Wellness, Trip, Meetings, Inventory, Reminder, Envelopes, Greetings), pricing, and FAQ sections
-- **Legal & Compliance Pages:** Dedicated routes for Privacy Policy, Data Security, Google Play Data Safety, Account Deletion, and Subscription Terms
-- **Feedback Integration:** User feedback form (see [FEEDBACK_SETUP.md](FEEDBACK_SETUP.md) for configuration)
+- **Feature Pages:** One page per tool under `/features/`, such as `/features/planner/`
+- **Language Menu:** Six more languages are applied in the browser on the English pages
+- **Feedback Form:** Saves to `feedback.xlsx` while Vite is running (see [FEEDBACK_SETUP.md](FEEDBACK_SETUP.md))
 
 ## Prerequisites
 
-- **Node.js** (v18+ recommended)
+- **Node.js** (v22 or later)
 - **npm**
 
 ## Getting Started
@@ -51,20 +51,18 @@ Official marketing, product showcase, and legal documentation website for **ePap
 ## Project Structure
 
 ```text
-├── public/               # Static assets, icons, fonts, and webmanifest
+├── docs/archive/         # Old content, not published
+├── public/               # Images, icons, robots.txt, llms.txt and webmanifest
 ├── src/
-│   ├── assets/           # Unbundled images copied to dist/ on build
-│   ├── components/       # UI sections, modals, and legal page components
-│   ├── config/           # Feedback configuration
-│   ├── data/             # Localized content and asset mappings
-│   ├── seo/              # SEO metadata, head hook, and Vite prerender plugin
-│   ├── services/         # API clients (feedback submission)
-│   ├── utils/            # Focus trap and sound utilities
-│   ├── App.tsx           # Root application component
+│   ├── components/       # Page wrappers, Help Centre and Product Tour
+│   ├── i18n/             # Translations and language handling
+│   ├── modules/          # Text for the feature pages
+│   ├── pages/            # One component per page
+│   ├── seo/              # URLs, titles, descriptions and HTML generation
+│   ├── App.tsx           # Navigation and language state
 │   └── main.tsx          # Application entry point
-├── FEEDBACK_SETUP.md     # Feedback form setup instructions
-├── index.html            # HTML entry template
-├── package.json          # Dependencies and scripts
+├── vite-plugins/         # Feedback spreadsheet and SEO page generation
+├── index.html            # HTML template
 └── vite.config.ts        # Vite and build configuration
 ```
 
@@ -89,28 +87,61 @@ Official marketing, product showcase, and legal documentation website for **ePap
 3. **Create an Nginx server block** (e.g., `/etc/nginx/sites-available/epaperjournal`):
 
    ```nginx
+   # Send HTTP and www to one HTTPS address
    server {
        listen 80;
        server_name epaperjournal.com www.epaperjournal.com;
+       return 301 https://epaperjournal.com$request_uri;
+   }
+
+   server {
+       listen 443 ssl;
+       server_name www.epaperjournal.com;
+       ssl_certificate     /etc/letsencrypt/live/epaperjournal.com/fullchain.pem;
+       ssl_certificate_key /etc/letsencrypt/live/epaperjournal.com/privkey.pem;
+       return 301 https://epaperjournal.com$request_uri;
+   }
+
+   server {
+       listen 443 ssl;
+       server_name epaperjournal.com;
+       ssl_certificate     /etc/letsencrypt/live/epaperjournal.com/fullchain.pem;
+       ssl_certificate_key /etc/letsencrypt/live/epaperjournal.com/privkey.pem;
 
        root /var/www/epaperjournal;
        index index.html;
 
-       # Serve prerendered static routes, falling back to index.html for SPA routes
-       location / {
-           try_files $uri $uri/ /index.html;
-       }
+       # Keep add_header out of the location blocks below, or these stop applying there
+       add_header Strict-Transport-Security "max-age=31536000" always;
+       add_header X-Content-Type-Options "nosniff" always;
+       add_header X-Frame-Options "SAMEORIGIN" always;
+       add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+       add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
 
-       # Cache hashed assets and optimized images
-       location ~* ^/(assets|optimized|fonts)/ {
+       # One URL per page: send older .html links to the clean address
+       rewrite ^/index\.html$ / permanent;
+       rewrite ^/(features|highlights|security|pricing|faq|feedback)\.html$ /$1/ permanent;
+
+       # Serve prerendered pages, with a real 404 for unknown URLs
+       location / {
+           try_files $uri $uri/ =404;
+       }
+       error_page 404 /404.html;
+
+       # File names in /assets change with every build, so cache them for a year
+       location /assets/ {
            expires 1y;
-           add_header Cache-Control "public, immutable";
+       }
+       location /images/ {
+           expires 7d;
        }
 
        gzip on;
-       gzip_types text/plain text/css application/javascript application/json image/svg+xml;
+       gzip_types text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml;
    }
    ```
+
+   Adjust the certificate paths if yours differ. [Certbot](https://certbot.eff.org/) can create free certificates.
 
 4. **Enable the site, test, and reload Nginx:**
 
