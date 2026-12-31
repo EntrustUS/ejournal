@@ -62,17 +62,27 @@ function cell(label, ...content) {
   return td;
 }
 
+/** Only the face. Its name shows on hover and is read out by screen readers. */
+function ratingIcon(rating) {
+  if (!rating) return element('span', 'N/A', { className: 'rating none', title: 'Not rated' });
+  const badge = ratingBadge(rating);
+  const face = badge.querySelector('svg');
+  if (face) badge.replaceChildren(face, element('span', rating, { className: 'hidden' }));
+  badge.title = rating;
+  return badge;
+}
+
 function rowFor(record, open) {
   const row = element('tr');
   const title = element('button', record['Short Title'] || 'No title', { type: 'button', className: 'title' });
-  const sender = element('span', record.Email || 'No email', { className: record.Email ? 'email' : 'muted' });
+  const sender = element('span', record.Email || 'No email', { className: record.Email ? 'email' : 'muted', title: record.Email });
   row.append(
-    cell('Feedback', title, element('span', record.Details, { className: 'snippet' }), element('span', record.ID, { className: 'id' })),
+    cell('Feedback', title, element('span', record.Details, { className: 'snippet' })),
     cell('Type', typeBadge(record.Type)),
     cell('Area', record.Area || '–'),
-    cell('Rating', ratingBadge(record.Rating)),
-    cell('From', sender, element('span', record.Device, { className: 'device' })),
-    cell('Date', element('span', formatDate(record.Timestamp, { dateStyle: 'medium' })), element('span', new Date(record.Timestamp).getTime() ? formatDate(record.Timestamp, { timeStyle: 'short' }) : '', { className: 'device' }))
+    cell('Rating', ratingIcon(record.Rating)),
+    cell('From', sender, element('span', record.Device, { className: 'device', title: record.Device })),
+    cell('Date', element('span', formatDate(record.Timestamp, { dateStyle: 'medium' })), element('span', new Date(record.Timestamp).getTime() ? formatDate(record.Timestamp, { timeStyle: 'short' }) : '', { className: 'time' }))
   );
   // The whole row opens the submission, unless the visitor is selecting text to copy.
   row.addEventListener('click', () => { if (!String(getSelection())) open(); });

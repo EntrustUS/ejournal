@@ -64,7 +64,6 @@ let current = 0;
 function showDetail(index) {
   current = index;
   const record = records[index];
-  const email = record.Email ?? '';
   $('detail-badges').replaceChildren(typeBadge(record.Type), ratingBadge(record.Rating));
   $('detail-title').textContent = record['Short Title'] || 'No title';
   $('detail-date').textContent = formatDate(record.Timestamp, { dateStyle: 'full', timeStyle: 'short' });
@@ -74,12 +73,6 @@ function showDetail(index) {
       .filter(([name]) => !SHOWN_ABOVE.includes(name))
       .flatMap(([name, value]) => [element('dt', name), element('dd', value || 'Not given', { className: value ? '' : 'muted' })])
   );
-  const canReply = email.includes('@');
-  $('detail-reply').hidden = $('detail-copy').hidden = !canReply;
-  $('detail-reply').href = canReply
-    ? `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(`Re: ${record['Short Title']} (${record.ID})`)}`
-    : '#';
-  $('detail-copy').lastElementChild.textContent = 'Copy address';
   $('detail-previous').disabled = index === 0;
   $('detail-next').disabled = index === records.length - 1;
   detail.querySelector('.detail-body').scrollTop = 0;
@@ -98,15 +91,6 @@ $('detail-previous').addEventListener('click', () => showDetail(current - 1));
 $('detail-next').addEventListener('click', () => showDetail(current + 1));
 // A click on the dialog itself is a click on the dimmed page around the panel.
 detail.addEventListener('click', (event) => { if (event.target === detail) detail.close(); });
-$('detail-copy').addEventListener('click', async () => {
-  const label = $('detail-copy').lastElementChild;
-  try {
-    await navigator.clipboard.writeText(records[current].Email);
-    label.textContent = 'Copied';
-  } catch {
-    label.textContent = 'Could not copy';
-  }
-});
 
 $('logout').addEventListener('click', async () => {
   try {
