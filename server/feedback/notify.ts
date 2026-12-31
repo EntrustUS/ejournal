@@ -4,7 +4,7 @@ import nodemailer, { type SendMailOptions } from 'nodemailer';
 import { issueEmail } from './issueEmail.ts';
 import type { FeedbackRow } from './store.ts';
 
-export const NOTIFY_EMAIL = 'ronakpanchal048@gmail.com';
+export const NOTIFY_EMAIL = 'support@epaperjournal.com';
 const NOTIFY_TYPE = 'Issue';
 /** Waits before trying again when the mail server cannot be reached. */
 const RETRY_AFTER_MS = [30_000, 5 * 60_000];
