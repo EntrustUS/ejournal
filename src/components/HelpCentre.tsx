@@ -91,7 +91,7 @@ export function HelpCentre() {
       ))}
       <p role="status">{!guides.length && !fixes.length && t('Nothing matched. Try another word.')}</p>
       <p>
-        {t('Still stuck? Email us:')} <a href="mailto:admin@epaperjournal.com">admin@epaperjournal.com</a>
+        {t('Still stuck? Email us:')} <a href="mailto:support@epaperjournal.com">support@epaperjournal.com</a>
       </p>
     </section>
   );
