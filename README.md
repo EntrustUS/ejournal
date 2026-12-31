@@ -21,7 +21,7 @@ Official marketing, product showcase, and legal documentation website for **ePap
 
 ## Prerequisites
 
-- **Node.js** (v22.18 or later)
+- **Node.js** (v22.12 or later)
 - **npm**
 
 ## Getting Started
@@ -206,7 +206,7 @@ Copy `.env.example` to `.env`, fill in the values and rebuild. Until then the si
 5. **Keep the feedback and admin server running.** In the project folder on the server, run `npm run admin:setup` once, then start `npm start` with a process manager such as systemd or PM2, so it restarts after a reboot:
 
    ```bash
-   pm2 start server/index.ts --name epaper-admin --interpreter node
+   pm2 start server/index.ts --name epaper-admin --interpreter node --node-args="--experimental-strip-types"
    pm2 save
    ```
 
