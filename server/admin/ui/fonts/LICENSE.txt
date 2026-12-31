@@ -1,0 +1,5 @@
+Figtree (c) The Figtree Project Authors, https://github.com/erikdkennedy/figtree
+Shippori Mincho (c) The Shippori Mincho Project Authors, https://github.com/fontdasu/ShipporiMincho
+
+Both are licensed under the SIL Open Font License 1.1: https://openfontlicense.org
+These are the Latin subsets from Google Fonts.

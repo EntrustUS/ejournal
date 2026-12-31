@@ -1,0 +1,57 @@
+<header class="page-head">
+  <div>
+    <h1>Dashboard</h1>
+    <p id="date" class="muted"></p>
+  </div>
+  <button id="refresh" type="button"><svg><use href="#i-refresh"/></svg><span>Refresh</span></button>
+</header>
+<p id="error" class="error" role="alert"></p>
+
+<div id="dashboard" class="loading">
+  <section class="stats" aria-label="Summary">
+    <div class="stat hero"><span class="stat-icon"><svg><use href="#i-inbox"/></svg></span><h2>Total submissions</h2><strong id="total">–</strong><p id="total-note">&nbsp;</p></div>
+    <div class="stat"><span class="stat-icon"><svg><use href="#i-today"/></svg></span><h2>Today</h2><strong id="today">–</strong><p id="today-note">&nbsp;</p></div>
+    <div class="stat"><span class="stat-icon"><svg><use href="#i-trend"/></svg></span><h2>Last 7 days</h2><strong id="week">–</strong><p id="week-note">&nbsp;</p></div>
+    <div class="stat"><span class="stat-icon"><svg><use href="#i-great"/></svg></span><h2>Positive ratings</h2><strong id="positive">–</strong><p id="positive-note">&nbsp;</p></div>
+  </section>
+
+  <div class="range">
+    <h2>Feedback counts</h2>
+    <fieldset id="range" class="segments">
+      <legend class="hidden">Period to count</legend>
+      <label><input type="radio" name="range" value="7"><span>7 days</span></label>
+      <label><input type="radio" name="range" value="30"><span>30 days</span></label>
+      <label><input type="radio" name="range" value="90"><span>90 days</span></label>
+      <label><input type="radio" name="range" value="all" checked><span>All time</span></label>
+    </fieldset>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h3>Type</h3>
+      <p id="types-note" class="muted">&nbsp;</p>
+      <ul id="types" class="bars"></ul>
+    </section>
+    <section class="card">
+      <h3>Rating</h3>
+      <p id="ratings-note" class="muted">&nbsp;</p>
+      <div id="ratings"></div>
+    </section>
+    <section class="card wide">
+      <h3>Area</h3>
+      <p id="areas-note" class="muted">&nbsp;</p>
+      <ul id="areas" class="bars two"></ul>
+    </section>
+    <section class="card wide">
+      <h3>Submissions over time</h3>
+      <p id="time-note" class="muted">&nbsp;</p>
+      <div id="time" class="columns"></div>
+      <details class="as-table"><summary>View as table</summary><div id="time-table"></div></details>
+    </section>
+    <section class="card wide">
+      <div class="card-head"><h3>Recent submissions</h3><a href="/admin/feedback">See all</a></div>
+      <ul id="recent" class="recent"></ul>
+    </section>
+  </div>
+</div>
+<script src="/admin/dashboard.js" type="module"></script>

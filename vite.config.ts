@@ -2,6 +2,7 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import { defineConfig } from 'vite';
+import { adminDashboardPlugin } from './vite-plugins/adminDashboard.ts';
 import { feedbackExcelPlugin } from './vite-plugins/feedbackExcel.ts';
 import { seoPrerenderPlugin } from './vite-plugins/seoPrerender.ts';
 
@@ -10,6 +11,7 @@ export default defineConfig(() => {
     plugins: [
       react(),
       feedbackExcelPlugin(import.meta.dirname),
+      adminDashboardPlugin(import.meta.dirname),
       seoPrerenderPlugin(),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve

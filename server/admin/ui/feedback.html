@@ -1,0 +1,48 @@
+<header class="page-head">
+  <div>
+    <h1>Feedback</h1>
+    <p class="muted"><span id="total">–</span> in total</p>
+  </div>
+  <button id="refresh" type="button"><svg><use href="#i-refresh"/></svg><span>Refresh</span></button>
+</header>
+<p id="error" class="error" role="alert"></p>
+
+<form id="filters" class="card toolbar" role="search">
+  <label class="search"><span class="hidden">Search feedback</span><svg><use href="#i-search"/></svg>
+    <input name="q" type="search" placeholder="Search feedback" maxlength="200" autocomplete="off">
+  </label>
+  <button id="filter-toggle" type="button" aria-expanded="false" aria-controls="filter-fields"><svg><use href="#i-filter"/></svg>Filters<span id="filter-count" class="count" hidden></span></button>
+  <div id="filter-fields" class="filter-fields">
+    <label>Type<select name="type"><option value="">All types</option></select></label>
+    <label>Area<select name="area"><option value="">All areas</option></select></label>
+    <label>Rating<select name="rating"><option value="">All ratings</option></select></label>
+    <label>From<input name="from" type="date"></label>
+    <label>To<input name="to" type="date"></label>
+    <label class="sort-field">Sort by<select id="sort">
+      <option value="date-desc">Newest first</option>
+      <option value="date-asc">Oldest first</option>
+      <option value="title-asc">Title, A to Z</option>
+      <option value="type-asc">Type, A to Z</option>
+      <option value="area-asc">Area, A to Z</option>
+      <option value="rating-desc">Best rating first</option>
+      <option value="rating-asc">Worst rating first</option>
+      <option value="email-asc">Email, A to Z</option>
+    </select></label>
+    <button id="clear" type="reset" disabled>Clear</button>
+  </div>
+</form>
+
+<section class="card list" aria-label="Submissions">
+  <p id="status" class="list-status muted" role="status">Loading…</p>
+  <table>
+    <thead><tr id="head"></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="pager">
+    <label>Rows per page
+      <select id="size"><option>10</option><option selected>25</option><option>50</option><option>100</option></select>
+    </label>
+    <nav id="pages" aria-label="Pages"></nav>
+  </div>
+</section>
+<script src="/admin/feedback.js" type="module"></script>

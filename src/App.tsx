@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import CookieConsentModal from './components/CookieConsentModal';
 import { LanguageContext } from './i18n/LanguageContext';
 import { isLanguage, isLocale, loadDictionary, type Dictionary, type Language } from './i18n/languages';
 import type { Locale } from './i18n/locales';
@@ -148,6 +149,7 @@ export default function App({ initialView }: { initialView: View }) {
   return (
     <LanguageContext.Provider value={languageState}>
       <view.Page key={view.route} onNavigate={handleNavigate} route={view.route} locale={view.locale} />
+      <CookieConsentModal locale={view.locale} onNavigate={handleNavigate} />
     </LanguageContext.Provider>
   );
 }

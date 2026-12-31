@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
+  <title>Admin sign in | ePaper Journal</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/admin/fonts/figtree.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/admin/fonts/shippori-mincho.woff2">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/admin/login.js" defer></script>
+</head>
+<body class="login">
+  <section class="art" aria-hidden="true">
+    <div class="art-grid"></div>
+    <div class="art-top">
+      <span class="art-pill"><span class="art-dot"></span>ePaper Journal</span>
+      <span class="art-tag">Admin Portal</span>
+    </div>
+    <div class="art-stage">
+      <div class="phone"><img src="/images/dashboard-preview.webp" alt="" width="560" height="1079"></div>
+    </div>
+    <div class="art-copy">
+      <p class="art-headline">Your editorial workspace, distilled.</p>
+      <p class="art-sub">Review reader feedback, track edition metrics, and manage your publication from one calm interface.</p>
+    </div>
+  </section>
+
+  <main>
+    <div class="panel">
+      <div class="panel-brand">
+        <span class="brand-mark"><img src="/favicon.svg" alt="" width="28" height="28"></span>
+        <span class="brand-name">ePaper Journal</span>
+        <span class="brand-badge">Admin</span>
+      </div>
+      <div class="panel-head">
+        <h1>Welcome back</h1>
+        <p class="muted">Enter your credentials to access the dashboard.</p>
+      </div>
+      <!-- post, so a password can never end up in the address bar if the script fails to load -->
+      <form id="login" method="post" action="/admin">
+        <label for="username">Username</label>
+        <div class="field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 19.5c1-3.6 3.7-5.4 7.2-5.4s6.2 1.8 7.2 5.4"/></svg>
+          <input id="username" name="username" placeholder="Enter your username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="64" required autofocus>
+        </div>
+        <label for="password">Password</label>
+        <div class="field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.3 10.5V8a3.7 3.7 0 0 1 7.4 0v2.5"/></svg>
+          <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" maxlength="256" required>
+          <button id="reveal" type="button" aria-label="Show password" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 12c2.3-4 5.4-6 9.2-6s6.9 2 9.2 6c-2.3 4-5.4 6-9.2 6s-6.9-2-9.2-6z"/><circle cx="12" cy="12" r="2.8"/><path class="slash" d="m4.5 4.5 15 15"/></svg>
+          </button>
+        </div>
+        <p id="error" class="error" role="alert"></p>
+        <button id="submit" class="primary"><span>Sign in</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5.5-5.5M19 12l-5.5 5.5"/></svg></button>
+      </form>
+      <p class="panel-foot">Protected by rate-limited session authentication.</p>
+    </div>
+  </main>
+</body>
+</html>

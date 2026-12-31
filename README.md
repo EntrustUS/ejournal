@@ -7,7 +7,7 @@ Official marketing, product showcase, and legal documentation website for **ePap
 - **Framework:** React 19 + TypeScript
 - **Build Tool:** Vite 8
 - **Styling:** one `.html` and optional `.css` file per page, plus shared styles in `src/components/layout/site.css`
-- **Spreadsheet:** `exceljs`, used by the feedback form
+- **Spreadsheet:** `exceljs`, used by the feedback form and admin dashboard
 - **SEO & Static Prerendering:** Custom Vite plugin (`vite-plugins/seoPrerender.ts`) that writes complete HTML for every page. Titles and descriptions live in `src/seo/metadata.ts`, translations in `src/i18n/translations/*.json` (keyed by the English text) and feature-page text in `src/content/features.ts`. `sitemap.xml` is generated automatically
 
 ## Features
@@ -15,7 +15,9 @@ Official marketing, product showcase, and legal documentation website for **ePap
 - **Multi-language Support:** Localized routes for English (`/`), Spanish (`/es/`), and Japanese (`/ja/`)
 - **Feature Pages:** One page per tool under `/features/`, such as `/features/planner/`
 - **Language Menu:** Six more languages are applied in the browser on the English pages
-- **Feedback Form:** Saves to `feedback.xlsx` while Vite is running (see [docs/feedback-form.md](docs/feedback-form.md))
+- **Feedback Form:** Saves to `feedback.xlsx` while Vite or `npm start` is running (see [docs/feedback-form.md](docs/feedback-form.md))
+- **Issue Emails:** Each reported issue is also emailed to `support@epaperjournal.com`
+- **Admin Dashboard:** Password-protected feedback statistics and list at `/admin` (see [docs/admin-dashboard.md](docs/admin-dashboard.md))
 
 ## Prerequisites
 
@@ -45,8 +47,11 @@ Official marketing, product showcase, and legal documentation website for **ePap
 | `npm run dev` | Start the Vite development server on port `3000` |
 | `npm run build` | Build the production bundle and prerender static SEO routes into `dist/` |
 | `npm run preview` | Preview the production build locally |
+| `npm start` | Run the feedback form and admin dashboard behind Nginx |
+| `npm run admin:setup` | Set or change the admin username and password |
+| `npm run email:setup` | Set the mailbox that emails new issues to support, and send a test |
 | `npm run typecheck` | Check types and unused code |
-| `npm test` | Check the built pages in `dist/` (run a build first) |
+| `npm test` | Check the admin dashboard and the built pages in `dist/` (run a build first) |
 | `npm run check` | Type check, build and test. Run this before every deploy |
 | `npm run clean` | Remove `dist` |
 
@@ -55,6 +60,7 @@ Official marketing, product showcase, and legal documentation website for **ePap
 ```text
 ├── docs/                 # Feedback form, SEO keywords, project status, draft legal text
 ├── public/               # Files served as they are: images, icons, robots.txt, llms.txt
+├── server/               # Feedback storage and admin dashboard, separate from the public site
 ├── src/
 │   ├── components/       # Interactive components
 │   │   └── layout/       # Header, footer, styles and scripts shared by every page
@@ -67,8 +73,8 @@ Official marketing, product showcase, and legal documentation website for **ePap
 │   ├── App.tsx           # Navigation and language state
 │   ├── config.ts         # Site name and links
 │   └── main.tsx          # Application entry point
-├── tests/                # Checks on the built site
-├── vite-plugins/         # Feedback spreadsheet and page generation
+├── tests/                # Checks on the built site and admin dashboard
+├── vite-plugins/         # Page generation, and server/ connected to Vite
 ├── index.html            # HTML template
 └── vite.config.ts        # Vite and build configuration
 ```
@@ -166,6 +172,14 @@ Copy `.env.example` to `.env`, fill in the values and rebuild. Until then the si
        }
        error_page 404 /404.html;
 
+       # Feedback form and admin dashboard (npm start)
+       location ~ ^/(admin(/|$)|api/feedback$) {
+           proxy_pass http://127.0.0.1:3040;
+           proxy_set_header Host $host;
+           proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+           proxy_set_header X-Forwarded-Proto $scheme;
+       }
+
        # File names in /assets change with every build, so cache them for a year
        location /assets/ {
            expires 1y;
@@ -189,3 +203,11 @@ Copy `.env.example` to `.env`, fill in the values and rebuild. Until then the si
    sudo systemctl reload nginx
    ```
 
+5. **Keep the feedback and admin server running.** In the project folder on the server, run `npm run admin:setup` once, then start `npm start` with a process manager such as systemd or PM2, so it restarts after a reboot:
+
+   ```bash
+   pm2 start server/index.ts --name epaper-admin --interpreter node
+   pm2 save
+   ```
+
+   Keep `feedback.xlsx` and `.env` in the project folder, never in `/var/www/epaperjournal`, where Nginx would publish them.

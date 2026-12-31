@@ -1,4 +1,4 @@
-// Handled by vite-plugins/feedbackExcel.ts, which appends to feedback.xlsx
+// Handled by server/feedback/submit.ts, which appends to feedback.xlsx
 var ENDPOINT = '/api/feedback';
 var f = document.getElementById('f'), out = document.getElementById('out');
 f.addEventListener('change', function () { document.getElementById('issue').hidden = f.elements.type.value !== 'Issue' });
