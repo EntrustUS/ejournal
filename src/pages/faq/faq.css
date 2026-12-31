@@ -1,0 +1,3 @@
+details.q{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:0 0 10px}
+details.q summary{cursor:pointer;padding:16px 20px;font-weight:600}
+details.q p{margin:0;padding:0 20px 18px}

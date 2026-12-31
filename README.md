@@ -6,20 +6,20 @@ Official marketing, product showcase, and legal documentation website for **ePap
 
 - **Framework:** React 19 + TypeScript
 - **Build Tool:** Vite 8
-- **Styling:** CSS and HTML stored in each page component
+- **Styling:** one `.html` and optional `.css` file per page, plus shared styles in `src/components/layout/site.css`
 - **Spreadsheet:** `exceljs`, used by the feedback form
-- **SEO & Static Prerendering:** Custom Vite plugin (`vite-plugins/seoPrerender.ts`) that writes complete HTML for every page. Titles and descriptions live in `src/seo/routes.ts`, translations in `src/i18n/*.json` (keyed by the English text) and feature-page text in `src/modules/content.ts`. `sitemap.xml` is generated automatically
+- **SEO & Static Prerendering:** Custom Vite plugin (`vite-plugins/seoPrerender.ts`) that writes complete HTML for every page. Titles and descriptions live in `src/seo/metadata.ts`, translations in `src/i18n/translations/*.json` (keyed by the English text) and feature-page text in `src/content/features.ts`. `sitemap.xml` is generated automatically
 
 ## Features
 
 - **Multi-language Support:** Localized routes for English (`/`), Spanish (`/es/`), and Japanese (`/ja/`)
 - **Feature Pages:** One page per tool under `/features/`, such as `/features/planner/`
 - **Language Menu:** Six more languages are applied in the browser on the English pages
-- **Feedback Form:** Saves to `feedback.xlsx` while Vite is running (see [FEEDBACK_SETUP.md](FEEDBACK_SETUP.md))
+- **Feedback Form:** Saves to `feedback.xlsx` while Vite is running (see [docs/feedback-form.md](docs/feedback-form.md))
 
 ## Prerequisites
 
-- **Node.js** (v22 or later)
+- **Node.js** (v22.18 or later)
 - **npm**
 
 ## Getting Started
@@ -45,26 +45,54 @@ Official marketing, product showcase, and legal documentation website for **ePap
 | `npm run dev` | Start the Vite development server on port `3000` |
 | `npm run build` | Build the production bundle and prerender static SEO routes into `dist/` |
 | `npm run preview` | Preview the production build locally |
-| `npm run lint` | Run TypeScript type-checking (`tsc --noEmit`) |
-| `npm run clean` | Remove `dist` and `server.js` |
+| `npm run typecheck` | Check types and unused code |
+| `npm test` | Check the built pages in `dist/` (run a build first) |
+| `npm run check` | Type check, build and test. Run this before every deploy |
+| `npm run clean` | Remove `dist` |
 
 ## Project Structure
 
 ```text
-├── docs/archive/         # Old content, not published
-├── public/               # Images, icons, robots.txt, llms.txt and webmanifest
+├── docs/                 # Feedback form, SEO keywords, project status, draft legal text
+├── public/               # Files served as they are: images, icons, robots.txt, llms.txt
 ├── src/
-│   ├── components/       # Page wrappers, Help Centre and Product Tour
-│   ├── i18n/             # Translations and language handling
-│   ├── modules/          # Text for the feature pages
-│   ├── pages/            # One component per page
-│   ├── seo/              # URLs, titles, descriptions and HTML generation
+│   ├── components/       # Interactive components
+│   │   └── layout/       # Header, footer, styles and scripts shared by every page
+│   ├── content/          # Text for the feature pages and guides
+│   ├── hooks/            # React hooks
+│   ├── i18n/             # Language handling, with one file per language in translations/
+│   ├── navigation/       # Address bar masking
+│   ├── pages/            # One folder per page, and registry.ts, which maps URLs to pages
+│   ├── seo/              # URLs, redirects, titles, descriptions and HTML generation
 │   ├── App.tsx           # Navigation and language state
+│   ├── config.ts         # Site name and links
 │   └── main.tsx          # Application entry point
-├── vite-plugins/         # Feedback spreadsheet and SEO page generation
+├── tests/                # Checks on the built site
+├── vite-plugins/         # Feedback spreadsheet and page generation
 ├── index.html            # HTML template
 └── vite.config.ts        # Vite and build configuration
 ```
+
+### Editing and adding pages
+
+- **Edit a page:** change `src/pages/<page>/<page>.html`. Translations are matched by the English text, so update the same text in every file in `src/i18n/translations/`.
+- **Header, footer or shared styles:** edit the files in `src/components/layout/` once. Every page uses them.
+- **Files ending in `.client.js`** run in the visitor's browser after the page appears.
+- **Add a page:** add its URL, title and description to `src/seo/metadata.ts`, create its folder in `src/pages/`, and add it to `src/pages/registry.ts`. Name the component after the URL, so `/cookie-policy/` is `CookiePolicyPage`.
+
+## Address bar masking
+
+While visitors browse, the address bar shows only the domain. Links, the sitemap, canonical tags and the server still use each page's real URL. Masking starts at the visitor's first action (mouse, touch or key), so search engines see the real URLs. To turn it off, set `MASK_URLS` to `false` in `src/config.ts` and rebuild.
+
+If you add Analytics, page changes inside the site need a manual `page_view` event with `currentUrl()`, because the address bar no longer changes.
+
+## Search Console and Analytics
+
+Copy `.env.example` to `.env`, fill in the values and rebuild. Until then the site contains no Google tags.
+
+1. **Search Console:** set `SEO_GOOGLE_VERIFICATION`, deploy, press Verify, then submit `https://epaperjournal.com/sitemap.xml`. A domain property verified by DNS needs no tag.
+2. **Bing (optional):** set `SEO_BING_VERIFICATION`, or import the site from Search Console in Bing Webmaster Tools.
+3. **Analytics:** set `SEO_GA_MEASUREMENT_ID`. Cookies stay off until a consent banner calls `gtag('consent', 'update', { analytics_storage: 'granted' })`. The site has no banner yet, and the Cookie Policy says no analytics are used, so change both first.
 
 ## Deploying with Nginx
 
@@ -104,6 +132,7 @@ Official marketing, product showcase, and legal documentation website for **ePap
 
    server {
        listen 443 ssl;
+       http2 on;
        server_name epaperjournal.com;
        ssl_certificate     /etc/letsencrypt/live/epaperjournal.com/fullchain.pem;
        ssl_certificate_key /etc/letsencrypt/live/epaperjournal.com/privkey.pem;
@@ -120,7 +149,16 @@ Official marketing, product showcase, and legal documentation website for **ePap
 
        # One URL per page: send older .html links to the clean address
        rewrite ^/index\.html$ / permanent;
-       rewrite ^/(features|highlights|security|pricing|faq|feedback)\.html$ /$1/ permanent;
+       rewrite ^/(features|highlights|privacy|pricing|faq|feedback)\.html$ /$1/ permanent;
+
+       # Send old addresses to the pages that replaced them (same list as MOVED in src/seo/routes.ts)
+       rewrite ^(/es|/ja)?/modules/reminder/?$ $1/features/reminders/ permanent;
+       rewrite ^(/es|/ja)?/modules/trip/?$ $1/features/trips/ permanent;
+       rewrite ^(/es|/ja)?/modules/envelopes/?$ $1/features/budget-envelopes/ permanent;
+       rewrite ^(/es|/ja)?/modules/(dashboard|planner|mood|paper-notes|inventory|meetings|wellness|greetings)/?$ $1/features/$2/ permanent;
+       rewrite ^(/es|/ja)?/modules/?$ $1/features/ permanent;
+       rewrite ^(/es|/ja)?/security(\.html|/)?$ $1/privacy/ permanent;
+       rewrite ^(/es|/ja)?/delete-account/?$ $1/account-deletion/ permanent;
 
        # Serve prerendered pages, with a real 404 for unknown URLs
        location / {

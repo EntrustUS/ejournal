@@ -11,7 +11,7 @@
 - [Home](https://epaperjournal.com/): Overview of the app
 - [Features](https://epaperjournal.com/features/): The twelve tools in the app
 - [Highlights](https://epaperjournal.com/highlights/): Encryption, moods, paper styles and budgeting
-- [Security](https://epaperjournal.com/security/): Encryption, app lock, exports and data deletion
+- [Security](https://epaperjournal.com/privacy/): Encryption, app lock, exports and data deletion
 - [Pricing](https://epaperjournal.com/pricing/): Free trial, Yearly and Lifetime plans
 - [Product Tour](https://epaperjournal.com/tour/): Interactive demo in five steps
 - [Help](https://epaperjournal.com/help/): Guides and troubleshooting

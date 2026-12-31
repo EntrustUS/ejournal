@@ -1,23 +1,75 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { runnerImport, type Plugin, type ResolvedConfig } from 'vite';
+import { loadEnv, runnerImport, type Plugin, type ResolvedConfig } from 'vite';
 import { LOCALES, type Locale } from '../src/i18n/locales.ts';
-import { ROUTE_PATHS, matchUrl, urlFor, type RouteId } from '../src/seo/routes.ts';
+import { ROUTE_PATHS, matchUrl, movedUrl, urlFor, type RouteId } from '../src/seo/routes.ts';
 
 type Prerender = typeof import('../src/seo/prerender');
 const PRERENDER = 'src/seo/prerender.tsx';
 
-/** Sends /features and /features.html to /features/, so each page has one URL. */
+/** Vite answers unknown URLs with an HTML page and status 200. Search engines need a real 404. */
+function sendHtmlAs404(res: ServerResponse) {
+  const writeHead = res.writeHead;
+  res.writeHead = function (this: ServerResponse, status: number, ...rest: unknown[]) {
+    const isHtml = String(res.getHeader('Content-Type') ?? '').startsWith('text/html');
+    return Reflect.apply(writeHead, this, [status === 200 && isHtml ? 404 : status, ...rest]);
+  } as typeof res.writeHead;
+}
+
+/** Sends /features, /features.html and old addresses to the current URL, so each page has one URL. */
 function redirectToCanonical(req: IncomingMessage, res: ServerResponse, next: () => void) {
   const [pathname, query] = (req.url ?? '/').split('?');
   const { locale, route } = matchUrl(pathname);
-  if (route === '404' || req.method !== 'GET') return next();
-  const url = urlFor(locale, route);
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+  const url = route === '404' ? movedUrl(pathname) : urlFor(locale, route);
+  if (!url) {
+    sendHtmlAs404(res);
+    return next();
+  }
   if (url === pathname) return next();
   res.statusCode = 301;
   res.setHeader('Location', query ? `${url}?${query}` : url);
   res.end();
+}
+
+/** The component that renders a route, so its script can be preloaded. */
+function pageComponent(route: RouteId): string {
+  if (route === '404') return 'NotFoundPage';
+  if (route === '/') return 'HomePage';
+  if (route.startsWith('/guides/')) return 'GuidePage';
+  if (/^\/features\/.+/.test(route)) return 'FeatureDetailPage';
+  // The others are named after their URL: /cookie-policy/ is CookiePolicyPage.
+  return `${route.replace(/\W+(\w)?/g, (_, letter: string = '') => letter.toUpperCase())}Page`;
+}
+
+/** Search Console, Bing and Analytics tags. Each is left out of the build until its value is set (see .env.example). */
+function integrationTags(env: Record<string, string>): string {
+  const ga = env.SEO_GA_MEASUREMENT_ID;
+  let tags = '';
+  for (const [key, name] of [
+    ['SEO_GOOGLE_VERIFICATION', 'google-site-verification'],
+    ['SEO_BING_VERIFICATION', 'msvalidate.01'],
+  ]) {
+    const value = env[key];
+    if (!value) continue;
+    if (!/^[\w-]+$/.test(value)) throw new Error(`${key} must be the content value only, not the whole tag`);
+    tags += `<meta name="${name}" content="${value}" />\n  `;
+  }
+  if (ga) {
+    if (!/^G-[A-Z0-9]+$/.test(ga)) throw new Error('SEO_GA_MEASUREMENT_ID must look like G-XXXXXXXXXX');
+    // Consent starts as denied, so Analytics sets no cookies until a consent banner grants it.
+    tags += `<script async src="https://www.googletagmanager.com/gtag/js?id=${ga}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+    gtag('js', new Date());
+    gtag('config', '${ga}');
+  </script>
+  `;
+  }
+  return tags;
 }
 
 /** Serves every page as complete HTML with its own metadata, in dev and in the build. */
@@ -59,9 +111,14 @@ export function seoPrerenderPlugin(): Plugin {
         const outDir = path.resolve(config.root, config.build.outDir);
         const template = await fs.readFile(path.join(outDir, 'index.html'), 'utf8');
         const { module } = await runnerImport<Prerender>(path.resolve(config.root, PRERENDER));
+        const integrations = integrationTags(loadEnv(config.mode, config.root, 'SEO_'));
         const chunks = Object.values(bundle).filter((item) => item.type === 'chunk');
 
-        const chunkFor = (file: string) => chunks.find((c) => c.facadeModuleId?.endsWith(file))?.fileName;
+        const chunkFor = (file: string) => {
+          const chunk = chunks.find((c) => c.moduleIds.some((id) => id.endsWith(file)));
+          if (!chunk) throw new Error(`No script was built for ${file}`);
+          return chunk;
+        };
         const write = async (file: string, content: string) => {
           const target = path.join(outDir, file);
           await fs.mkdir(path.dirname(target), { recursive: true });
@@ -77,16 +134,14 @@ export function seoPrerenderPlugin(): Plugin {
           ['404', 'en', '404.html'],
         ];
         for (const [route, locale, file] of targets) {
-          const name =
-            route === '404' ? 'NotFound'
-            : route === '/' ? 'Home'
-            : /^\/features\/.+/.test(route) ? 'Module'
-            : route[1].toUpperCase() + route.slice(2, -1);
-          const preload = [chunkFor(`/pages/${name}Page.tsx`), chunkFor(`/i18n/${locale}.json`)]
-            .filter(Boolean)
+          const page = chunkFor(`/${pageComponent(route)}.tsx`);
+          const files = new Set([page.fileName, ...page.imports]);
+          if (locale !== 'en') files.add(chunkFor(`/translations/${locale}.json`).fileName);
+          const preload = [...files]
+            .filter((file) => !template.includes(file))
             .map((chunk) => `<link rel="modulepreload" crossorigin href="/${chunk}" />\n  `)
             .join('');
-          await write(file, module.renderPage(template, route, locale, preload));
+          await write(file, module.renderPage(template, route, locale, preload + integrations));
         }
         await write('sitemap.xml', module.renderSitemap());
       },

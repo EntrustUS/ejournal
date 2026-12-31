@@ -1,14 +1,13 @@
-import React from 'react';
 import { renderToString } from 'react-dom/server';
+import { PLAY_URL, SITE_NAME, SITE_URL } from '../config';
+import { GUIDES, GUIDES_PUBLISHED } from '../content/guides';
 import { LanguageContext } from '../i18n/LanguageContext';
 import { loadDictionary, type Dictionary } from '../i18n/languages';
 import { LOCALES, type Locale } from '../i18n/locales';
-import { isGuideRoute, isModuleRoute, loadPage } from '../pages/registry';
-import {
-  ROUTES, ROUTE_PATHS, SITE_NAME, SITE_URL, canonicalUrl, pageMeta, urlFor, type RouteId, type RoutePath,
-} from './routes';
+import { isGuideRoute, isFeatureRoute, loadPage } from '../pages/registry';
+import { ROUTES } from './metadata';
+import { ROUTE_PATHS, canonicalUrl, pageMeta, urlFor, type RouteId, type RoutePath } from './routes';
 
-const PLAY_URL = 'https://play.google.com/store/apps/details?id=app.epaperjournal.mobile';
 // Loaded up front because the build closes its module loader after importing this file.
 const PAGES = new Map(
   await Promise.all(
@@ -44,7 +43,7 @@ function structuredData(route: RoutePath, locale: Locale, html: string) {
   const { title, description } = pageMeta(route, locale);
   const { schemaType } = ROUTES[route];
   const url = canonicalUrl(locale, route);
-  const parent: RoutePath[] = isModuleRoute(route) ? ['/features/'] : isGuideRoute(route) ? ['/guides/'] : [];
+  const parent: RoutePath[] = isFeatureRoute(route) ? ['/features/'] : isGuideRoute(route) ? ['/guides/'] : [];
   const crumbs: RoutePath[] = ['/', ...parent, route];
   const id = (name: string) => ({ '@id': `${SITE_URL}/#${name}` });
   const graph: object[] = [
@@ -93,6 +92,20 @@ function structuredData(route: RoutePath, locale: Locale, html: string) {
       publisher: id('organization'),
     },
   ];
+  if (isGuideRoute(route)) {
+    graph.push({
+      '@type': 'Article',
+      '@id': `${url}#article`,
+      headline: translate(locale, GUIDES[route].heading),
+      datePublished: GUIDES_PUBLISHED,
+      description,
+      image: ogImage(locale),
+      inLanguage: locale,
+      author: id('organization'),
+      publisher: id('organization'),
+      mainEntityOfPage: { '@id': `${url}#webpage` },
+    });
+  }
   if (route !== '/') {
     graph.push({
       '@type': 'BreadcrumbList',
@@ -122,13 +135,12 @@ function headTags(route: RouteId, locale: Locale, html: string): string {
   const alt = escapeHtml(`${SITE_NAME}: ${translate(locale, 'A diary that stays on your device.')}`);
   const others = LOCALES.filter((l) => l !== locale);
   return `<title>${title}</title>
-  <meta name="description" content="${description}" />${locale === 'en' ? `\n  <meta name="keywords" content="${escapeHtml(ROUTES[route].keywords)}" />` : ''
-    }
+  <meta name="description" content="${description}" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="${url}" />
   ${LOCALES.map((l) => `<link rel="alternate" hreflang="${l}" href="${canonicalUrl(l, route)}" />`).join('\n  ')}
   <link rel="alternate" hreflang="x-default" href="${canonicalUrl('en', route)}" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="${isGuideRoute(route) ? 'article' : 'website'}" />
   <meta property="og:site_name" content="${SITE_NAME}" />
   <meta property="og:locale" content="${OG_LOCALES[locale]}" />
   ${others.map((l) => `<meta property="og:locale:alternate" content="${OG_LOCALES[l]}" />`).join('\n  ')}

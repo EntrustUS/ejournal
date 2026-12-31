@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
@@ -23,7 +23,25 @@
       --serif: 'Shippori Mincho', 'Noto Serif Oriya', 'Noto Serif Devanagari', serif;
       --sans: Figtree, 'Noto Sans Oriya', 'Noto Sans Devanagari', 'Noto Sans Gujarati', 'Noto Sans JP', sans-serif;
     }
+    /* Very narrow phones, such as folding-phone cover screens. Wider screens are not affected. */
+    @media (max-width: 319px) {
+      #root :is(h1, h2, h3, p) { overflow-wrap: anywhere; }
+    }
+    /* Below this width the language button wraps to the left edge, so its menu opens from there. */
+    @media (max-width: 283px) {
+      #root .langs { position: static; }
+      #root .langs > div { left: 24px; right: auto; }
+    }
   </style>
+  <script>
+    // A refreshed page with a masked address (src/navigation/addressBar.ts) loads as "/", so open its real address.
+    var s = history.state;
+    if (s && s.path && s.path !== location.pathname + location.search + location.hash) {
+      document.documentElement.style.visibility = 'hidden';
+      try { sessionStorage.setItem('reopened', '1'); } catch (e) {}
+      location.replace(s.path);
+    }
+  </script>
   <script>
     var t = 'auto';
     try { t = localStorage.getItem('theme') || 'auto'; } catch (e) {}
@@ -36,25 +54,24 @@
     mq.addEventListener('change', function () { theme(t); });
   </script>
   <!-- SEO:START -->
-  <!-- Replaced for every page by vite-plugins/seoPrerender.ts. Edit src/seo/routes.ts instead. -->
+  <!-- Replaced for every page by vite-plugins/seoPrerender.ts. Edit src/seo/metadata.ts instead. -->
   <title>ePaper Journal</title>
   <!-- SEO:END -->
   <meta name="theme-color" content="#0E6B5E" />
   <meta name="color-scheme" content="light dark" />
   <meta name="format-detection" content="telephone=no" />
   <meta name="application-name" content="ePaper Journal" />
-  <meta name="google-play-app" content="app-id=app.epaperjournal.mobile" />
-  <link rel="alternate" href="android-app://app.epaperjournal.mobile/https/epaperjournal.com/" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
   <link rel="alternate" type="text/plain" title="LLMs Context" href="/llms.txt" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 </head>
 
-<body class="antialiased">
+<body>
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

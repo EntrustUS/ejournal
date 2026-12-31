@@ -1,0 +1,78 @@
+.hero {
+    position: relative;
+    isolation: isolate
+}
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(50% - 50vw);
+    z-index: -1;
+    -webkit-mask-image: linear-gradient(#000 65%, transparent);
+    mask-image: linear-gradient(#000 65%, transparent);
+    background: radial-gradient(circle at 15% 20%, rgba(240, 138, 99, .22), transparent 45%), radial-gradient(circle at 85% 70%, rgba(14, 107, 94, .22), transparent 50%)
+}
+body {
+    overflow-x: hidden
+}
+.petal {
+    position: fixed;
+    top: -30px;
+    z-index: 20;
+    pointer-events: none;
+    border-radius: 100% 0 100% 0;
+    animation: fall linear forwards
+}
+@keyframes fall {
+    to {
+        transform: translate3d(var(--x), 110vh, 0) rotate(540deg);
+        opacity: .2
+    }
+}
+@media(prefers-reduced-motion:no-preference) {
+    .diary {
+        animation: float 8s ease-in-out infinite
+    }
+
+    .pen {
+        animation: write 6s ease-in-out infinite
+    }
+
+    .ink {
+        animation: ink 1.8s ease both
+    }
+
+    .dot {
+        animation: pop .9s ease both;
+        transform-box: fill-box;
+        transform-origin: center
+    }
+}
+@keyframes float {
+    50% {
+        transform: translateY(-10px)
+    }
+}
+@keyframes write {
+    25% {
+        transform: translate(-14px, 6px)
+    }
+
+    50% {
+        transform: translate(-4px, -4px)
+    }
+
+    75% {
+        transform: translate(-18px, 3px)
+    }
+}
+@keyframes ink {
+    from {
+        opacity: 0
+    }
+}
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: scale(.2)
+    }
+}

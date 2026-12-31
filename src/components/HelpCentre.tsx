@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { useTranslate } from '../i18n/useTranslate';
+import { useState } from 'react';
+import { useTranslate } from '../hooks/useTranslate';
 
 const ICONS = {
   lock: 'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z',

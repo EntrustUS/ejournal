@@ -12,7 +12,7 @@ const MAX_PER_VISITOR = 5;
 const MAX_TOTAL = 60;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Must match the choices in src/pages/FeedbackPage.tsx.
+// Must match the choices in src/pages/feedback/feedback.html.
 const TYPES = ['Suggestion', 'Feedback', 'Concern', 'Issue', 'Other'];
 const RATINGS = ['', 'Great', 'Good', 'Okay', 'Poor'];
 const COLUMNS = [

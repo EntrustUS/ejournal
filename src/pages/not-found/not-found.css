@@ -1,0 +1,7 @@
+body{margin:0;background:#F3F6F2;color:#12231F;font-family:var(--sans);font-size:18px;line-height:1.6}
+main{max-width:640px;margin:0 auto;padding:72px 24px;text-align:center}
+main h1{font-family:var(--serif);font-size:40px;line-height:1.25;margin:32px 0 12px}
+main a{color:#0E6B5E;display:inline-block;padding:10px 12px;font-weight:600}
+:root[data-theme=dark] body{background:#0F1917;color:#EAF1EE}
+:root[data-theme=dark] main a{color:#7FD0BF}
+:root[data-theme=dark] main img{background:#fff;border-radius:8px;padding:4px 8px}

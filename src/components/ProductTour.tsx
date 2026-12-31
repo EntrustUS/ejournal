@@ -1,5 +1,5 @@
-import React, { useState, type ComponentType, type CSSProperties } from 'react';
-import { useTranslate } from '../i18n/useTranslate';
+import { useState, type ComponentType, type CSSProperties } from 'react';
+import { useTranslate } from '../hooks/useTranslate';
 
 const PLAY_URL = 'https://play.google.com/store/apps/details?id=app.epaperjournal.mobile';
 const BUDGET = 100;

@@ -1,0 +1,6 @@
+// Theme button and mobile menu. Runs in the browser after each page is shown.
+var th = document.getElementById('th'), M = ['auto', 'light', 'dark', 'sepia'], N = { auto: 'Auto', light: 'Light', dark: 'Dark', sepia: 'Sepia paper' },
+    P = { auto: '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/>', light: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>', dark: '<path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10Z"/>', sepia: '<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zv14"/>' };
+function icon() { th.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P[t] + '</svg>'; var l = tr('Theme') + ': ' + tr(N[t]); th.title = l; th.setAttribute('aria-label', l) }
+if (M.indexOf(t) < 0) t = 'auto'; icon(); th.onclick = function () { theme(M[(M.indexOf(t) + 1) % 4]); icon(); try { localStorage.setItem('theme', t) } catch (e) { } };
+var b = document.getElementById('mb'); b.onclick = function () { b.setAttribute('aria-expanded', document.getElementById('menu').classList.toggle('open')) }

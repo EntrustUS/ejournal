@@ -3,15 +3,15 @@ import { LOCALES, type Locale } from './locales.ts';
 export type Dictionary = Record<string, string>;
 
 const dictionaries = {
-  es: () => import('./es.json'),
-  ja: () => import('./ja.json'),
+  es: () => import('./translations/es.json'),
+  ja: () => import('./translations/ja.json'),
   // Offered in the language menu on the English URLs.
-  hi: () => import('./hi.json'),
-  de: () => import('./de.json'),
-  fr: () => import('./fr.json'),
-  it: () => import('./it.json'),
-  or: () => import('./or.json'),
-  gu: () => import('./gu.json'),
+  hi: () => import('./translations/hi.json'),
+  de: () => import('./translations/de.json'),
+  fr: () => import('./translations/fr.json'),
+  it: () => import('./translations/it.json'),
+  or: () => import('./translations/or.json'),
+  gu: () => import('./translations/gu.json'),
 };
 
 export type Language = 'en' | keyof typeof dictionaries;

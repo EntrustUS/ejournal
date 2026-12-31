@@ -1,0 +1,57 @@
+.fb label,
+.fb legend {
+    display: block;
+    font-weight: 600;
+    margin: 20px 0 6px
+}
+.fb input,
+.fb select,
+.fb textarea {
+    box-sizing: border-box;
+    width: 100%;
+    font: inherit;
+    padding: 12px;
+    background: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 8px
+}
+.fb fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0
+}
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px
+}
+.chips label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 10px 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    cursor: pointer
+}
+.chips input {
+    width: auto
+}
+.fb button.send {
+    margin-top: 24px;
+    width: 100%;
+    padding: 16px;
+    border: 0;
+    border-radius: 8px;
+    background: #0E6B5E;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer
+}
+[hidden] {
+    display: none !important
+}

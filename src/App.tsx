@@ -1,7 +1,8 @@
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { LanguageContext } from './i18n/LanguageContext';
 import { isLanguage, isLocale, loadDictionary, type Dictionary, type Language } from './i18n/languages';
 import type { Locale } from './i18n/locales';
+import { currentEntryId, currentUrl, maskCurrentEntry, startMasking, takeResumeScroll, writeEntry } from './navigation/addressBar';
 import { loadPage, type PageComponent } from './pages/registry';
 import { applyHead } from './seo/applyHead';
 import { matchUrl, urlFor, type RouteId } from './seo/routes';
@@ -22,12 +23,10 @@ function preferredLanguage(): Language {
   } catch {
     // Storage can be blocked.
   }
-  const requested = new URLSearchParams(window.location.search).get('lang');
+  const requested = currentUrl().searchParams.get('lang');
   const candidates = [requested, saved, navigator.language.slice(0, 2)];
   return candidates.find((l): l is Language => !!l && isLanguage(l)) ?? 'en';
 }
-
-const newEntry = () => ({ entry: `${Date.now()}-${Math.random()}` });
 
 export default function App({ initialView }: { initialView: View }) {
   const [view, setView] = useState(initialView);
@@ -42,7 +41,7 @@ export default function App({ initialView }: { initialView: View }) {
   // The old page stays visible until the next one has loaded.
   const show = useCallback(async (scroll?: () => void) => {
     const request = ++latest.current;
-    const { locale, route } = matchUrl(window.location.pathname);
+    const { locale, route } = matchUrl(currentUrl().pathname);
     const language = locale === 'en' ? overlay.current : locale;
     try {
       const [Page, dictionary] = await Promise.all([loadPage(route), loadDictionary(language)]);
@@ -57,7 +56,7 @@ export default function App({ initialView }: { initialView: View }) {
   }, []);
 
   useLayoutEffect(() => {
-    currentEntry.current = window.history.state?.entry ?? '';
+    currentEntry.current = currentEntryId();
     pendingScroll.current?.();
     pendingScroll.current = null;
   }, [view]);
@@ -80,15 +79,14 @@ export default function App({ initialView }: { initialView: View }) {
 
   const applyLanguage = useCallback(
     (language: Language, replace: boolean) => {
-      const { route } = matchUrl(window.location.pathname);
+      const { pathname, search, hash } = currentUrl();
+      const { route } = matchUrl(pathname);
       const locale: Locale = isLocale(language) ? language : 'en';
       // The 404 page has no language URLs, so every language is an overlay there.
       overlay.current = isLocale(language) && route !== '404' ? 'en' : language;
       if (route !== '404') {
-        const url = urlFor(locale, route) + window.location.hash;
-        if (url !== window.location.pathname + window.location.hash || window.location.search) {
-          window.history[replace ? 'replaceState' : 'pushState'](newEntry(), '', url);
-        }
+        const url = urlFor(locale, route) + hash;
+        if (url !== pathname + hash || search) writeEntry(url, replace);
       }
       void show();
     },
@@ -97,23 +95,31 @@ export default function App({ initialView }: { initialView: View }) {
 
   useEffect(() => {
     const onPopState = () => {
-      const y = positions.current.get(window.history.state?.entry ?? '') ?? 0;
+      maskCurrentEntry();
+      const y = positions.current.get(currentEntryId()) ?? 0;
       void show(() => window.scrollTo({ top: y, behavior: 'instant' }));
     };
     window.addEventListener('popstate', onPopState);
     // A language URL always wins; only English URLs follow the visitor's preference.
     if (initialView.locale === 'en') {
-      const prefix = window.location.pathname.split('/')[1];
+      const prefix = currentUrl().pathname.split('/')[1];
       const language = initialView.route === '404' && isLocale(prefix) ? prefix : preferredLanguage();
       if (language !== 'en') applyLanguage(language, true);
     }
     return () => window.removeEventListener('popstate', onPopState);
   }, [show, applyLanguage, initialView]);
 
+  // After the language effect above, which reads the address the visitor arrived at.
+  useEffect(() => {
+    const y = takeResumeScroll();
+    if (y) window.scrollTo({ top: y, behavior: 'instant' });
+    return startMasking();
+  }, []);
+
   const handleNavigate = useCallback(
     (url: string) => {
       const target = new URL(url, window.location.origin);
-      if (target.href !== window.location.href) window.history.pushState(newEntry(), '', target);
+      if (target.href !== currentUrl().href) writeEntry(target.href);
       void show(() => {
         const el = target.hash && document.getElementById(target.hash.slice(1));
         if (el) el.scrollIntoView({ behavior: 'smooth' });

@@ -1,6 +1,8 @@
 import { isLocale, type Dictionary, type Language } from '../i18n/languages';
 import type { Locale } from '../i18n/locales';
-import { ROUTES, SITE_NAME, canonicalUrl, pageMeta, type RouteId } from './routes';
+import { SITE_NAME } from '../config';
+import { ROUTES } from './metadata';
+import { canonicalUrl, pageMeta, type RouteId } from './routes';
 
 /** Languages without their own URLs have no written titles, so theirs come from the dictionary. */
 function pageTitle(route: RouteId, locale: Locale, language: Language, dictionary: Dictionary | null) {
