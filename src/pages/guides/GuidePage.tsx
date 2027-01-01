@@ -2,7 +2,7 @@ import { SITE_CSS, SITE_SCRIPTS, withShell } from '../../components/layout/shell
 import { HtmlPageWrapper } from '../../components/layout/HtmlPageWrapper';
 import { GUIDES, type GuideSection } from '../../content/guides';
 import type { GuideRoute } from '../../seo/routes';
-import { ACCENTS, SERIF, escapeHtml } from '../template';
+import { ACCENTS, SERIF, breadcrumb, escapeHtml } from '../template';
 import { isGuideRoute, type PageProps } from '../registry';
 
 // Long German words do not fit small phones otherwise.
@@ -32,7 +32,7 @@ const cards = (routes: GuideRoute[]) =>
 function guideHtml(route: GuideRoute): string {
   const { heading, intro, sections } = GUIDES[route];
   return withShell(`<div style="max-width:760px;margin:0 auto;padding:40px 24px 80px">
-<p style="margin:0 0 24px;font-size:15px"><a href="/guides/" style="display:inline-block;padding:10px 0">Guides</a></p>
+${breadcrumb({ href: '/guides/', name: 'Guides' }, heading)}
 <h1 style="${SERIF};font-size:clamp(32px,5vw,44px);margin:0 0 12px">${escapeHtml(heading)}</h1>
 <p style="margin:0">${escapeHtml(intro)}</p>
 ${sections.map(sectionHtml).join('')}

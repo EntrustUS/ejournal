@@ -3,7 +3,7 @@
 > A private planner, mood journal and paper-style notes app for Android. Entries are stored on your device in an encrypted database.
 
 - Platform: Android phones and tablets
-- App languages: English, Spanish and Japanese
+- App languages: English, Spanish, Japanese, Hindi, German, French, Italian, Odia and Gujarati
 - Support: admin@epaperjournal.com
 
 ## Pages
@@ -18,6 +18,10 @@
 - [FAQ](https://epaperjournal.com/faq/): Common questions about privacy, billing and support
 - [Guides](https://epaperjournal.com/guides/): How to start a digital diary, keep a gratitude journal and record meeting minutes
 - [Feedback](https://epaperjournal.com/feedback/): Send a suggestion or report a problem
+- [Account Deletion](https://epaperjournal.com/account-deletion/): How to delete your account and data
+- [Privacy Policy](https://epaperjournal.com/privacy-policy/): What data stays on your device and how to delete it
+- [Cookie Policy](https://epaperjournal.com/cookie-policy/): Storage the app uses on your device
+- [Terms & Conditions](https://epaperjournal.com/terms/): Terms for using the app
 
 ## Tools
 

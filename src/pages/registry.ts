@@ -14,6 +14,7 @@ const loaders: Record<Exclude<RouteId, FeatureRoute | GuideRoute>, () => Promise
   '/features/': () => import('./features/FeaturesPage').then((m) => m.FeaturesPage),
   '/highlights/': () => import('./highlights/HighlightsPage').then((m) => m.HighlightsPage),
   '/privacy/': () => import('./privacy/PrivacyPage').then((m) => m.PrivacyPage),
+  '/privacy-policy/': () => import('./privacy-policy/PrivacyPolicyPage').then((m) => m.PrivacyPolicyPage),
   '/account-deletion/': () => import('./account-deletion/AccountDeletionPage').then((m) => m.AccountDeletionPage),
   '/cookie-policy/': () => import('./cookie-policy/CookiePolicyPage').then((m) => m.CookiePolicyPage),
   '/terms/': () => import('./terms/TermsPage').then((m) => m.TermsPage),

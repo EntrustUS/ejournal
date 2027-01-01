@@ -1,5 +1,5 @@
 import { renderToString } from 'react-dom/server';
-import { PLAY_URL, SITE_NAME, SITE_URL } from '../config';
+import { JA_FONTS_URL, PLAY_URL, SITE_NAME, SITE_URL } from '../config';
 import { GUIDES, GUIDES_PUBLISHED } from '../content/guides';
 import { LanguageContext } from '../i18n/LanguageContext';
 import { loadDictionary, type Dictionary } from '../i18n/languages';
@@ -20,6 +20,7 @@ const DICTIONARIES = new Map<Locale, Dictionary | null>(
 
 const OG_LOCALES: Record<Locale, string> = { en: 'en_US', es: 'es_ES', ja: 'ja_JP' };
 const ogImage = (locale: Locale) => `${SITE_URL}/og-image${locale === 'en' ? '' : `-${locale}`}.jpg`;
+const ogImageObject = (locale: Locale) => ({ '@type': 'ImageObject', url: ogImage(locale), width: 1200, height: 630 });
 const translate = (locale: Locale, text: string) => DICTIONARIES.get(locale)?.[text] ?? text;
 
 const escapeHtml = (s: string) =>
@@ -73,9 +74,20 @@ function structuredData(route: RoutePath, locale: Locale, html: string) {
       inLanguage: locale,
       isPartOf: id('website'),
       about: id('app'),
-      primaryImageOfPage: ogImage(locale),
+      primaryImageOfPage: ogImageObject(locale),
       ...(route !== '/' && { breadcrumb: { '@id': `${url}#breadcrumb` } }),
       ...(schemaType === 'FAQPage' && { mainEntity: faqEntities(html) }),
+      ...(schemaType === 'CollectionPage' && {
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: ROUTE_PATHS.filter((path) => path !== route && path.startsWith(route)).map((path, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: translate(locale, ROUTES[path].name),
+            url: canonicalUrl(locale, path),
+          })),
+        },
+      }),
     },
     // Prices, availability and ratings are left out until the site shows them.
     {
@@ -89,6 +101,7 @@ function structuredData(route: RoutePath, locale: Locale, html: string) {
       image: ogImage(locale),
       screenshot: `${SITE_URL}/images/dashboard-preview.webp`,
       installUrl: PLAY_URL,
+      featureList: ROUTE_PATHS.filter(isFeatureRoute).map((path) => translate(locale, ROUTES[path].name)),
       publisher: id('organization'),
     },
   ];
@@ -134,7 +147,12 @@ function headTags(route: RouteId, locale: Locale, html: string): string {
   const image = ogImage(locale);
   const alt = escapeHtml(`${SITE_NAME}: ${translate(locale, 'A diary that stays on your device.')}`);
   const others = LOCALES.filter((l) => l !== locale);
-  return `<title>${title}</title>
+  // A script adds them instead when a visitor switches to Japanese (applyHead.ts).
+  const fonts =
+    locale === 'ja'
+      ? `\n  <link rel="stylesheet" media="print" onload="this.media='all'" href="${escapeHtml(JA_FONTS_URL)}" />`
+      : '';
+  return `<title>${title}</title>${fonts}
   <meta name="description" content="${description}" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="${url}" />

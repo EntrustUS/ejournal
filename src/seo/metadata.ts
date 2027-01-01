@@ -9,7 +9,7 @@ interface RouteSeo extends Record<Locale, PageMeta> {
   /** English page name, translated through src/i18n. */
   name: string;
   /** Schema.org page type. */
-  schemaType: 'WebPage' | 'FAQPage' | 'ContactPage';
+  schemaType: 'WebPage' | 'FAQPage' | 'ContactPage' | 'CollectionPage';
 }
 
 /** Single source of truth for page URLs and metadata. The sitemap is generated from it. */
@@ -32,7 +32,7 @@ export const ROUTES = {
   },
   '/features/': {
     name: 'Features',
-    schemaType: 'WebPage',
+    schemaType: 'CollectionPage',
     en: {
       title: 'One Journal, Twelve Tools: App Features | ePaper Journal',
       description: 'Explore twelve tools in one Android journal: planner, mood tracker, reminders, paper notes, inventory, meetings, trips, budget envelopes and wellness.',
@@ -320,7 +320,7 @@ export const ROUTES = {
   },
   '/guides/': {
     name: 'Guides',
-    schemaType: 'WebPage',
+    schemaType: 'CollectionPage',
     en: {
       title: 'Journaling Guides: Diary, Gratitude & Notes | ePaper Journal',
       description: 'Short, practical guides to journaling: start a digital diary, keep a gratitude journal and write clear meeting minutes on your Android phone.',
@@ -412,6 +412,22 @@ export const ROUTES = {
     ja: {
       title: 'アカウントとデータの削除 | ePaper Journal',
       description: 'ePaper Journalのアカウントと端末内のすべてのデータを完全に削除する方法をご案内します。',
+    },
+  },
+  '/privacy-policy/': {
+    name: 'Privacy Policy',
+    schemaType: 'WebPage',
+    en: {
+      title: 'Privacy Policy | ePaper Journal',
+      description: 'Read what data stays on your device, what limited information billing and support involve, and how you control and delete your ePaper Journal data.',
+    },
+    es: {
+      title: 'Política de privacidad | ePaper Journal',
+      description: 'Consulta qué datos permanecen en tu dispositivo, qué información limitada usan la facturación y el soporte, y cómo controlar y eliminar tus datos.',
+    },
+    ja: {
+      title: 'プライバシーポリシー | ePaper Journal',
+      description: 'ePaper Journalで端末内に残るデータ、請求やサポートで扱う限られた情報、データの管理と削除の方法について説明するプライバシーポリシーです。',
     },
   },
   '/cookie-policy/': {

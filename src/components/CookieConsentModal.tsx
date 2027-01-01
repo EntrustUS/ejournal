@@ -117,11 +117,11 @@ export default function CookieConsentModal({ locale, onNavigate }: CookieConsent
             <p className="cookie-modal__note">
               Please see our{' '}
               <a
-                href={urlFor(locale, '/privacy/')}
+                href={urlFor(locale, '/privacy-policy/')}
                 className="cookie-modal__link"
                 onClick={(e) => {
                   e.preventDefault();
-                  openPolicy('/privacy/');
+                  openPolicy('/privacy-policy/');
                 }}
               >
                 Privacy Notice

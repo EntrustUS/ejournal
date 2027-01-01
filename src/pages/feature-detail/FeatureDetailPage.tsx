@@ -5,7 +5,7 @@ import { FEATURES, FEATURE_SECTIONS } from '../../content/features';
 import { PLAY_URL } from '../../config';
 import { ROUTES } from '../../seo/metadata';
 import type { FeatureRoute } from '../../seo/routes';
-import { ACCENTS, SERIF, escapeHtml } from '../template';
+import { ACCENTS, SERIF, breadcrumb, escapeHtml } from '../template';
 import { isFeatureRoute, type PageProps } from '../registry';
 
 /** English interface text here is translated by HtmlPageWrapper. */
@@ -32,7 +32,7 @@ function buildHtml(route: FeatureRoute, locale: Locale): string {
     : '';
 
   return withShell(`<div style="max-width:1000px;margin:0 auto;padding:40px 24px 80px">
-<p style="margin:0 0 24px;font-size:15px"><a href="/features/" style="display:inline-block;padding:10px 0">Features</a> <span aria-hidden="true">›</span> <span>${ROUTES[route].name}</span></p>
+${breadcrumb({ href: '/features/', name: 'Features' }, ROUTES[route].name)}
 <h1 style="${SERIF};font-size:clamp(32px,5vw,44px);margin:0 0 12px">${escapeHtml(heading)}</h1>
 <p style="margin:0 0 36px;max-width:62ch">${escapeHtml(intro)}</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px">${cards}</div>

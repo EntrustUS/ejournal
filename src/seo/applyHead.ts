@@ -1,6 +1,6 @@
 import { isLocale, type Dictionary, type Language } from '../i18n/languages';
 import type { Locale } from '../i18n/locales';
-import { SITE_NAME } from '../config';
+import { JA_FONTS_URL, SITE_NAME } from '../config';
 import { ROUTES } from './metadata';
 import { canonicalUrl, pageMeta, type RouteId } from './routes';
 
@@ -19,6 +19,12 @@ function pageTitle(route: RouteId, locale: Locale, language: Language, dictionar
 export function applyHead(route: RouteId, locale: Locale, language: Language, dictionary: Dictionary | null) {
   const { description } = pageMeta(route, locale);
   document.documentElement.lang = language;
+  if (language === 'ja' && !document.querySelector(`link[href="${JA_FONTS_URL}"]`)) {
+    const fonts = document.createElement('link');
+    fonts.rel = 'stylesheet';
+    fonts.href = JA_FONTS_URL;
+    document.head.appendChild(fonts);
+  }
   document.title = pageTitle(route, locale, language, dictionary);
   document.querySelector('meta[name="description"]')?.setAttribute('content', description);
   document

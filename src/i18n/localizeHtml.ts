@@ -10,6 +10,11 @@ export function localizeHtml(html: string, language: Language, dictionary: Dicti
   const translate = (text: string) => dictionary[decode(text).replace(/\s+/g, ' ').trim()];
 
   let result = html
+    // A paragraph or list item with bold words is translated whole, <strong> tags and email links included: word order differs by language.
+    .replace(/<(p|li)\b([^>]*)>((?:[^<]|<\/?strong>|<a href="mailto:[^"]*">|<\/a>)*)<\/\1>/g, (match, tag: string, attrs: string, inner: string) => {
+      const translated = inner.includes('<strong>') && translate(inner);
+      return translated ? `<${tag}${attrs}>${encode(translated).replace(/&lt;(\/?strong|a href="mailto:[^"]*"|\/a)&gt;/g, '<$1>')}</${tag}>` : match;
+    })
     .replace(/>([^<]+)</g, (match, text: string) => {
       const translated = translate(text);
       return translated ? `>${text.replace(text.trim(), () => encode(translated))}<` : match;

@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { loadEnv, runnerImport, type Plugin, type ResolvedConfig } from 'vite';
+import { SITE_URL } from '../src/config.ts';
 import { LOCALES, type Locale } from '../src/i18n/locales.ts';
 import { ROUTE_PATHS, matchUrl, movedUrl, urlFor, type RouteId } from '../src/seo/routes.ts';
 
@@ -22,6 +23,12 @@ function redirectToCanonical(req: IncomingMessage, res: ServerResponse, next: ()
   const [pathname, query] = (req.url ?? '/').split('?');
   const { locale, route } = matchUrl(pathname);
   if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+  // www shows the same pages, so search engines would see two copies of the site.
+  if (req.headers.host?.split(':')[0] === `www.${new URL(SITE_URL).host}`) {
+    res.statusCode = 301;
+    res.setHeader('Location', `${SITE_URL}/${(req.url ?? '/').replace(/^\/+/, '')}`);
+    return void res.end();
+  }
   const url = route === '404' ? movedUrl(pathname) : urlFor(locale, route);
   if (!url) {
     sendHtmlAs404(res);

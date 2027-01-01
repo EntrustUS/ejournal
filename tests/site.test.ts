@@ -55,3 +55,46 @@ test('old addresses redirect and unknown ones do not', () => {
   assert.equal(movedUrl('/nope/'), null);
   assert.equal(matchUrl('/nope/').route, '404');
 });
+
+test('titles and descriptions fit in search results', () => {
+  for (const [url, html] of pages) {
+    const [title] = all(html, /<title>(.*?)<\/title>/g).map((text) => text.replace(/&amp;/g, '&'));
+    const [description] = all(html, /name="description" content="(.*?)"/g).map((text) => text.replace(/&amp;/g, '&'));
+    assert.ok(title.length <= 60, `${url} title has ${title.length} characters`);
+    assert.ok(description.length >= 50 && description.length <= 160, `${url} description has ${description.length} characters`);
+  }
+});
+
+test('every page lists all its language versions', () => {
+  for (const [url, html] of pages) {
+    const { route } = matchUrl(url);
+    const expected = [...LOCALES.map((locale) => SITE_URL + urlFor(locale, route as never)), `${SITE_URL}${route}`];
+    assert.deepEqual(all(html, /rel="alternate" hreflang="[^"]*" href="(.*?)"/g), expected, url);
+  }
+});
+
+test('structured data is valid and its links are real pages', () => {
+  for (const [url, html] of pages) {
+    const [json] = all(html, /<script type="application\/ld\+json">(.*?)<\/script>/gs);
+    const graph: Array<Record<string, any>> = JSON.parse(json)['@graph'];
+    const lists = [
+      ...graph.filter((item) => item['@type'] === 'BreadcrumbList').map((item) => item.itemListElement),
+      ...graph.filter((item) => item['@type'] === 'CollectionPage').map((item) => item.mainEntity.itemListElement),
+    ];
+    for (const entry of lists.flat()) {
+      assert.ok(pages.has((entry.item ?? entry.url).replace(SITE_URL, '')), `${url}: ${JSON.stringify(entry)}`);
+    }
+  }
+});
+
+test('only Japanese pages load the large Japanese fonts', () => {
+  for (const [url, html] of pages) assert.equal(html.includes('Noto+Sans+JP'), url.startsWith('/ja/'), url);
+});
+
+test('images have alt text and a size, so the page does not jump', () => {
+  for (const [url, html] of pages) {
+    for (const image of all(html, /(<img\b[^>]*>)/g)) {
+      for (const attribute of ['alt', 'width', 'height']) assert.match(image, new RegExp(`\\b${attribute}="[^"]+"`), url);
+    }
+  }
+});
