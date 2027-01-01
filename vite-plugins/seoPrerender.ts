@@ -99,6 +99,9 @@ export function seoPrerenderPlugin(): Plugin {
       order: 'post',
       async handler(html, ctx) {
         if (!ctx.server) return html;
+        // Vite also calls this for page fragments such as /src/pages/home/home.html. Only index.html is the
+        // template. An error here would be shown to every open browser.
+        if (path.resolve(ctx.filename) !== path.resolve(config.root, 'index.html')) return html;
         const { renderPage } = (await ctx.server.ssrLoadModule(`/${PRERENDER}`)) as Prerender;
         const pathname = (ctx.originalUrl ?? '/').split(/[?#]/)[0];
         const { locale, route } = matchUrl(pathname);
