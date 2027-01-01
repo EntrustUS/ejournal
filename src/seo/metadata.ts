@@ -431,7 +431,7 @@ export const ROUTES = {
     },
   },
   '/terms/': {
-    name: 'Terms',
+    name: 'Terms & Conditions',
     schemaType: 'WebPage',
     en: {
       title: 'Terms & Conditions | ePaper Journal',
