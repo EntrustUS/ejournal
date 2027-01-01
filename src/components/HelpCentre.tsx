@@ -29,19 +29,15 @@ const FIXES: Array<[problem: string, answer: string]> = [
 ];
 
 export const HELP_CSS = `
-.help{max-width:900px;margin:0 auto;padding:56px 24px 80px}
-.help h1,.help h2,.help h3{font-family:var(--serif);line-height:1.25}
-.help h1{font-size:clamp(34px,5vw,44px);margin:0 0 8px}
-.help h2{font-size:26px;margin:40px 0 16px}
-.help h3{font-size:22px;margin:8px 0}
+.help h3{margin:8px 0}
 .help input{width:100%;min-height:44px;font:inherit;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 .help input:focus-visible,.help summary:focus-visible{outline:3px solid #F08A63;outline-offset:3px}
 .help .guides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
 .help article,.help details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px}
 .help article svg{stroke:var(--link)}
-.help ol{margin:0;padding-left:22px}
+.help ol{margin:0;text-align:start}
 .help details{margin-bottom:10px}
-.help summary{cursor:pointer;font-weight:600;min-height:28px}
+.help summary{cursor:pointer;min-height:28px}
 .help details p{margin:10px 0 0}
 `;
 
@@ -56,7 +52,7 @@ export function HelpCentre() {
   const fixes = FIXES.filter(([problem, answer]) => matches(problem, answer));
 
   return (
-    <section className="help">
+    <section className="doc help">
       <h1>{t('Help Centre')}</h1>
       <p>{t('Illustrated tutorials and troubleshooting.')}</p>
       <input
